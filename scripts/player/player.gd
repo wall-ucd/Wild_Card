@@ -7,6 +7,10 @@ var GLIDE_DURATION:float = 2
 var SPEED_DURATION:float = 2
 var JUMP_DURATION:float = 2
 var WALL_JUMP_BOUNCE_DURATION:float = 0.2
+var SHRINK_DURATION:float = 2
+
+#make true to enable ability use on key press
+@export var ABILITY_DEBUG:bool = false
 
 #Variables to assist with abilities
 var dashing:bool = false
@@ -19,6 +23,9 @@ var jumpBoost:bool = false
 var jumpCount:float = JUMP_DURATION
 var wallJumping:bool = false
 var wallCount:float = WALL_JUMP_BOUNCE_DURATION
+var shrunk:bool = false
+var shrunkCount:float = SHRINK_DURATION
+var inShrinkDeathZone:bool = false
 
 var _dead:bool = false
 var _last_teleported_position:Vector2 = Vector2(0, 0)
@@ -34,6 +41,7 @@ var ability3:Command #glide
 var ability4:Command #speed boost
 var ability5:Command #jump boost
 var ability6:Command #wall jump
+var ability7:Command #shrink
 
 func teleport_to_spawn(spawn_position: Vector2) -> void:
 	# Set the checkpoint explicitly, including short-distance level transitions.
@@ -45,7 +53,6 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	jump_velocity = DEFAULT_JUMP_VELOCITY
 	change_facing(Facing.RIGHT)
 	sprite.flip_h = false
-	_dead = false
 	dashing = false
 	dashCount = DASH_DURATION
 	gliding = false
@@ -57,6 +64,9 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	gravity = DEFAULT_GRAVITY
 	wallJumping = false
 	wallCount = WALL_JUMP_BOUNCE_DURATION
+	shrunk = false
+	shrunkCount = SHRINK_DURATION
+	scale = Vector2(1, 1)
 
 
 func take_damage():
@@ -64,6 +74,12 @@ func take_damage():
 	$TakeDamageSound.pitch_scale = randf_range(0.65, 1.2)
 	$TakeDamageSound.play(0.7)
 	_dead = true
+	
+func enter_shrink_zone():
+	inShrinkDeathZone = true
+
+func exit_shrink_zone():
+	inShrinkDeathZone = false
 
 # I personally think it makes more sense to store the abilities in an array, like abilities[CAT]
 # As it is, this function needs to be updated as new animals are added
@@ -95,7 +111,7 @@ func _physics_process(delta: float):
 	if _dead:
 		# Teleport back to last teleported position
 		# or where the player started.
-		self.global_position = _last_teleported_position
+		teleport_to_spawn(_last_teleported_position)
 		GlobalVariables.playerDieCount += 1
 		emit_signal("died_and_respawned")
 		_dead = false
@@ -111,6 +127,34 @@ func _physics_process(delta: float):
 		
 	if Input.is_action_just_pressed("jump"):
 		up_cmd.execute(self)
+	
+	if ABILITY_DEBUG:
+		#Ability activations. Only works when ABILITY_DEBUG is true, otherwise handled through cards.
+		if Input.is_action_just_pressed("ability0"):
+			ability0.execute(self)
+		if Input.is_action_just_pressed("ability1"):
+			ability1.execute(self)
+		if Input.is_action_just_pressed("ability2"):
+			ability2.execute(self)
+		if Input.is_action_just_pressed("ability3"):
+			ability3.execute(self)
+		if Input.is_action_just_pressed("ability4"):
+			ability4.execute(self)
+		if Input.is_action_just_pressed("ability5"):
+			ability5.execute(self)
+		if Input.is_action_just_pressed("ability6"):
+			ability6.execute(self)
+		if Input.is_action_just_pressed("ability7"):
+			ability7.execute(self)
+	
+	if shrunk:
+		shrunkCount -= delta
+		if shrunkCount <= 0:
+			if inShrinkDeathZone:
+				_dead = true
+			shrunk = false
+			scale = Vector2(1, 1)
+			shrunkCount = SHRINK_DURATION
 	
 	if jumpBoost:
 		jumpCount -= delta
@@ -175,6 +219,7 @@ func bind_player_input_commands():
 	ability4 = SpeedBoostCommand.new()
 	ability5 = JumpBoostCommand.new()
 	ability6 = WallJumpCommand.new()
+	ability7 = ShrinkCommand.new()
 
 
 func unbind_player_input_commands():
@@ -190,6 +235,7 @@ func unbind_player_input_commands():
 	ability4 = IdleCommand.new()
 	ability5 = IdleCommand.new()
 	ability6 = IdleCommand.new()
+	ability7 = IdleCommand.new()
 
 
 # Logic to support the state machine in the AnimationTree (idle <-> walk, jump on leaving the floor).
