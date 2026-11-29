@@ -7,10 +7,20 @@ signal removeCard(cardInstance : Card)
 const HOVER_SCALE_MIN : float = 2
 const HOVER_SCALE_MAX : float = 2.25
 const HOVER_SCALE_DELTA : float = 10
+const DEFAULT_MODULATE : Color = Color(1,1,1,1)
+const INVALID_MODULATE : Color = Color(0.75,0.4,0.4,1)
 
 var animal : Globals.animal_type
 var quantity : int = 1
+var canUse : bool = true
 var hoverScale = HOVER_SCALE_MIN
+
+func setCanUse(newVal : bool):
+	canUse = newVal
+	if canUse:
+		modulate = DEFAULT_MODULATE
+	else:
+		modulate = INVALID_MODULATE
 
 func setXPos(newXPos : float) -> void:
 	position.x = newXPos
@@ -38,9 +48,14 @@ func updateText() -> void:
 	$Front/CountBadge/CountLabel.text = str(quantity)
 
 func signalCardPressed():
-	# TODO: have some checking if the card can be used
+	# Check if the card can be used
+	if !canUse:
+		return
+	
+	# Emit signal
 	useCard.emit(animal)
 	
+	# Remove one from card quantity
 	decrement()
 	if quantity == 0:
 		removeCard.emit(self)
@@ -58,4 +73,3 @@ func _process(delta: float) -> void:
 	else:
 		hoverScale = move_toward(hoverScale, HOVER_SCALE_MIN, delta * HOVER_SCALE_DELTA)
 	scale = hoverScale * Vector2(1,1)
-		

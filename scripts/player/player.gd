@@ -24,6 +24,7 @@ var _dead:bool = false
 var _last_teleported_position:Vector2 = Vector2(0, 0)
 var previous_frame_position:Vector2
 signal died_and_respawned
+signal setAbilityUsability(type : Globals.animal_type, val : bool)
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 
@@ -65,23 +66,21 @@ func take_damage():
 	$TakeDamageSound.play(0.7)
 	_dead = true
 
-# I personally think it makes more sense to store the abilities in an array, like abilities[CAT]
-# As it is, this function needs to be updated as new animals are added
 func use_ability(animal : Globals.animal_type):
-	
-	
 	if(animal == Globals.animal_type.BUNNY):
 		ability1.execute(self)
 	if(animal == Globals.animal_type.HEDGEHOG):
 		ability2.execute(self)
-		
-		
+		setAbilityUsability.emit(Globals.animal_type.HEDGEHOG, false)
 	if(animal == Globals.animal_type.CAT):
 		ability4.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.CAT, false)
 	if(animal == Globals.animal_type.FROG):
 		ability5.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.FROG, false)
 	if(animal == Globals.animal_type.BAT):
 		ability3.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.BAT, false)
 	
 	
 	if(animal == Globals.animal_type.SNAIL):
@@ -116,6 +115,7 @@ func _physics_process(delta: float):
 		jumpCount -= delta
 		if jumpCount <= 0:
 			jumpBoost = false
+			setAbilityUsability.emit(Globals.animal_type.FROG, true)
 			jump_velocity = DEFAULT_JUMP_VELOCITY
 			jumpCount = JUMP_DURATION
 	
@@ -123,6 +123,7 @@ func _physics_process(delta: float):
 		speedCount -= delta
 		if speedCount <= 0:
 			speedBoost = false
+			setAbilityUsability.emit(Globals.animal_type.CAT, true)
 			movement_speed = DEFAULT_MOVE_VELOCITY
 			speedCount = SPEED_DURATION
 	
@@ -130,6 +131,7 @@ func _physics_process(delta: float):
 		glideCount -= delta
 		if glideCount <= 0 || is_on_floor():
 			gliding = false
+			setAbilityUsability.emit(Globals.animal_type.BAT, true)
 			glideCount = GLIDE_DURATION
 			gravity = DEFAULT_GRAVITY
 	
@@ -137,6 +139,7 @@ func _physics_process(delta: float):
 		dashCount -= delta
 		if dashCount <= 0:
 			dashing = false
+			setAbilityUsability.emit(Globals.animal_type.HEDGEHOG, true)
 			dashCount = DASH_DURATION
 	elif wallJumping:
 		wallCount -= delta
@@ -153,7 +156,9 @@ func _physics_process(delta: float):
 
 	super(delta)
 	_manage_animation_tree_state()
-
+	
+	# Extra ability signaling
+	setAbilityUsability.emit(Globals.animal_type.BUNNY, !is_on_floor())
 
 func _ready():
 	super()

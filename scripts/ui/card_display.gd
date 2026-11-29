@@ -5,6 +5,7 @@ extends Control
 
 signal useAbility(animal : Globals.animal_type)
 var cards : Array[Card]
+var abilityUsable : Array[bool]
 # The card scene for each animal (they're in scenes/cards/ui/)
 var cardScenes = {
 	Globals.animal_type.FROG: preload("res://scenes/cards/ui/frog_ui_card.tscn"),
@@ -55,14 +56,26 @@ func removeCard(cardInstance : Card):
 func useCard(animal : Globals.animal_type):
 	useAbility.emit(animal)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func setAbilityUsability(type : Globals.animal_type, val : bool):
+	abilityUsable[type] = val
 
+func updateCardUsability(card : Card):
+	var animal := card.animal
+	var usable := abilityUsable[animal]
+	card.setCanUse(usable)
+
+func resetAbilityUsability():
+	for i in abilityUsable.size():
+		abilityUsable[i] = true
+
+func _ready() -> void:
+	abilityUsable.resize(Globals.animal_type.size())
+	abilityUsable.fill(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	for c in cards:
+		updateCardUsability(c)
 	
 func _draw() -> void:
 	pass

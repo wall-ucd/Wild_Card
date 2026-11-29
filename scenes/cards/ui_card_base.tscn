@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brpgbm4qopyml"]
 
-[ext_resource type="Script" uid="uid://n3ft620hmi0m" path="res://scenes/ui/card.gd" id="1_2rkeb"]
+[ext_resource type="Script" uid="uid://n3ft620hmi0m" path="res://scripts/ui/card.gd" id="1_2rkeb"]
 [ext_resource type="Texture2D" uid="uid://bxh2ebs3gjvkf" path="res://assets/ui/cards/glow_gradient_texture.tres" id="3_mli0n"]
 [ext_resource type="Texture2D" uid="uid://ftmgq3cnblvl" path="res://assets/ui/cards/card_sprite_sheet.png" id="4_sheet"]
 [ext_resource type="FontFile" uid="uid://blbel84i1or6p" path="res://assets/fonts/planes_valmore.ttf" id="5_font"]
@@ -11,6 +11,7 @@
 texture = ExtResource("3_mli0n")
 
 [node name="UiCard" type="Control" unique_id=1197229841]
+z_index = 1
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
