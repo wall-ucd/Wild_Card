@@ -68,6 +68,7 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	shrunk = false
 	shrunkCount = SHRINK_DURATION
 	scale = Vector2(1, 1)
+	Engine.time_scale = 1.0
 
 
 func take_damage():
