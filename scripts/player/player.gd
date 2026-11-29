@@ -103,8 +103,8 @@ func use_ability(animal : Globals.animal_type):
 	
 	if(animal == Globals.animal_type.SNAIL):
 		ability8.execute(self)
-	if(animal == Globals.animal_type.MOUSE):
-		ability0.execute(self)
+	#if(animal == Globals.animal_type.MOUSE):
+	#	ability0.execute(self)
 	if(animal == Globals.animal_type.AXOLOTL):
 		ability0.execute(self)
 
