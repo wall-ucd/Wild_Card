@@ -7,7 +7,7 @@ var GLIDE_DURATION:float = 2
 var SPEED_DURATION:float = 2
 var JUMP_DURATION:float = 2
 var WALL_JUMP_BOUNCE_DURATION:float = 0.2
-var SHRINK_DURATION:float = 2
+var SHRINK_DURATION:float = 5
 
 #make true to enable ability use on key press
 @export var ABILITY_DEBUG:bool = false
@@ -91,15 +91,15 @@ func use_ability(animal : Globals.animal_type):
 		ability1.execute(self)
 	if(animal == Globals.animal_type.HEDGEHOG):
 		ability2.execute(self)
-		
-		
+	if(animal == Globals.animal_type.BAT):
+		ability3.execute(self)
 	if(animal == Globals.animal_type.CAT):
 		ability4.execute(self)
 	if(animal == Globals.animal_type.FROG):
 		ability5.execute(self)
-	if(animal == Globals.animal_type.BAT):
-		ability3.execute(self)
-	
+
+	if(animal == Globals.animal_type.MOUSE):
+		ability7.execute(self)
 	
 	if(animal == Globals.animal_type.SNAIL):
 		ability8.execute(self)
