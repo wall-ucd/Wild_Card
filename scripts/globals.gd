@@ -1,7 +1,7 @@
 class_name Globals
 extends Node
 
-
+var level = 0
 @export var playerDieCount:int = 0
 
 
@@ -13,5 +13,6 @@ enum animal_type {
 	SNAIL,
 	MOUSE,
 	AXOLOTL,
-	BAT
+	BAT,
+	SPIDER
 }

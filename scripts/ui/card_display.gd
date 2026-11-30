@@ -1,10 +1,13 @@
 class_name CardDisplay
 extends Control
 
-@export var cardSpacing := 120
+@export var cardSpacing := 210
 
 signal useAbility(animal : Globals.animal_type)
+# Set by the SignalManager: asks the player whether a card can be used right now
+var canUseCheck : Callable
 var cards : Array[Card]
+var abilityUsable : Array[bool]
 # The card scene for each animal (they're in scenes/cards/ui/)
 var cardScenes = {
 	Globals.animal_type.FROG: preload("res://scenes/cards/ui/frog_ui_card.tscn"),
@@ -15,6 +18,7 @@ var cardScenes = {
 	Globals.animal_type.MOUSE: preload("res://scenes/cards/ui/mouse_ui_card.tscn"),
 	Globals.animal_type.AXOLOTL: preload("res://scenes/cards/ui/axolotl_ui_card.tscn"),
 	Globals.animal_type.BAT: preload("res://scenes/cards/ui/bat_ui_card.tscn"),
+	Globals.animal_type.SPIDER: preload("res://scenes/cards/ui/spider_ui_card.tscn"),
 }
 
 func adjustCardPositions():
@@ -52,17 +56,32 @@ func removeCard(cardInstance : Card):
 	cardInstance.queue_free()
 	adjustCardPositions()
 
+func canUse(animal : Globals.animal_type) -> bool:
+	return not canUseCheck.is_valid() or canUseCheck.call(animal)
+
 func useCard(animal : Globals.animal_type):
 	useAbility.emit(animal)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func setAbilityUsability(type : Globals.animal_type, val : bool):
+	abilityUsable[type] = val
 
+func updateCardUsability(card : Card):
+	var animal := card.animal
+	var usable := abilityUsable[animal]
+	card.setCanUse(usable)
+
+func resetAbilityUsability():
+	for i in abilityUsable.size():
+		abilityUsable[i] = true
+
+func _ready() -> void:
+	abilityUsable.resize(Globals.animal_type.size())
+	abilityUsable.fill(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	for c in cards:
+		updateCardUsability(c)
 	
 func _draw() -> void:
 	pass

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8ynv1hsaiyq6"]
+
+[ext_resource type="Script" uid="uid://bfwkhpbcv0p0g" path="res://scripts/ui/effect_display.gd" id="1_yrb6m"]
+
+[node name="EffectDisplay" type="Control" unique_id=1373393819]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 42.0
+offset_top = 100.0
+offset_right = 42.0
+offset_bottom = 100.0
+script = ExtResource("1_yrb6m")
+metadata/_custom_type_script = "uid://bfwkhpbcv0p0g"

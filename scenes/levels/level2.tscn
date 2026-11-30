@@ -1,17 +1,13 @@
 [gd_scene format=4 uid="uid://c4iy73n7hh6oy"]
 
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/cat_level_card.tscn" id="card_Cat"]
-[ext_resource type="Script" uid="uid://ciek5k5ncsnt8" path="res://scripts/level/teleport_system.gd" id="coin"]
-[ext_resource type="SpriteFrames" uid="uid://b25o2nwofva0v" path="res://assets/environments/swamp/sprite_frames/coin.tres" id="coin_frames"]
 [ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="killzone"]
 [ext_resource type="PackedScene" uid="uid://11fau8msua5j" path="res://scenes/moving_platform_horizontal.tscn" id="moving_platform"]
 [ext_resource type="TileSet" uid="uid://b5ai8oyx0q43q" path="res://assets/environments/hazards/spikes/spike_tileset.tres" id="spikes"]
 [ext_resource type="TileSet" uid="uid://0wxm88u6kxs4" path="res://assets/environments/seasonal/tropics/tropics_tileset.tres" id="terrain"]
-
-[sub_resource type="CircleShape2D" id="CoinShape"]
-radius = 18.0
 
 [node name="Level2" type="Node2D" unique_id=791624099]
 texture_filter = 1
@@ -83,21 +79,9 @@ offset_right = 742.0
 offset_bottom = 112.0
 text = "Run faster with Cat!"
 
-[node name="Coin" type="Area2D" parent="." unique_id=145608820]
-position = Vector2(153, 797)
-collision_layer = 0
-script = ExtResource("coin")
+[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+position = Vector2(153, 832)
 next_level = "res://scenes/levels/level3.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin" unique_id=489195322]
-shape = SubResource("CoinShape")
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Coin" unique_id=1230301622]
-scale = Vector2(3, 3)
-sprite_frames = ExtResource("coin_frames")
-animation = &"coin"
-autoplay = "coin"
-
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1879660961]
 position = Vector2(148, 188)
 

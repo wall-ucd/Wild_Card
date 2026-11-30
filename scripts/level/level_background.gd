@@ -9,6 +9,8 @@ extends Node2D
 #  - makes them big enough to fill the screen
 #  - moves each layer at its own speed when the camera moves (parallax)
 #  - keeps the clouds drifting (autoscroll)
+#  - animates layers that have frames: give the scenery's Sprite2D a "frames" metadata
+#    (an array of textures) and optionally "frames_fps" (default 3), e.g. the tropics water
 # If you change the layers in the scenery scene, every level using it changes too.
 
 @export_file("*_scenery.tscn") var scenery := "res://assets/environments/seasonal/grassland/grassland_scenery.tscn":
@@ -17,7 +19,7 @@ extends Node2D
 		if is_inside_tree():
 			makeLayers()
 
-var layers = [] # each one is {"sprite", "parallax", "speed", "drift"}
+var layers = [] # each one is {"sprite", "parallax", "speed", "drift", "frames", "fps", "time"}
 var pixelScale := 1
 
 
@@ -68,6 +70,10 @@ func makeLayers() -> void:
 			# autoscroll is in the scenery's scaled pixels, so divide by its scale
 			"speed": parallax.autoscroll.x / abs(original.scale.x),
 			"drift": 0.0,
+			# animated layers (e.g. water): swap between these textures
+			"frames": original.get_meta("frames", []),
+			"fps": float(original.get_meta("frames_fps", 3.0)),
+			"time": 0.0,
 		})
 
 	sceneryCopy.free()
@@ -94,6 +100,17 @@ func resizeLayers() -> void:
 
 func _process(delta: float) -> void:
 	scrollLayers(delta)
+	animateLayers(delta)
+
+
+func animateLayers(delta: float) -> void:
+	for layer in layers:
+		if layer.frames.size() < 2:
+			continue
+		layer.time += delta
+		var frame: Texture2D = layer.frames[int(layer.time * layer.fps) % layer.frames.size()]
+		if layer.sprite.texture != frame:
+			layer.sprite.texture = frame
 
 
 func scrollLayers(delta: float) -> void:

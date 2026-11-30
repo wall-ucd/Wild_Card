@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://de4n068lsfese" path="res://scripts/level/card_pickup.gd" id="1_c7sq6"]
 [ext_resource type="AudioStream" uid="uid://qq2q8ji2f2ej" path="res://audio/level/pickup.wav" id="2_11l1o"]
-[ext_resource type="Texture2D" uid="uid://ftmgq3cnblvl" path="res://assets/ui/cards/card_sprite_sheet.png" id="4_sheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back.png" id="4_back"]
 
 [sub_resource type="RectangleShape2D" id="CircleShape2D_h7n1j"]
-size = Vector2(68, 109)
+size = Vector2(100, 140)
 
 [sub_resource type="Animation" id="Animation_d14el"]
 length = 0.001
@@ -106,42 +106,30 @@ _data = {
 }
 
 [node name="LevelCard" type="Area2D" unique_id=1441178161]
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.47, 0.47)
 script = ExtResource("1_c7sq6")
 
 [node name="Card" type="Node2D" parent="." unique_id=126732787]
 texture_filter = 1
-position = Vector2(0, 54)
+position = Vector2(0, 70)
 
 [node name="Front" type="Node2D" parent="Card" unique_id=740319272]
 
 [node name="Base" type="Sprite2D" parent="Card/Front" unique_id=1111835353]
-position = Vector2(-34, -109)
-texture = ExtResource("4_sheet")
+position = Vector2(-50, -140)
 centered = false
-region_enabled = true
-region_rect = Rect2(166, 33, 68, 109)
-
-[node name="Background" type="Sprite2D" parent="Card/Front" unique_id=1068079766]
-modulate = Color(0.75, 0.75, 0.75, 1)
-position = Vector2(-29, -104)
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 58, 99)
 
 [node name="Animal" type="Sprite2D" parent="Card/Front" unique_id=64207904]
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 
 [node name="IdleAnimation" type="AnimationPlayer" parent="Card/Front" unique_id=1455211660]
 autoplay = &"idle"
 
 [node name="Back" type="Sprite2D" parent="Card" unique_id=126732789]
 visible = false
-texture = ExtResource("4_sheet")
+texture = ExtResource("4_back")
 centered = false
-offset = Vector2(-34, -109)
-region_enabled = true
-region_rect = Rect2(54, 562, 68, 109)
+offset = Vector2(-50, -140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=92004564]
 shape = SubResource("CircleShape2D_h7n1j")

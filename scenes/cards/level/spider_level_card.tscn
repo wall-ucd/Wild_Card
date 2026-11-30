@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_spider.png" id="2_card"]
+[ext_resource type="Texture2D" path="res://assets/animals/spider/sprite_sheets/spider_sprite_sheet.png" id="3_animal"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_spider.png" id="4_back"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+length = 1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animal:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [144, 145, 146, 147, 148]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_idle"]
+_data = {
+&"idle": SubResource("Animation_idle")
+}
+
+[node name="SpiderLevelCard" instance=ExtResource("1_base")]
+animal = 8
+
+[node name="Base" parent="Card/Front"]
+texture = ExtResource("2_card")
+
+[node name="Animal" parent="Card/Front"]
+position = Vector2(-12, -84)
+texture = ExtResource("3_animal")
+hframes = 9
+vframes = 20
+frame = 144
+
+[node name="IdleAnimation" parent="Card/Front"]
+libraries/ = SubResource("AnimationLibrary_idle")
+
+[node name="Back" parent="Card"]
+texture = ExtResource("4_back")

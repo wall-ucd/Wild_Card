@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dvymsyoubl0"]
+
+[ext_resource type="Texture2D" uid="uid://ctl731g4npuyl" path="res://assets/ui/wild_card.png" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://8n68tlbrunjp" path="res://scripts/menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://cc5omy8etoc3q" path="res://assets/environments/swamp/background/background.png" id="2_ouk20"]
+
+[node name="Menu" type="Control" unique_id=942476872]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleScreen" type="Control" parent="." unique_id=2017994553]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_mae5d")
+
+[node name="TextureRect" type="TextureRect" parent="TitleScreen" unique_id=760411024]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.692017
+offset_top = -20.0
+offset_right = 1132.6927
+offset_bottom = 813.0
+grow_horizontal = 2
+texture = ExtResource("2_ouk20")
+
+[node name="Title" type="TextureRect" parent="TitleScreen" unique_id=1965642328]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 364.0
+offset_top = 40.0
+offset_right = 1004.0
+offset_bottom = 459.0
+grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_lti8b")
+
+[node name="PlayButton" type="Button" parent="TitleScreen" unique_id=1299277237]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 380.0
+offset_top = 360.0
+offset_right = 580.0
+offset_bottom = 520.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Play"
+
+[node name="LevelSelectButton" type="Button" parent="TitleScreen" unique_id=1061528052]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 560.0
+offset_top = 360.0
+offset_right = 760.0
+offset_bottom = 520.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level
+Select"

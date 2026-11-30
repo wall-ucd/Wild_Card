@@ -6,7 +6,8 @@ extends Area2D
 #
 # Call these from your code:
 #  faceLeft(true / false)                       turn the animal around
-#  updateAnimation(velocity, onFloor, delta)    call every frame. Plays idle / walk / jump / land by itself
+#  updateAnimation(velocity, onFloor, delta, onWall)    call every frame. Plays idle / walk / jump / land
+#                                               (and wallFrames while clinging to a wall) by itself
 #  playAbility()                                plays the animal's ability animation (dash, pounce...)
 #  isPlayingAbility()                           true while the ability animation is playing
 #
@@ -21,6 +22,11 @@ extends Area2D
 @export var walkSpeed := 0.0 # speed the walk looks right at. Walks faster when moving faster (0 = never)
 @export var facesLeft := false # true if the sprite sheet faces left
 
+@export_group("Restrictions")
+# What the player can't do while transformed into this animal (set these in the Inspector).
+@export var canJump := true  # false = the jump button does nothing (e.g. the mouse)
+@export var canMove := true  # false = left/right do nothing
+
 @export_group("Jump")
 @export var hopFrames: Array[int] = [] # little hop when leaving the ground
 @export var airFrame := -1 # frame held in the air until landing (-1 = no jump frames)
@@ -30,6 +36,10 @@ extends Area2D
 @export var abilityFrames: Array[int] = [] # frames to play for the ability...
 @export var abilityFps := 12.0
 @export var abilityAnim := "" # ...or an animation from the AnimationPlayer
+
+@export_group("Wall")
+@export var wallFrames: Array[int] = [] # looped while clinging to a wall (the spider)
+@export var wallFps := 8.0
 
 const HOP_FPS = 24.0
 const LAND_FPS = 14.0
@@ -74,7 +84,7 @@ func isPlayingAbility() -> bool:
 	return abilityAnim != "" and currentAnim == abilityAnim and $AnimationPlayer.is_playing()
 
 
-func updateAnimation(velocity: Vector2, onFloor: bool, delta: float) -> void:
+func updateAnimation(velocity: Vector2, onFloor: bool, delta: float, onWall := false) -> void:
 	# first time: start in the air pose if we're already in the air
 	if firstUpdate:
 		firstUpdate = false
@@ -95,6 +105,16 @@ func updateAnimation(velocity: Vector2, onFloor: bool, delta: float) -> void:
 			playHandFrames(landFrames, LAND_FPS)
 	wasOnFloor = onFloor
 	lastYVelocity = velocity.y
+
+	# clinging to a wall
+	if onWall and not onFloor and wallFrames.size() > 0:
+		if currentAnim != "":
+			$AnimationPlayer.stop()
+			currentAnim = ""
+		handFrames = []
+		handTimer += delta
+		$Sprite2D.frame = wallFrames[int(handTimer * wallFps) % wallFrames.size()]
+		return
 
 	# frames being played by hand (hop, landing or ability)
 	if handFrames.size() > 0:
