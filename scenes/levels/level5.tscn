@@ -37,6 +37,10 @@ scale = Vector2(0.75, 0.75)
 position = Vector2(1040, 587)
 scale = Vector2(0.75, 0.75)
 
+[node name="ThirdFrog" parent="Cards" unique_id=866478281 instance=ExtResource("card_Frog")]
+position = Vector2(109.99988, 961.0001)
+scale = Vector2(0.75, 0.75)
+
 [node name="HedgehogCard" parent="Cards" unique_id=404810811 instance=ExtResource("card_Hedgehog")]
 position = Vector2(956, 171)
 scale = Vector2(0.75, 0.75)
