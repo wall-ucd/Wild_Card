@@ -2,6 +2,7 @@ class_name Globals
 extends Node
 
 var level = 0
+var levelsBeaten = 5
 @export var playerDieCount:int = 0
 
 

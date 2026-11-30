@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dxcpmhyw3cdpl"]
+
+[ext_resource type="Script" uid="uid://d4camrr726s85" path="res://scripts/ui/level_select_button.gd" id="1_en4eo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en4eo"]
+bg_color = Color(0, 0.3333335, 1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0, 0.2000001, 0.6, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydbs6"]
+bg_color = Color(0.6, 0.3, 0, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.36, 0.18, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3e1u"]
+bg_color = Color(1, 0.5, 0, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.6, 0.3, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xil4x"]
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.36, 0.36, 0.36, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 2
+
+[node name="LevelSelectButton" type="Button" unique_id=389636695]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_en4eo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ydbs6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c3e1u")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xil4x")
+disabled = true
+text = "1"
+script = ExtResource("1_en4eo")
+metadata/_custom_type_script = "uid://d4camrr726s85"

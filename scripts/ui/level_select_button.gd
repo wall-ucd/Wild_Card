@@ -1,13 +1,16 @@
-extends Control
+class_name LevelSelectButton
+extends Button
 
+var level : int
 
-func startGame() -> void:
-	GlobalVariables.level = 1
-	get_tree().change_scene_to_file("res://world.tscn")
+func init(pos : Vector2, number : int) -> void:
+	position = pos - size/2
+	level = number
+	text = str(number + 1)
+	pass
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$PlayButton.pressed.connect(startGame)
 	pass # Replace with function body.
 
 
