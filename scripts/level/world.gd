@@ -24,6 +24,7 @@ func load_level(scene_path: String) -> void:
 		$LevelContainer.remove_child(old_level)
 		old_level.queue_free()
 	current_level = next_level
+	$SignalManager.onDeath()
 	$LevelContainer.add_child(current_level)
 	for node in current_level.find_children("*", "Area2D", true, false):
 		if node.has_signal("level_requested"):

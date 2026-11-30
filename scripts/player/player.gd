@@ -31,6 +31,9 @@ var _dead:bool = false
 var _last_teleported_position:Vector2 = Vector2(0, 0)
 var previous_frame_position:Vector2
 signal died_and_respawned
+signal setAbilityUsability(type : Globals.animal_type, val : bool)
+signal addEffect(type : Globals.animal_type)
+signal removeEffect(type : Globals.animal_type)
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 
@@ -83,21 +86,22 @@ func enter_shrink_zone():
 func exit_shrink_zone():
 	inShrinkDeathZone = false
 
-# I personally think it makes more sense to store the abilities in an array, like abilities[CAT]
-# As it is, this function needs to be updated as new animals are added
 func use_ability(animal : Globals.animal_type):
-	
-	
 	if(animal == Globals.animal_type.BUNNY):
 		ability1.execute(self)
 	if(animal == Globals.animal_type.HEDGEHOG):
 		ability2.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.HEDGEHOG, false)
 	if(animal == Globals.animal_type.BAT):
 		ability3.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.BAT, false)
 	if(animal == Globals.animal_type.CAT):
 		ability4.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.CAT, false)
 	if(animal == Globals.animal_type.FROG):
 		ability5.execute(self)
+		setAbilityUsability.emit(Globals.animal_type.FROG, false)
+	
 
 	if(animal == Globals.animal_type.MOUSE):
 		ability7.execute(self)
@@ -108,6 +112,9 @@ func use_ability(animal : Globals.animal_type):
 	#	ability0.execute(self)
 	if(animal == Globals.animal_type.AXOLOTL):
 		ability0.execute(self)
+	
+	# Add effect
+	addEffect.emit(animal)
 
 func _physics_process(delta: float):
 	if _dead:
@@ -162,6 +169,8 @@ func _physics_process(delta: float):
 		jumpCount -= delta
 		if jumpCount <= 0:
 			jumpBoost = false
+			setAbilityUsability.emit(Globals.animal_type.FROG, true)
+			removeEffect.emit(Globals.animal_type.FROG)
 			jump_velocity = DEFAULT_JUMP_VELOCITY
 			jumpCount = JUMP_DURATION
 	
@@ -169,6 +178,8 @@ func _physics_process(delta: float):
 		speedCount -= delta
 		if speedCount <= 0:
 			speedBoost = false
+			setAbilityUsability.emit(Globals.animal_type.CAT, true)
+			removeEffect.emit(Globals.animal_type.CAT)
 			movement_speed = DEFAULT_MOVE_VELOCITY
 			speedCount = SPEED_DURATION
 			Engine.time_scale = 1.0
@@ -177,6 +188,8 @@ func _physics_process(delta: float):
 		glideCount -= delta
 		if glideCount <= 0 || is_on_floor():
 			gliding = false
+			setAbilityUsability.emit(Globals.animal_type.BAT, true)
+			removeEffect.emit(Globals.animal_type.BAT)
 			glideCount = GLIDE_DURATION
 			gravity = DEFAULT_GRAVITY
 	
@@ -184,6 +197,8 @@ func _physics_process(delta: float):
 		dashCount -= delta
 		if dashCount <= 0:
 			dashing = false
+			setAbilityUsability.emit(Globals.animal_type.HEDGEHOG, true)
+			removeEffect.emit(Globals.animal_type.HEDGEHOG)
 			dashCount = DASH_DURATION
 	elif wallJumping:
 		wallCount -= delta
@@ -200,7 +215,10 @@ func _physics_process(delta: float):
 
 	super(delta)
 	_manage_animation_tree_state()
-
+	
+	# Extra ability signaling
+	setAbilityUsability.emit(Globals.animal_type.BUNNY, !is_on_floor() && !gliding)
+	setAbilityUsability.emit(Globals.animal_type.BAT, !is_on_floor())
 
 func _ready():
 	super()

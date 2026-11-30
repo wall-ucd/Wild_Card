@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://crd3p06tmsusl"]
+
+[ext_resource type="Script" uid="uid://r84dv2fe2r4d" path="res://scripts/ui/effect_bar.gd" id="1_ix0vv"]
+
+[node name="EffectBar" type="Control" unique_id=1828219787]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ix0vv")
+metadata/_custom_type_script = "uid://r84dv2fe2r4d"
