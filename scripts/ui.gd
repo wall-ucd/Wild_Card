@@ -12,7 +12,16 @@ func setAbilityUsability(type : Globals.animal_type, val : bool):
 	$CardDisplay.setAbilityUsability(type, val)
 func resetAbilityUsability():
 	$CardDisplay.resetAbilityUsability()
-	
+
+func addEffect(type : Globals.animal_type) -> void:
+	$EffectDisplay.addEffect(type)
+
+func removeEffect(type : Globals.animal_type) -> void:
+	$EffectDisplay.removeEffect(type)
+
+func clearEffects() -> void:
+	$EffectDisplay.clearEffects()
+
 func incrementAttempts() -> void:
 	attempts += 1
 	$In_Game/Top_Text/Attempts_Counter.text = "Attempts: " + str(attempts)
