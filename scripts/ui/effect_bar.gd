@@ -17,7 +17,6 @@ func _draw() -> void:
 	const startAngle := 0.0
 	var endAngle : float = 2 * PI * updateCallable.call()
 	const angleOffset = -PI/2
-	print("HI")
 	var deltaAngle = (endAngle - startAngle) / (NUM_VERTICES - 1)
 	
 	# Add outer vertices
@@ -33,8 +32,6 @@ func _draw() -> void:
 		var x = INNER_RADIUS * cos(curAngle + angleOffset)
 		var y = INNER_RADIUS * sin(curAngle + angleOffset)
 		points.append(Vector2(x, y))
-		print("global:" , global_position)
-		print("local: ", position)
 	
 	draw_colored_polygon(points, color)
 	

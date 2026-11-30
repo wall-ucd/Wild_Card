@@ -48,7 +48,6 @@ func addEffect(animal : Globals.animal_type) -> void:
 	var newEffectY = BAR_Y_POS - (BAR_Y_DELTA * effects.size())
 	newEffect.init(Vector2(BAR_X_POS, newEffectY), animal, color, updateCallable)
 	effects.push_back(newEffect)
-	print("num effects: ", effects.size())
 	add_child(newEffect)
 
 func removeEffect(animal : Globals.animal_type):

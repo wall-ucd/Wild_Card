@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="WildCard"
-run/main_scene="uid://b2h4mi8ypha3p"
+run/main_scene="uid://dvymsyoubl0"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

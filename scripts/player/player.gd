@@ -167,7 +167,7 @@ func _physics_process(delta: float):
 	_manage_animation_tree_state()
 	
 	# Extra ability signaling
-	setAbilityUsability.emit(Globals.animal_type.BUNNY, !is_on_floor())
+	setAbilityUsability.emit(Globals.animal_type.BUNNY, !is_on_floor() && !gliding)
 	setAbilityUsability.emit(Globals.animal_type.BAT, !is_on_floor())
 
 func _ready():
