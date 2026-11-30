@@ -42,6 +42,7 @@ var ability4:Command #speed boost
 var ability5:Command #jump boost
 var ability6:Command #wall jump
 var ability7:Command #shrink
+var ability8:Command #Slowdown speed up
 
 func teleport_to_spawn(spawn_position: Vector2) -> void:
 	# Set the checkpoint explicitly, including short-distance level transitions.
@@ -67,6 +68,7 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	shrunk = false
 	shrunkCount = SHRINK_DURATION
 	scale = Vector2(1, 1)
+	Engine.time_scale = 1.0
 
 
 func take_damage():
@@ -101,7 +103,9 @@ func use_ability(animal : Globals.animal_type):
 		ability7.execute(self)
 	
 	if(animal == Globals.animal_type.SNAIL):
-		ability0.execute(self)
+		ability8.execute(self)
+	#if(animal == Globals.animal_type.MOUSE):
+	#	ability0.execute(self)
 	if(animal == Globals.animal_type.AXOLOTL):
 		ability0.execute(self)
 
@@ -167,6 +171,7 @@ func _physics_process(delta: float):
 			speedBoost = false
 			movement_speed = DEFAULT_MOVE_VELOCITY
 			speedCount = SPEED_DURATION
+			Engine.time_scale = 1.0
 	
 	if gliding:
 		glideCount -= delta
@@ -218,7 +223,7 @@ func bind_player_input_commands():
 	ability5 = JumpBoostCommand.new()
 	ability6 = WallJumpCommand.new()
 	ability7 = ShrinkCommand.new()
-
+	ability8 = SlowDownSpeedUpCommand.new()
 
 func unbind_player_input_commands():
 	right_cmd = IdleCommand.new()
