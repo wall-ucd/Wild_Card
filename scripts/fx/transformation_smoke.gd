@@ -1,18 +1,6 @@
 class_name TransformationSmoke
 extends AnimatedSprite2D
 
-# The smoke puff for turning into an animal (scenes/fx/transformation_smoke.tscn).
-# It plays as soon as it becomes visible, then hides itself again when it's done.
-#
-# How to use it:
-#  - Put it in a scene (hidden) and call show() whenever you want a puff, or
-#  - instance it into the level where you want it (it plays straight away).
-#
-# The first frame is a big solid cloud, so the "covered" signal is the moment to
-# hide the player and show the animal (if you instance it, connect it before add_child).
-# "finished" is sent when the smoke is gone.
-# The 4 Outline nodes are dark copies 1 pixel out so it shows up on white clouds.
-
 signal covered
 signal finished
 

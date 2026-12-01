@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/environments/seasonal/winter_world/background/complete_static_bg_288x208.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_bunny.png" id="2_card"]
 [ext_resource type="Texture2D" path="res://assets/animals/bunny/sprite_sheets/bunny_1_16x16_animation.png" id="3_animal"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_bunny.png" id="4_back"]
 
 [sub_resource type="Animation" id="Animation_idle"]
 length = 1.35
@@ -28,12 +29,11 @@ _data = {
 [node name="BunnyLevelCard" instance=ExtResource("1_base")]
 animal = 3
 
-[node name="Background" parent="Card/Front"]
-texture = ExtResource("2_background")
-region_rect = Rect2(96, 109, 58, 99)
+[node name="Base" parent="Card/Front"]
+texture = ExtResource("2_card")
 
 [node name="Animal" parent="Card/Front"]
-position = Vector2(-7, -46)
+position = Vector2(-3, -81)
 texture = ExtResource("3_animal")
 hframes = 11
 vframes = 34
@@ -41,3 +41,6 @@ frame = 209
 
 [node name="IdleAnimation" parent="Card/Front"]
 libraries/ = SubResource("AnimationLibrary_idle")
+
+[node name="Back" parent="Card"]
+texture = ExtResource("4_back")

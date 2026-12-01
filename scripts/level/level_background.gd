@@ -2,22 +2,13 @@
 class_name LevelBackground
 extends Node2D
 
-# Parallax background for a level.
-# Put this inside the level's "Background" CanvasLayer and pick a scenery in the Inspector.
-# It copies the layers from that scenery scene (the *_scenery.tscn files) and:
-#  - scales them by a whole number so the pixel art stays sharp
-#  - makes them big enough to fill the screen
-#  - moves each layer at its own speed when the camera moves (parallax)
-#  - keeps the clouds drifting (autoscroll)
-# If you change the layers in the scenery scene, every level using it changes too.
-
 @export_file("*_scenery.tscn") var scenery := "res://assets/environments/seasonal/grassland/grassland_scenery.tscn":
 	set(newScenery):
 		scenery = newScenery
 		if is_inside_tree():
 			makeLayers()
 
-var layers = [] # each one is {"sprite", "parallax", "speed", "drift"}
+var layers = []
 var pixelScale := 1
 
 
@@ -68,6 +59,9 @@ func makeLayers() -> void:
 			# autoscroll is in the scenery's scaled pixels, so divide by its scale
 			"speed": parallax.autoscroll.x / abs(original.scale.x),
 			"drift": 0.0,
+			"frames": original.get_meta("frames", []),
+			"fps": float(original.get_meta("frames_fps", 3.0)),
+			"time": 0.0,
 		})
 
 	sceneryCopy.free()
@@ -94,6 +88,17 @@ func resizeLayers() -> void:
 
 func _process(delta: float) -> void:
 	scrollLayers(delta)
+	animateLayers(delta)
+
+
+func animateLayers(delta: float) -> void:
+	for layer in layers:
+		if layer.frames.size() < 2:
+			continue
+		layer.time += delta
+		var frame: Texture2D = layer.frames[int(layer.time * layer.fps) % layer.frames.size()]
+		if layer.sprite.texture != frame:
+			layer.sprite.texture = frame
 
 
 func scrollLayers(delta: float) -> void:

@@ -1,15 +1,11 @@
 [gd_scene format=4 uid="uid://3qaq347d4hia"]
 
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="2_8a7m2"]
-[ext_resource type="SpriteFrames" uid="uid://b25o2nwofva0v" path="res://assets/environments/swamp/sprite_frames/coin.tres" id="5_nkeig"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="6_nfihu"]
-[ext_resource type="Script" uid="uid://ciek5k5ncsnt8" path="res://scripts/level/teleport_system.gd" id="7_coin_teleport"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="98_levelbg"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="card_hedgehog"]
 [ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_jprdt"]
-radius = 18.0
 
 [node name="Level1" type="Node2D" unique_id=905451117]
 texture_filter = 1
@@ -32,26 +28,14 @@ tile_set = ExtResource("2_8a7m2")
 position = Vector2(590, 555)
 scale = Vector2(0.75, 0.75)
 
-[node name="Coin" type="Area2D" parent="." unique_id=105208153]
-position = Vector2(1233, 514)
-collision_layer = 0
-script = ExtResource("7_coin_teleport")
+[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+position = Vector2(1233, 544)
 next_level = "res://scenes/levels/level2.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin" unique_id=1297080884]
-shape = SubResource("CircleShape2D_jprdt")
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Coin" unique_id=771036589]
-scale = Vector2(3, 3)
-sprite_frames = ExtResource("5_nkeig")
-animation = &"coin"
-autoplay = "coin"
-
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1914183881]
-position = Vector2(102, 467)
+position = Vector2(102, 476)
 
 [node name="CameraPosition" type="Marker2D" parent="SpawnPoint" unique_id=1081378420]
-position = Vector2(504, -26)
+position = Vector2(504, -35)
 
 [node name="LevelKillzone" parent="." unique_id=1300237386 instance=ExtResource("6_nfihu")]
 position = Vector2(624, 800)

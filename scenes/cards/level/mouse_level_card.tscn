@@ -1,10 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/environments/seasonal/autumn_forest/background/complete_static_bg_288x208.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_mouse.png" id="2_card"]
 [ext_resource type="Texture2D" path="res://assets/animals/rodent/sprite_sheets/mouse.png" id="3_animal"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_mouse.png" id="4_back"]
 
 [sub_resource type="Animation" id="Animation_idle"]
+length = 1
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -16,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [7, 6, 7, 8]
+"values": [4, 3, 4, 5]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_idle"]
@@ -27,16 +29,18 @@ _data = {
 [node name="MouseLevelCard" instance=ExtResource("1_base")]
 animal = 5
 
-[node name="Background" parent="Card/Front"]
-texture = ExtResource("2_background")
-region_rect = Rect2(96, 109, 58, 99)
+[node name="Base" parent="Card/Front"]
+texture = ExtResource("2_card")
 
 [node name="Animal" parent="Card/Front"]
-position = Vector2(0, -56)
+position = Vector2(6, -99)
 texture = ExtResource("3_animal")
 hframes = 3
 vframes = 4
-frame = 7
+frame = 4
 
 [node name="IdleAnimation" parent="Card/Front"]
 libraries/ = SubResource("AnimationLibrary_idle")
+
+[node name="Back" parent="Card"]
+texture = ExtResource("4_back")
