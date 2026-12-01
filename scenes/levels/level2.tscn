@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://c4iy73n7hh6oy"]
 
-[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/cat_level_card.tscn" id="card_Cat"]
 [ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="killzone"]
 [ext_resource type="PackedScene" uid="uid://11fau8msua5j" path="res://scenes/moving_platform_horizontal.tscn" id="moving_platform"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="TileSet" uid="uid://b5ai8oyx0q43q" path="res://assets/environments/hazards/spikes/spike_tileset.tres" id="spikes"]
 [ext_resource type="TileSet" uid="uid://0wxm88u6kxs4" path="res://assets/environments/seasonal/tropics/tropics_tileset.tres" id="terrain"]
 
@@ -40,7 +40,7 @@ default_color = Color(0.29, 0.21, 0.28, 0.65)
 [node name="UpperFerry" parent="Shuttles" unique_id=11486069 instance=ExtResource("moving_platform")]
 position = Vector2(701, 239)
 
-[node name="Spikes" type="TileMapLayer" parent="Shuttles/UpperFerry" unique_id=1734840607]
+[node name="Spikes" type="TileMapLayer" parent="Shuttles/UpperFerry/moving_platform_horizontal" parent_id_path=PackedInt32Array(11486069, 658750987) index="5" unique_id=1734840607]
 position = Vector2(-16, -50)
 tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAQACAAAAAAAAAAAAAQA=")
 tile_set = ExtResource("spikes")
@@ -54,7 +54,7 @@ default_color = Color(0.29, 0.21, 0.28, 0.65)
 [node name="ReturnFerry" parent="Shuttles" unique_id=508298709 instance=ExtResource("moving_platform")]
 position = Vector2(1268, 720)
 
-[node name="Spikes" type="TileMapLayer" parent="Shuttles/ReturnFerry" unique_id=1612382453]
+[node name="Spikes" type="TileMapLayer" parent="Shuttles/ReturnFerry/moving_platform_horizontal" parent_id_path=PackedInt32Array(508298709, 658750987) index="5" unique_id=1612382453]
 position = Vector2(-16, -50)
 tile_map_data = PackedByteArray("AAD+/wAAAAAAAAAAAQD//wAAAAAAAAAAAQA=")
 tile_set = ExtResource("spikes")
@@ -79,9 +79,10 @@ offset_right = 742.0
 offset_bottom = 112.0
 text = "Run faster with Cat!"
 
-[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+[node name="ExitPortal" parent="." unique_id=1897683821 instance=ExtResource("portal_scene")]
 position = Vector2(153, 832)
 next_level = "res://scenes/levels/level3.tscn"
+
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1879660961]
 position = Vector2(148, 188)
 
@@ -91,3 +92,6 @@ position = Vector2(876, 412)
 [node name="LevelKillzone" parent="." unique_id=910778345 instance=ExtResource("killzone")]
 position = Vector2(1024, 1216)
 scale = Vector2(128, 2)
+
+[editable path="Shuttles/UpperFerry"]
+[editable path="Shuttles/ReturnFerry"]
