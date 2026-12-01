@@ -3,7 +3,7 @@ extends Control
 signal goToLevelSelect
 
 func startGame() -> void:
-	GlobalVariables.level = 1
+	GlobalVariables.level = 0
 	get_tree().change_scene_to_file("res://world.tscn")
 
 func signalLevelSelect():

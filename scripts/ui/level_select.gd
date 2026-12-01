@@ -21,6 +21,10 @@ func updateLevelsEnabled() -> void:
 	# end for
 # end function
 
+func goToLevel(level : int) -> void:
+	GlobalVariables.level = level
+	get_tree().change_scene_to_file("res://world.tscn")
+
 func _ready() -> void:
 	var numRows = ceil(numLevels / numColumns)
 	var iconsRegionWidth = (numColumns - 1) * spacing
@@ -32,6 +36,7 @@ func _ready() -> void:
 		var posY = (size.y / 2) + (spacing * row) - iconsRegionHeight/2
 		var newButton := buttonPreload.instantiate()
 		newButton.init(Vector2(posX, posY), i)
+		newButton.selected.connect(goToLevel)
 		levelIcons.push_back(newButton)
 		add_child(newButton)
 	# end for

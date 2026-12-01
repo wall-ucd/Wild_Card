@@ -2,6 +2,10 @@ class_name LevelSelectButton
 extends Button
 
 var level : int
+signal selected(level : int)
+
+func signalSelected() -> void:
+	selected.emit(level)
 
 func init(pos : Vector2, number : int) -> void:
 	position = pos - size/2
@@ -11,7 +15,7 @@ func init(pos : Vector2, number : int) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pressed.connect(signalSelected)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

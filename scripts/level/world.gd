@@ -1,12 +1,21 @@
 extends Node2D
 
+const levels = [
+	"res://scenes/levels/tutorial_level.tscn",
+	"res://scenes/levels/level1.tscn",
+	"res://scenes/levels/level2.tscn",
+	"res://scenes/levels/level3.tscn",
+	"res://scenes/levels/level4.tscn",
+	"res://scenes/levels/level5.tscn",
+]
+
 @export_file("*.tscn") var starting_level := "res://scenes/levels/tutorial_level.tscn"
 var fallback_level := "res://scenes/levels/test_level.tscn"
 
 var current_level: Node2D
 
 func _ready() -> void:
-	load_level(starting_level)
+	load_level(levels[GlobalVariables.level])
 
 func load_level(scene_path: String) -> void:
 	var target := scene_path if ResourceLoader.exists(scene_path) else fallback_level
