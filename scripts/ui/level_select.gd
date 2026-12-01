@@ -18,11 +18,10 @@ func signalTitleScreen():
 func updateLevelsEnabled() -> void:
 	for i in numLevels:
 		levelIcons[i].disabled = (i > GlobalVariables.levelsBeaten) && !unlockAll
-	# end for
-# end function
 
 func goToLevel(level : int) -> void:
 	GlobalVariables.level = level
+	MusicManager.play_gameplay_music()
 	get_tree().change_scene_to_file("res://world.tscn")
 
 func _ready() -> void:
@@ -39,13 +38,9 @@ func _ready() -> void:
 		newButton.selected.connect(goToLevel)
 		levelIcons.push_back(newButton)
 		add_child(newButton)
-	# end for
-	
+
 	$Back.pressed.connect(signalTitleScreen)
 	updateLevelsEnabled()
-# end function
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
