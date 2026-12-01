@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bimos68s8apww"
+path="res://.godot/imported/Looking at stock photos of tropical islands on my computer.mp3-d4e86be2528f4a60a070b3b07c90f8b2.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/Looking at stock photos of tropical islands on my computer.mp3"
+dest_files=["res://.godot/imported/Looking at stock photos of tropical islands on my computer.mp3-d4e86be2528f4a60a070b3b07c90f8b2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5r5b14cgt4kl"
+path="res://.godot/imported/The kangaroo plushie on my desk makes me want to cry.mp3-38544c5304c2a924e491d3bbae0e2469.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/The kangaroo plushie on my desk makes me want to cry.mp3"
+dest_files=["res://.godot/imported/The kangaroo plushie on my desk makes me want to cry.mp3-38544c5304c2a924e491d3bbae0e2469.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -47,4 +47,5 @@ func _process(_delta: float) -> void:
 	var hours: int = int(elapsed_seconds / 3600)
 	var minutes: int = int((elapsed_seconds % 3600) / 60)
 	var seconds: int = elapsed_seconds % 60
+
 	$In_Game/Top_Text/Stopwatch.text = "Time: %02d:%02d:%02d" % [hours, minutes, seconds]

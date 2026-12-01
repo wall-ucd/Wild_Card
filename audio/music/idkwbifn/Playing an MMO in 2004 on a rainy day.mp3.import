@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxs687cjxcsdv"
+path="res://.godot/imported/Playing an MMO in 2004 on a rainy day.mp3-e9e73e20f175e4bf52b3d908cc45bfb9.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/Playing an MMO in 2004 on a rainy day.mp3"
+dest_files=["res://.godot/imported/Playing an MMO in 2004 on a rainy day.mp3-e9e73e20f175e4bf52b3d908cc45bfb9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

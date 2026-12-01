@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://q2ms0yntepyc"
 [autoload]
 
 GlobalVariables="*uid://c7jub6vk6p72a"
+MusicManager="*uid://bu7t3smh0hdr5"
 
 [display]
 

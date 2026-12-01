@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://c6jdn8c1gnvfo" path="res://assets/ui/reset.png" id="5_ioo17"]
 [ext_resource type="PackedScene" uid="uid://c8ynv1hsaiyq6" path="res://scenes/ui/effect_display.tscn" id="6_gbfbk"]
 [ext_resource type="Texture2D" uid="uid://c53sm1vo1ylj1" path="res://assets/ui/home.png" id="6_wse8f"]
-[ext_resource type="AudioStream" uid="uid://c02inkw8cm6gx" path="res://audio/music/background game song updated.mp3" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://cimlhnuj3uydv" path="res://scripts/level/world.gd" id="8_world"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbfbk"]
@@ -185,10 +184,5 @@ ABILITY_DEBUG = true
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=1778749065]
 position = Vector2(1.5, 7.5)
 shape = SubResource("RectangleShape2D_dwbse")
-
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1269629695]
-stream = ExtResource("7_pkg7o")
-autoplay = true
-bus = &"Background Music"
 
 [editable path="Player"]
