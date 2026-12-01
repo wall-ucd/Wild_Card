@@ -1,5 +1,8 @@
 extends Control
 
+signal retryLevel
+signal toMainMenu
+
 var attempts : int = 1
 var start_time: int = 0
 
@@ -11,6 +14,7 @@ func addCard(type : Globals.animal_type) -> void:
 	
 func setAbilityUsability(type : Globals.animal_type, val : bool):
 	$CardDisplay.setAbilityUsability(type, val)
+
 func resetAbilityUsability():
 	$CardDisplay.resetAbilityUsability()
 
@@ -26,17 +30,22 @@ func clearEffects() -> void:
 func incrementAttempts() -> void:
 	attempts += 1
 	$In_Game/Top_Text/Attempts_Counter.text = "Attempts: " + str(attempts)
-	
-# Called when the node enters the scene tree for the first time.
+
+func signalRetryLevel() -> void:
+	retryLevel.emit()
+
+func signalToMainMenu() -> void:
+	toMainMenu.emit()
+
 func _ready() -> void:
+	$In_Game/Retry.pressed.connect(signalRetryLevel)
+	$In_Game/Menu.pressed.connect(signalToMainMenu)
 	start_time = Time.get_ticks_msec()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	var elapsed_seconds = int((Time.get_ticks_msec() - start_time) / 1000.0)
-
-	var hours = elapsed_seconds / 3600
-	var minutes = (elapsed_seconds % 3600) / 60
-	var seconds = elapsed_seconds % 60
+	var elapsed_seconds: int = int((Time.get_ticks_msec() - start_time) / 1000.0)
+	var hours: int = int(elapsed_seconds / 3600)
+	var minutes: int = int((elapsed_seconds % 3600) / 60)
+	var seconds: int = elapsed_seconds % 60
 
 	$In_Game/Top_Text/Stopwatch.text = "Time: %02d:%02d:%02d" % [hours, minutes, seconds]
