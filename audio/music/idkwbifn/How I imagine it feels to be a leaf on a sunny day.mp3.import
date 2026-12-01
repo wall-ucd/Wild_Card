@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ckm4berh6q6ph"
+path="res://.godot/imported/How I imagine it feels to be a leaf on a sunny day.mp3-032a4d60cc0601214dc91e181d5199ae.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/How I imagine it feels to be a leaf on a sunny day.mp3"
+dest_files=["res://.godot/imported/How I imagine it feels to be a leaf on a sunny day.mp3-032a4d60cc0601214dc91e181d5199ae.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

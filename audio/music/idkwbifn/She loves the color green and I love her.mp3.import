@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dq3ak32vluut6"
+path="res://.godot/imported/She loves the color green and I love her.mp3-5f280fe91d3418e34fd63666eea96ee0.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/She loves the color green and I love her.mp3"
+dest_files=["res://.godot/imported/She loves the color green and I love her.mp3-5f280fe91d3418e34fd63666eea96ee0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

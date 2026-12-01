@@ -1,6 +1,7 @@
 extends Control
 
 var attempts : int = 1
+var start_time: int = 0
 
 func clearHand() -> void:
 	$CardDisplay.clearHand()
@@ -28,8 +29,14 @@ func incrementAttempts() -> void:
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	start_time = Time.get_ticks_msec()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _process(_delta: float) -> void:
+	var elapsed_seconds = int((Time.get_ticks_msec() - start_time) / 1000.0)
+
+	var hours = elapsed_seconds / 3600
+	var minutes = (elapsed_seconds % 3600) / 60
+	var seconds = elapsed_seconds % 60
+
+	$In_Game/Top_Text/Stopwatch.text = "Time: %02d:%02d:%02d" % [hours, minutes, seconds]
