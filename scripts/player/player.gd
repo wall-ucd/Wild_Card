@@ -221,6 +221,14 @@ func perform_ability(animal: Globals.animal_type) -> void:
 		Globals.animal_type.SPIDER:
 			pass
 
+func on_death() -> void:
+	# Teleport back to last teleported position
+	# or where the player started.
+	teleport_to_spawn(_last_teleported_position)
+	set_idle_animation()
+	GlobalVariables.playerDieCount += 1
+	_dead = false
+
 func _physics_process(delta: float):
 	_update_card_ui()
 	if in_cutscene:
@@ -228,7 +236,6 @@ func _physics_process(delta: float):
 	if dying:
 		return
 	if _dead:
-		_dead = false
 		_play_death()
 		return
 	if transformation.is_holding():
@@ -367,9 +374,6 @@ func _play_death() -> void:
 	animation_player.speed_scale = 1.0
 	animation_tree.active = true
 	dying = false
-	teleport_to_spawn(_last_teleported_position)
-	set_idle_animation()
-	GlobalVariables.playerDieCount += 1
 	emit_signal("died_and_respawned")
 
 

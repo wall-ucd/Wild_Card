@@ -3,14 +3,19 @@ extends Control
 
 var updateCallable : Callable
 
+const BACK_RADIUS = 80
 const NUM_VERTICES = 40
 const INNER_RADIUS = 60
-const OUTER_RADIUS = 80
+const OUTER_RADIUS = 76
 
 var animal : Globals.animal_type
 var color := Color(0xFF0000FF)
 
 func _draw() -> void:
+	# Draw back
+	draw_circle(Vector2.ZERO, BACK_RADIUS, Color(0x000000A0), true)
+	
+	# Draw Ring
 	var points : PackedVector2Array = []
 	
 	# Add outer vertices
