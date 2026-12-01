@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://n6l313p82rth"
+path="res://.godot/imported/I don't know why I feel ok right now, but it's nice.mp3-2b8e4659da4f925d634ed19b789c1415.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/I don't know why I feel ok right now, but it's nice.mp3"
+dest_files=["res://.godot/imported/I don't know why I feel ok right now, but it's nice.mp3-2b8e4659da4f925d634ed19b789c1415.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

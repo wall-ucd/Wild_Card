@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bl2yt3jf72h7q"
+path="res://.godot/imported/In the museum garden your voice was soft and warm.mp3-f9c6c81baab5d12f245643cb74e222c3.mp3str"
+
+[deps]
+
+source_file="res://audio/music/idkwbifn/In the museum garden your voice was soft and warm.mp3"
+dest_files=["res://.godot/imported/In the museum garden your voice was soft and warm.mp3-f9c6c81baab5d12f245643cb74e222c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
