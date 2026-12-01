@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://3qaq347d4hia"]
 
-[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="2_8a7m2"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="6_nfihu"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="98_levelbg"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="card_hedgehog"]
 [ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 
 [node name="Level1" type="Node2D" unique_id=905451117]
 texture_filter = 1
@@ -28,9 +28,10 @@ tile_set = ExtResource("2_8a7m2")
 position = Vector2(590, 555)
 scale = Vector2(0.75, 0.75)
 
-[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+[node name="ExitPortal" parent="." unique_id=718228834 instance=ExtResource("portal_scene")]
 position = Vector2(1233, 544)
 next_level = "res://scenes/levels/level2.tscn"
+
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1914183881]
 position = Vector2(102, 476)
 

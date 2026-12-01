@@ -33,7 +33,8 @@ var _saved_velocity := Vector2.ZERO
 var _active_time := 0.0
 var _real_time := 0.0
 var _cat_speed_on := false
-
+var _buff_order: Array[int] = []
+var _restoring_buff := false
 
 func is_holding() -> bool:
 	return state == State.HOLD_IN or state == State.HOLD_OUT
@@ -51,7 +52,9 @@ func start(new_animal: Globals.animal_type) -> void:
 	if not ANIMAL_SCENES.has(new_animal):
 		return
 	if state == State.ACTIVE:
-		_stop_ability(animal)
+		if not (animal in Player.LASTING_BUFFS and player.buff_active(animal)):
+			_stop_ability(animal)
+	_restoring_buff = false
 	_hold(true)
 	_set_form(new_animal)
 	animal = new_animal
@@ -69,6 +72,8 @@ func reset() -> void:
 	player.get_node("SpeedAura").hide()
 	player.get_node("WeakenAura").hide()
 	player.get_node("SlowClock").hideNow()
+	_buff_order.clear()
+	_restoring_buff = false
 
 
 func reset_with_smoke() -> void:
@@ -89,19 +94,34 @@ func _physics_process(delta: float) -> void:
 				state = State.ACTIVE
 				_active_time = 0.0
 				_real_time = 0.0
-				form.playAbility()
-				player.perform_ability(animal)
-				if animal == Globals.animal_type.CAT:
-					_cat_speed_on = true
+				
+				if not _restoring_buff:
+					form.playAbility()
+					player.perform_ability(animal)
+					if animal == Globals.animal_type.CAT:
+						_cat_speed_on = true
+					if animal in Player.LASTING_BUFFS:
+						_remember_buff(animal)
+				_restoring_buff = false
 		State.ACTIVE:
 			_active_time += delta
 			_real_time += delta / Engine.time_scale
 			_update_form(player.velocity, delta)
 			if _ability_done() or _active_time >= maxFormTime:
-				_stop_ability(animal)
-				_hold(false)
-				_set_form(null)
-				state = State.HOLD_OUT
+				var previous_animal = animal
+				var latest_buff = _get_latest_active_buff()
+				if latest_buff != null and latest_buff != previous_animal:
+					_stop_ability(previous_animal)
+					_hold(true)
+					_set_form(latest_buff)
+					animal = latest_buff
+					_restoring_buff = true
+					state = State.HOLD_IN
+				else:
+					_stop_ability(animal)
+					_hold(false)
+					_set_form(null)
+					state = State.HOLD_OUT
 		State.HOLD_OUT:
 			_hold_left -= delta
 			if _hold_left <= 0.0:
@@ -120,8 +140,12 @@ func _ability_done() -> bool:
 			return not player.gliding
 		Globals.animal_type.SPIDER:
 			return _active_time >= spiderTime
-		Globals.animal_type.CAT, Globals.animal_type.SNAIL, Globals.animal_type.MOUSE:
-			return _real_time >= buffFormTime
+		Globals.animal_type.CAT:
+			return not player.speedBoost
+		Globals.animal_type.MOUSE:
+			return not player.shrunk
+		Globals.animal_type.SNAIL:
+			return not player.slowTime
 	return not form.isPlayingAbility()
 
 
@@ -190,3 +214,15 @@ func _puff_smoke() -> void:
 	smoke.deleteWhenDone = true
 	smoke.position = Vector2(2, 2)
 	player.add_child(smoke)
+
+func _remember_buff(which: Globals.animal_type) -> void:
+	_buff_order.erase(which)
+	_buff_order.append(which)
+
+
+func _get_latest_active_buff():
+	for i in range(_buff_order.size() - 1, -1, -1):
+		var buff = _buff_order[i]
+		if player.buff_active(buff):
+			return buff
+	return null
