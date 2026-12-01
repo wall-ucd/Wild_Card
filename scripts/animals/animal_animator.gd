@@ -1,41 +1,35 @@
 class_name AnimalAnimator
 extends Area2D
 
-# Plays an animal's animations. It's on the root of every animal scene (scenes/animals/).
-# Each animal's settings (which frames to use etc.) are in the Inspector on that scene.
-#
-# Call these from your code:
-#  faceLeft(true / false)                       turn the animal around
-#  updateAnimation(velocity, onFloor, delta)    call every frame. Plays idle / walk / jump / land by itself
-#  playAbility()                                plays the animal's ability animation (dash, pounce...)
-#  isPlayingAbility()                           true while the ability animation is playing
-#
-# Example
-#  animal.faceLeft(facing == Facing.LEFT)
-#  animal.updateAnimation(velocity, is_on_floor(), delta)
-#  if dashed: animal.playAbility()
-
 @export var idleAnim := "idle"
 @export var walkAnim := "walk"
-@export var walkLeftAnim := "" # only if the animal has its own walk left animation 
-@export var walkSpeed := 0.0 # speed the walk looks right at. Walks faster when moving faster (0 = never)
-@export var facesLeft := false # true if the sprite sheet faces left
+@export var walkLeftAnim := "" 
+@export var walkSpeed := 0.0 
+@export var facesLeft := false 
+
+@export_group("Restrictions")
+@export var canJump := true
+@export var canMove := true
 
 @export_group("Jump")
-@export var hopFrames: Array[int] = [] # little hop when leaving the ground
-@export var airFrame := -1 # frame held in the air until landing (-1 = no jump frames)
+@export var hopFrames: Array[int] = []
+@export var airFrame := -1 
 @export var landFrames: Array[int] = []
 
 @export_group("Ability")
-@export var abilityFrames: Array[int] = [] # frames to play for the ability...
+@export var abilityFrames: Array[int] = [] 
 @export var abilityFps := 12.0
-@export var abilityAnim := "" # ...or an animation from the AnimationPlayer
+@export var abilityAnim := "" 
+
+@export_group("Wall")
+@export var wallFrames: Array[int] = []
+@export var wallFps := 8.0
 
 const HOP_FPS = 24.0
 const LAND_FPS = 14.0
 
 var currentAnim := ""
-var handFrames := [] # frames being played by hand (hop, land, ability)
+var handFrames := [] 
 var handFps := 12.0
 var handTimer := 0.0
 var inAir := false
@@ -46,7 +40,7 @@ var facingLeft := false
 
 
 func _ready() -> void:
-	# we play the animations ourselves so turn off the AnimationTree
+	#turn off the AnimationTree
 	if has_node("AnimationTree"):
 		$AnimationTree.active = false
 	$AnimationPlayer.play(idleAnim)
@@ -74,7 +68,7 @@ func isPlayingAbility() -> bool:
 	return abilityAnim != "" and currentAnim == abilityAnim and $AnimationPlayer.is_playing()
 
 
-func updateAnimation(velocity: Vector2, onFloor: bool, delta: float) -> void:
+func updateAnimation(velocity: Vector2, onFloor: bool, delta: float, onWall := false) -> void:
 	# first time: start in the air pose if we're already in the air
 	if firstUpdate:
 		firstUpdate = false
@@ -82,10 +76,9 @@ func updateAnimation(velocity: Vector2, onFloor: bool, delta: float) -> void:
 		lastYVelocity = velocity.y
 		inAir = not onFloor
 
-	# Jumping (only for animals with jump frames):
-	# little hop when we leave the ground, hold the air frame, then land
+	# Jumping 
 	if airFrame != -1:
-		var launchedMidAir = velocity.y < lastYVelocity - 200 # like the bunny's double jump
+		var launchedMidAir = velocity.y < lastYVelocity - 200 
 		if not onFloor and (wasOnFloor or launchedMidAir):
 			inAir = true
 			if velocity.y < 0: # going up so do the hop (not when walking off a ledge)
@@ -95,6 +88,15 @@ func updateAnimation(velocity: Vector2, onFloor: bool, delta: float) -> void:
 			playHandFrames(landFrames, LAND_FPS)
 	wasOnFloor = onFloor
 	lastYVelocity = velocity.y
+
+	if onWall and not onFloor and wallFrames.size() > 0:
+		if currentAnim != "":
+			$AnimationPlayer.stop()
+			currentAnim = ""
+		handFrames = []
+		handTimer += delta
+		$Sprite2D.frame = wallFrames[int(handTimer * wallFps) % wallFrames.size()]
+		return
 
 	# frames being played by hand (hop, landing or ability)
 	if handFrames.size() > 0:

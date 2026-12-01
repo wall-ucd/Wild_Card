@@ -13,5 +13,6 @@ enum animal_type {
 	SNAIL,
 	MOUSE,
 	AXOLOTL,
-	BAT
+	BAT,
+	SPIDER
 }

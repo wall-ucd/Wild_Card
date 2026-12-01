@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/portal.gd" id="1_portal"]
+[ext_resource type="SpriteFrames" path="res://assets/fx/portals/arcane/arcane_portal_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="PortalTrigger"]
+size = Vector2(36, 80)
+
+[node name="Portal" type="Area2D"]
+texture_filter = 1
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_portal")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -52)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -46)
+shape = SubResource("PortalTrigger")
+
+[node name="PlayerAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -36)

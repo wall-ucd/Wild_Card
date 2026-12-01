@@ -10,12 +10,12 @@ signal card_pickup(card_type)
 
 @export var animal: Globals.animal_type = Globals.animal_type.FROG
 
-const CARD_SIZE = Vector2(68, 109)
+const CARD_SIZE = Vector2(100, 140)
 const FLOAT_HEIGHT = 6.0
 const FLOAT_SPEED = 0.8 # bobs per second
 const SPIN_EVERY = 4.0 # seconds between spins
 const SPIN_TIME = 0.8 # how long one spin takes
-const CARD_BOTTOM = 54.0 # the card is centred on the pickup so its bottom is 54 pixels down
+const CARD_BOTTOM = 70.0 # the card is centred on the pickup so its bottom is 70 pixels down
 const SHADOW_GAP = 12.0
 
 var used = false

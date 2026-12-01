@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cbn4s037lc37c"]
 
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="2_tiles"]
-[ext_resource type="SpriteFrames" uid="uid://b25o2nwofva0v" path="res://assets/environments/swamp/sprite_frames/coin.tres" id="8_coin"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="11_nkeig"]
 [ext_resource type="PackedScene" uid="uid://boq6f00361w1s" path="res://scenes/shrink_death_zone.tscn" id="12_a5rnb"]
 [ext_resource type="PackedScene" uid="uid://11fau8msua5j" path="res://scenes/moving_platform_horizontal.tscn" id="12_eaa0b"]
@@ -13,9 +13,6 @@
 [ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="card_hedgehog"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/mouse_level_card.tscn" id="card_mouse"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/snail_level_card.tscn" id="card_snail"]
-
-[sub_resource type="CircleShape2D" id="CoinShape"]
-radius = 18.0
 
 [node name="TestLevel" type="Node2D" unique_id=956769092]
 texture_filter = 1
@@ -54,20 +51,8 @@ position = Vector2(737, 511)
 [node name="SnailCard" parent="Cards" unique_id=639336272 instance=ExtResource("card_snail")]
 position = Vector2(119, 476)
 
-[node name="Coin" type="Area2D" parent="." unique_id=1588024645]
-position = Vector2(1032, 260)
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin" unique_id=923677370]
-shape = SubResource("CoinShape")
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Coin" unique_id=1007945317]
-scale = Vector2(3, 3)
-sprite_frames = ExtResource("8_coin")
-animation = &"coin"
-autoplay = "coin"
-
+[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+position = Vector2(1032, 288)
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=401263272]
 position = Vector2(48, 222)
 
