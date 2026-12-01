@@ -1,17 +1,13 @@
 [gd_scene format=4 uid="uid://v68aq258l0pg"]
 
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/bat_level_card.tscn" id="card_Bat"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/bunny_level_card.tscn" id="card_Bunny"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/frog_level_card.tscn" id="card_Frog"]
-[ext_resource type="Script" uid="uid://ciek5k5ncsnt8" path="res://scripts/level/teleport_system.gd" id="coin"]
-[ext_resource type="SpriteFrames" uid="uid://b25o2nwofva0v" path="res://assets/environments/swamp/sprite_frames/coin.tres" id="coin_frames"]
 [ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="killzone"]
 [ext_resource type="TileSet" uid="uid://b4f8py7knd0oh" path="res://assets/environments/seasonal/autumn_forest/autumn_forest_tileset.tres" id="terrain"]
-
-[sub_resource type="CircleShape2D" id="CoinShape"]
-radius = 18.0
 
 [node name="Level4" type="Node2D" unique_id=2057745579]
 texture_filter = 1
@@ -62,21 +58,9 @@ offset_right = 910.0
 offset_bottom = 104.0
 text = "Glide with Bat!"
 
-[node name="Coin" type="Area2D" parent="." unique_id=2106073863]
-position = Vector2(1369, 506)
-collision_layer = 0
-script = ExtResource("coin")
+[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+position = Vector2(1369, 544)
 next_level = "res://scenes/levels/level5.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin" unique_id=296296756]
-shape = SubResource("CoinShape")
-
-[node name="Sprite" type="AnimatedSprite2D" parent="Coin" unique_id=894926535]
-scale = Vector2(3, 3)
-sprite_frames = ExtResource("coin_frames")
-animation = &"coin"
-autoplay = "coin"
-
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=934544643]
 position = Vector2(152, 1020)
 

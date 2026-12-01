@@ -48,8 +48,9 @@ func updateText() -> void:
 	$Front/CountBadge/CountLabel.text = str(quantity)
 
 func signalCardPressed():
-	# Check if the card can be used
-	if !canUse:
+	var display := get_parent() as CardDisplay
+	if !canUse or (display and not display.canUse(animal)):
+		shake()
 		return
 	
 	# Emit signal
@@ -59,6 +60,11 @@ func signalCardPressed():
 	decrement()
 	if quantity == 0:
 		removeCard.emit(self)
+
+func shake() -> void:
+	var tween := create_tween()
+	for x in [4.0, -4.0, 3.0, -2.0, 0.0]:
+		tween.tween_property($Front, "position:x", x, 0.04)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -46,16 +46,6 @@ position = Vector2(640, -216)
 scale = Vector2(3, 3)
 texture = ExtResource("4_res")
 
-[node name="Layer3" type="Parallax2D" parent="Background" unique_id=900411789]
-scroll_scale = Vector2(0.7, 1)
-repeat_size = Vector2(864, 0)
-repeat_times = 6
-position = Vector2(640, -216)
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Layer3" unique_id=900419708]
-scale = Vector2(3, 3)
-texture = ExtResource("5_res")
-
 [node name="Layer4" type="Parallax2D" parent="Background" unique_id=900427627]
 scroll_scale = Vector2(0.9, 1)
 repeat_size = Vector2(864, 0)
@@ -65,6 +55,8 @@ position = Vector2(640, -216)
 [node name="Sprite2D" type="Sprite2D" parent="Background/Layer4" unique_id=900435546]
 scale = Vector2(3, 3)
 texture = ExtResource("6_res")
+metadata/frames = [ExtResource("6_res"), ExtResource("5_res")]
+metadata/frames_fps = 3.0
 
 [node name="Props" type="Node2D" parent="." unique_id=900443465]
 

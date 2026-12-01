@@ -1,11 +1,9 @@
 class_name SlowDownSpeedUpCommand
 extends Command
 
-
 func execute(character: Character) -> Status:
-	character.speedBoost = true
-	character.movement_speed = character.DEFAULT_MOVE_VELOCITY * 1.25
+	character.slowTime = true
+	character.slowCount = character.SLOW_DURATION
 	Engine.time_scale = 0.5
-	character.jumpBoost = true
-	character.jump_velocity = character.jump_velocity * 1.2
+	character.apply_buff_speeds()
 	return Status.DONE

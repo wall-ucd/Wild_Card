@@ -98,6 +98,7 @@ offset_bottom = 0.0
 [node name="Player" parent="." unique_id=661114375 instance=ExtResource("3_tlwt5")]
 unique_name_in_owner = true
 position = Vector2(96, 478)
+ABILITY_DEBUG = true
 
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=1778749065]
 position = Vector2(1.5, 7.5)

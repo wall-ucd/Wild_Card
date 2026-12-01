@@ -12,6 +12,11 @@ func onDeath():
 	%UI.resetAbilityUsability()
 	clearEffects()
 
+func onLevelChange():
+	%UI.clearHand()
+	%UI.resetAbilityUsability()
+	clearEffects()
+
 func setAbilityUsability(type : Globals.animal_type, val : bool) -> void:
 	%UI.setAbilityUsability(type, val)
 
@@ -35,3 +40,4 @@ func _ready() -> void:
 	
 	# UI
 	%UI/CardDisplay.useAbility.connect(useAbility)
+	%UI/CardDisplay.canUseCheck = %Player.can_use_ability

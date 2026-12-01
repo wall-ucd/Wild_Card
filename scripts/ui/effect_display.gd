@@ -2,7 +2,7 @@ class_name EffectDisplay
 extends Control
 
 const BAR_X_POS = 100
-const BAR_Y_POS = 900
+const BAR_Y_POS = 860
 const BAR_Y_DELTA = 200
 var effects : Array[EffectBar]
 var effectBar := preload("res://scenes/ui/effect_bar.tscn")
@@ -21,26 +21,20 @@ func addEffect(animal : Globals.animal_type) -> void:
 	var player = %Player
 	
 	match animal:
-		Globals.animal_type.FROG:
-			color = Color(0x00FF80FF)
-			updateCallable = func(): return (player.jumpCount / player.JUMP_DURATION)
 		Globals.animal_type.CAT:
 			color = Color(0xFFFF50FF)
 			updateCallable = func(): return (player.speedCount / player.SPEED_DURATION)
-		Globals.animal_type.HEDGEHOG:
-			color = Color(0xA04000FF)
-			updateCallable = func(): return (player.dashCount / player.DASH_DURATION)
-		Globals.animal_type.BUNNY:
-			return
-		Globals.animal_type.SNAIL:
-			return
 		Globals.animal_type.MOUSE:
-			return
-		Globals.animal_type.AXOLOTL:
-			return
+			color = Color(0xFF80B0FF)
+			updateCallable = func(): return (player.shrunkCount / player.SHRINK_DURATION)
+		Globals.animal_type.SNAIL:
+			color = Color(0xB080FFFF)
+			updateCallable = func(): return (player.slowCount / player.SLOW_DURATION)
 		Globals.animal_type.BAT:
 			color = Color(0x8000A0FF)
 			updateCallable = func(): return (player.glideCount / player.GLIDE_DURATION)
+		_:
+			return
 	# end switch
 # end function
 	

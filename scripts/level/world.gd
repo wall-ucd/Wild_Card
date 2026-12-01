@@ -5,6 +5,10 @@ var fallback_level := "res://scenes/levels/test_level.tscn"
 
 var current_level: Node2D
 
+const PORTAL_SCENE := preload("res://scenes/portal.tscn")
+# SpawnPoint is where the player's origin stands; the portal's origin (the bottom of its arch) sits on the floor below.
+const SPAWN_PORTAL_OFFSET := Vector2(0, 36)
+
 func _ready() -> void:
 	load_level(starting_level)
 
@@ -24,7 +28,7 @@ func load_level(scene_path: String) -> void:
 		$LevelContainer.remove_child(old_level)
 		old_level.queue_free()
 	current_level = next_level
-	$SignalManager.onDeath()
+	$SignalManager.onLevelChange()
 	$LevelContainer.add_child(current_level)
 	for node in current_level.find_children("*", "Area2D", true, false):
 		if node.has_signal("level_requested"):
@@ -33,6 +37,15 @@ func load_level(scene_path: String) -> void:
 	$Player.teleport_to_spawn(spawn.global_position)
 	var camera_position := spawn.get_node_or_null("CameraPosition") as Marker2D
 	$Camera2D.global_position = camera_position.global_position if camera_position else spawn.global_position
+	_play_spawn_portal(spawn.global_position)
+
+
+func _play_spawn_portal(spawn_position: Vector2) -> void:
+	var portal := PORTAL_SCENE.instantiate() as Portal
+	portal.is_exit = false
+	portal.position = current_level.to_local(spawn_position + SPAWN_PORTAL_OFFSET)
+	current_level.add_child(portal)
+	portal.play_spawn_sequence($Player)
 
 func _on_level_requested(scene_path: String) -> void:
 	load_level.call_deferred(scene_path)

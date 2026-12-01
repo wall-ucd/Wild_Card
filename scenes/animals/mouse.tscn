@@ -99,6 +99,8 @@ monitoring = false
 monitorable = false
 script = ExtResource("0_animator")
 walkSpeed = 100.0
+abilityFrames = Array[int]([3, 4, 5, 4, 3, 4, 5, 4])
+abilityFps = 8.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1441874250]
 position = Vector2(0, -16)

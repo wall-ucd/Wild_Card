@@ -1,9 +1,10 @@
 class_name CardDisplay
 extends Control
 
-@export var cardSpacing := 120
+@export var cardSpacing := 210
 
 signal useAbility(animal : Globals.animal_type)
+var canUseCheck : Callable
 var cards : Array[Card]
 var abilityUsable : Array[bool]
 # The card scene for each animal (they're in scenes/cards/ui/)
@@ -16,6 +17,7 @@ var cardScenes = {
 	Globals.animal_type.MOUSE: preload("res://scenes/cards/ui/mouse_ui_card.tscn"),
 	Globals.animal_type.AXOLOTL: preload("res://scenes/cards/ui/axolotl_ui_card.tscn"),
 	Globals.animal_type.BAT: preload("res://scenes/cards/ui/bat_ui_card.tscn"),
+	Globals.animal_type.SPIDER: preload("res://scenes/cards/ui/spider_ui_card.tscn"),
 }
 
 func adjustCardPositions():
@@ -52,6 +54,9 @@ func removeCard(cardInstance : Card):
 	cards.erase(cardInstance)
 	cardInstance.queue_free()
 	adjustCardPositions()
+
+func canUse(animal : Globals.animal_type) -> bool:
+	return not canUseCheck.is_valid() or canUseCheck.call(animal)
 
 func useCard(animal : Globals.animal_type):
 	useAbility.emit(animal)

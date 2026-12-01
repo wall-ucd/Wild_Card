@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/environments/seasonal/tropics/background/complete_static_bg_288x208.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_axolotl.png" id="2_card"]
 [ext_resource type="Texture2D" path="res://assets/animals/axolotl/sprite_sheets/tiny_axolotl_spritesheet_albino.png" id="3_animal"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_axolotl.png" id="4_back"]
 
 [sub_resource type="Animation" id="Animation_idle"]
 length = 0.8
@@ -17,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [32, 33, 34, 35]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_idle"]
@@ -28,16 +29,18 @@ _data = {
 [node name="AxolotlLevelCard" instance=ExtResource("1_base")]
 animal = 6
 
-[node name="Background" parent="Card/Front"]
-texture = ExtResource("2_background")
-region_rect = Rect2(96, 109, 58, 99)
+[node name="Base" parent="Card/Front"]
+texture = ExtResource("2_card")
 
 [node name="Animal" parent="Card/Front"]
-position = Vector2(0, -42)
+position = Vector2(0, -75)
 texture = ExtResource("3_animal")
 hframes = 8
 vframes = 16
-frame = 0
+frame = 32
 
 [node name="IdleAnimation" parent="Card/Front"]
 libraries/ = SubResource("AnimationLibrary_idle")
+
+[node name="Back" parent="Card"]
+texture = ExtResource("4_back")
