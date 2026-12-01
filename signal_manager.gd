@@ -11,6 +11,7 @@ func onDeath():
 	%UI.clearHand()
 	%UI.resetAbilityUsability()
 	clearEffects()
+	%Player.on_death()
 
 func setAbilityUsability(type : Globals.animal_type, val : bool) -> void:
 	%UI.setAbilityUsability(type, val)
@@ -24,6 +25,9 @@ func removeEffect(animal : Globals.animal_type) -> void:
 func clearEffects() -> void:
 	%UI.clearEffects()
 
+func goToMainMenu() -> void:
+	get_tree().change_scene_to_file("res://menu.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Player
@@ -35,3 +39,5 @@ func _ready() -> void:
 	
 	# UI
 	%UI/CardDisplay.useAbility.connect(useAbility)
+	%UI.toMainMenu.connect(goToMainMenu)
+	%UI.retryLevel.connect(onDeath)

@@ -112,15 +112,16 @@ func use_ability(animal : Globals.animal_type):
 	# Add effect
 	addEffect.emit(animal)
 
+func on_death() -> void:
+	# Teleport back to last teleported position
+	# or where the player started.
+	teleport_to_spawn(_last_teleported_position)
+	GlobalVariables.playerDieCount += 1
+	_dead = false
+
 func _physics_process(delta: float):
 	if _dead:
-		# Teleport back to last teleported position
-		# or where the player started.
-		teleport_to_spawn(_last_teleported_position)
-		GlobalVariables.playerDieCount += 1
 		emit_signal("died_and_respawned")
-		_dead = false
-		return
 	
 	# Detect a teleport and save it.
 	if ((self.global_position - previous_frame_position).length() * delta > 4):
