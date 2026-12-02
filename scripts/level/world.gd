@@ -1,7 +1,7 @@
 extends Node2D
 
 const levels = [
-	"res://scenes/levels/tutorial_level.tscn",
+	"res://scenes/levels/level_sean1.tscn",
 	"res://scenes/levels/level1.tscn",
 	"res://scenes/levels/level2.tscn",
 	"res://scenes/levels/level3.tscn",
