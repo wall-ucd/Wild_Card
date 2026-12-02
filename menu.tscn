@@ -217,6 +217,7 @@ offset_bottom = 324.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_4hy44")
+unlockAll = true
 metadata/_custom_type_script = "uid://4l8cvv4uorvf"
 
 [node name="Back" type="Button" parent="LevelSelect" unique_id=54168460]

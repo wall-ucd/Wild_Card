@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://dywoo4fbegcr8"]
 
-[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/frog_level_card.tscn" id="card_Frog"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="card_Hedgehog"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="killzone"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="TileSet" uid="uid://ccrrlwggac5fp" path="res://assets/environments/seasonal/grassland/grassland_tileset.tres" id="terrain"]
 
 [node name="Level5" type="Node2D" unique_id=1010537841]
@@ -37,13 +37,18 @@ scale = Vector2(0.75, 0.75)
 position = Vector2(109.99988, 961.0001)
 scale = Vector2(0.75, 0.75)
 
+[node name="ThirdFrog2" parent="Cards" unique_id=264257991 instance=ExtResource("card_Frog")]
+position = Vector2(1385, 395)
+scale = Vector2(0.75, 0.75)
+
 [node name="HedgehogCard" parent="Cards" unique_id=404810811 instance=ExtResource("card_Hedgehog")]
 position = Vector2(956, 171)
 scale = Vector2(0.75, 0.75)
 
-[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+[node name="ExitPortal" parent="." unique_id=966856168 instance=ExtResource("portal_scene")]
 position = Vector2(145, 224)
 next_level = "res://scenes/levels/test_level.tscn"
+
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1629135126]
 position = Vector2(110, 1052)
 

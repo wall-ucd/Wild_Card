@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://v68aq258l0pg"]
 
-[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/bat_level_card.tscn" id="card_Bat"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/bunny_level_card.tscn" id="card_Bunny"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/frog_level_card.tscn" id="card_Frog"]
 [ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="killzone"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 [ext_resource type="TileSet" uid="uid://b4f8py7knd0oh" path="res://assets/environments/seasonal/autumn_forest/autumn_forest_tileset.tres" id="terrain"]
 
 [node name="Level4" type="Node2D" unique_id=2057745579]
@@ -36,6 +36,10 @@ scale = Vector2(0.75, 0.75)
 position = Vector2(600, 843)
 scale = Vector2(0.75, 0.75)
 
+[node name="RabbitCard2" parent="Cards" unique_id=1926149239 instance=ExtResource("card_Bunny")]
+position = Vector2(268, 271)
+scale = Vector2(0.75, 0.75)
+
 [node name="SecondFrog" parent="Cards" unique_id=1171170704 instance=ExtResource("card_Frog")]
 position = Vector2(200, 651)
 scale = Vector2(0.75, 0.75)
@@ -58,9 +62,10 @@ offset_right = 910.0
 offset_bottom = 104.0
 text = "Glide with Bat!"
 
-[node name="ExitPortal" parent="." instance=ExtResource("portal_scene")]
+[node name="ExitPortal" parent="." unique_id=124658741 instance=ExtResource("portal_scene")]
 position = Vector2(1369, 544)
 next_level = "res://scenes/levels/level5.tscn"
+
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=934544643]
 position = Vector2(152, 1020)
 
