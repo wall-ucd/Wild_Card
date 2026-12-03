@@ -1,12 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ctwp2ksn3ueqq"]
 
-[ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_frog.png" id="2_card"]
-[ext_resource type="Texture2D" path="res://assets/animals/frog/sprite_sheets/frog_green_spritesheet.png" id="3_animal"]
-[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_frog.png" id="4_back"]
+[ext_resource type="PackedScene" uid="uid://ht2sw3bwf4wa" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://dqnd6tkkiiym3" path="res://assets/ui/cards/animal_cards/card_frog.png" id="2_card"]
+[ext_resource type="Texture2D" uid="uid://dwevv2perxbmk" path="res://assets/animals/frog/sprite_sheets/frog_green_spritesheet.png" id="3_animal"]
+[ext_resource type="Texture2D" uid="uid://dhww2pfg0ry0b" path="res://assets/ui/cards/animal_cards/card_back_frog.png" id="4_back"]
 
 [sub_resource type="Animation" id="Animation_idle"]
-length = 1
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -26,21 +25,23 @@ _data = {
 &"idle": SubResource("Animation_idle")
 }
 
-[node name="FrogLevelCard" instance=ExtResource("1_base")]
-animal = 0
+[node name="FrogLevelCard" unique_id=1929002938 instance=ExtResource("1_base")]
+texture_filter = 1
 
-[node name="Base" parent="Card/Front"]
+[node name="Card" parent="." index="0" unique_id=126732787]
+texture_filter = 0
+
+[node name="Base" parent="Card/Front" parent_id_path=PackedInt32Array(740319272) index="0" unique_id=1111835353]
 texture = ExtResource("2_card")
 
-[node name="Animal" parent="Card/Front"]
+[node name="Animal" parent="Card/Front" parent_id_path=PackedInt32Array(740319272) index="1" unique_id=64207904]
 position = Vector2(0, -99)
 texture = ExtResource("3_animal")
 hframes = 16
 vframes = 16
-frame = 0
 
-[node name="IdleAnimation" parent="Card/Front"]
+[node name="IdleAnimation" parent="Card/Front" parent_id_path=PackedInt32Array(740319272) index="2" unique_id=1455211660]
 libraries/ = SubResource("AnimationLibrary_idle")
 
-[node name="Back" parent="Card"]
+[node name="Back" parent="Card" index="1" unique_id=126732789]
 texture = ExtResource("4_back")
