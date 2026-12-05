@@ -55,6 +55,18 @@ func removeCard(cardInstance : Card):
 	cardInstance.queue_free()
 	adjustCardPositions()
 
+func hasCard(animal : Globals.animal_type) -> bool:
+	for c in cards:
+		if c.animal == animal and c.quantity > 0:
+			return true
+	return false
+
+func useCardByHotkey(animal : Globals.animal_type) -> void:
+	for c in cards:
+		if c.animal == animal and c.quantity > 0:
+			c.signalCardPressed()
+			return
+
 func canUse(animal : Globals.animal_type) -> bool:
 	return not canUseCheck.is_valid() or canUseCheck.call(animal)
 

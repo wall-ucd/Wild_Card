@@ -13,6 +13,25 @@ var SLOW_DURATION:float = 2
 #make true to enable ability use on key press
 @export var ABILITY_DEBUG:bool = false
 
+## true = hotkeys work without needing the card in your hand (for testing).
+@export var HOTKEYS_FREE:bool = false
+## Seconds Space must be held in the air for the bat.
+@export var BAT_HOLD_TIME:float = 0.2
+signal hotkeyUseCard(type : Globals.animal_type)
+signal hotkeyModeChanged(on : bool)
+var hasCardCheck : Callable
+
+const BOOSTABLE = [Globals.animal_type.CAT, Globals.animal_type.MOUSE, Globals.animal_type.SNAIL, Globals.animal_type.SPIDER]
+const BOOST_CLOCK_SCENE := preload("res://scenes/fx/boost_clock.tscn")
+const BOOST_CLOCK_RAISE := Vector2(0, -34)
+var boostMultiplier := 1.0
+var boostTimeLeft := 0.0
+var boostWindow := 0.0
+var speedTotal := 0.0
+var shrunkTotal := 0.0
+var slowTotal := 0.0
+var _air_hold := -1.0
+
 #Variables to assist with abilities
 var dashing:bool = false
 var dashCount:float = DASH_DURATION
@@ -87,6 +106,10 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	slowCount = SLOW_DURATION
 	speedBoost = false
 	speedCount = SPEED_DURATION
+	_reset_buff_totals()
+	boostTimeLeft = 0.0
+	if has_node("BoostClock"):
+		$BoostClock.hideNow()
 	gravity = DEFAULT_GRAVITY
 	wallJumping = false
 	wallCount = WALL_JUMP_BOUNCE_DURATION
@@ -95,6 +118,7 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	scale = Vector2(1, 1)
 	Engine.time_scale = 1.0
 	_effects_on.clear()
+	_air_hold = -1.0
 	if transformation:
 		transformation.reset()
 
@@ -198,7 +222,7 @@ func use_ability(animal : Globals.animal_type):
 	transformation.start(animal)
 
 
-func perform_ability(animal: Globals.animal_type) -> void:
+func perform_ability(animal: Globals.animal_type, time_mult := 1.0) -> void:
 	match animal:
 		Globals.animal_type.FROG:
 			velocity.y = DEFAULT_JUMP_VELOCITY * FROG_JUMP_MULTIPLIER
@@ -220,6 +244,55 @@ func perform_ability(animal: Globals.animal_type) -> void:
 			ability8.execute(self)
 		Globals.animal_type.SPIDER:
 			pass
+	match animal:
+		Globals.animal_type.CAT:
+			speedCount = SPEED_DURATION * time_mult
+			speedTotal = speedCount
+		Globals.animal_type.MOUSE:
+			shrunkCount = SHRINK_DURATION * time_mult
+			shrunkTotal = shrunkCount
+		Globals.animal_type.SNAIL:
+			slowCount = SLOW_DURATION * time_mult
+			slowTotal = slowCount
+
+
+func give_duration_boost(multiplier: float, window: float) -> void:
+	boostMultiplier = multiplier
+	boostWindow = window
+	boostTimeLeft = window
+	if not has_node("BoostClock"):
+		add_child(BOOST_CLOCK_SCENE.instantiate())
+	_update_boost_clock()
+
+
+func has_duration_boost() -> bool:
+	return boostTimeLeft > 0.0
+
+
+func take_duration_boost(animal: Globals.animal_type) -> float:
+	if animal not in BOOSTABLE or boostTimeLeft <= 0.0:
+		return 1.0
+	boostTimeLeft = 0.0
+	_update_boost_clock()
+	return boostMultiplier
+
+
+func _update_boost_clock() -> void:
+	var clock := get_node_or_null("BoostClock") as SlowClock
+	if clock == null:
+		return
+	var snail_clock := $SlowClock as SlowClock
+	clock.position = snail_clock.position + (BOOST_CLOCK_RAISE if snail_clock.visible else Vector2.ZERO)
+	if boostTimeLeft > 0.0:
+		clock.setProgress(1.0 - boostTimeLeft / boostWindow)
+	elif clock.visible:
+		clock.finish()
+
+
+func _reset_buff_totals() -> void:
+	speedTotal = SPEED_DURATION
+	shrunkTotal = SHRINK_DURATION
+	slowTotal = SLOW_DURATION
 
 func on_death() -> void:
 	# Teleport back to last teleported position
@@ -239,8 +312,8 @@ func _physics_process(delta: float):
 	if _dead:
 		_play_death()
 		return
-	if transformation.is_holding():
-		return
+	if Input.is_action_just_pressed("hotkey_mode"):
+		set_hotkey_mode(not GlobalVariables.hotkeyMode)
 	
 	# Detect a teleport and save it.
 	if ((self.global_position - previous_frame_position).length() * delta > 4):
@@ -252,7 +325,11 @@ func _physics_process(delta: float):
 	if form and not form.canMove:
 		move_input = 0
 
-	if Input.is_action_just_pressed("jump"):
+	var jump_used_by_hotkey := false
+	if GlobalVariables.hotkeyMode:
+		jump_used_by_hotkey = _handle_hotkeys(delta)
+
+	if Input.is_action_just_pressed("jump") and not jump_used_by_hotkey:
 		if transformation.is_spider() and is_on_wall_only():
 			# face the wall so the wall jump pushes away from it
 			change_facing(Facing.RIGHT if get_wall_normal().x < 0 else Facing.LEFT)
@@ -260,7 +337,7 @@ func _physics_process(delta: float):
 		elif form == null or form.canJump:
 			up_cmd.execute(self)
 	
-	if ABILITY_DEBUG:
+	if ABILITY_DEBUG and not GlobalVariables.hotkeyMode:
 		#Ability activations. Only works when ABILITY_DEBUG is true, otherwise handled through cards.
 		if Input.is_action_just_pressed("ability0"):
 			ability0.execute(self)
@@ -279,6 +356,10 @@ func _physics_process(delta: float):
 		if Input.is_action_just_pressed("ability7"):
 			ability7.execute(self)
 	
+	if boostTimeLeft > 0.0:
+		boostTimeLeft = maxf(boostTimeLeft - delta, 0.0)
+	_update_boost_clock()
+
 	if shrunk:
 		shrunkCount -= delta
 		if shrunkCount <= 0:
@@ -288,6 +369,7 @@ func _physics_process(delta: float):
 			shrunk = false
 			scale = Vector2(1, 1)
 			shrunkCount = SHRINK_DURATION
+			shrunkTotal = SHRINK_DURATION
 	
 	if jumpBoost:
 		jumpCount -= delta
@@ -301,6 +383,7 @@ func _physics_process(delta: float):
 		if speedCount <= 0:
 			speedBoost = false
 			speedCount = SPEED_DURATION
+			speedTotal = SPEED_DURATION
 			apply_buff_speeds()
 	
 	if slowTime:
@@ -308,6 +391,7 @@ func _physics_process(delta: float):
 		if slowCount <= 0:
 			slowTime = false
 			slowCount = SLOW_DURATION
+			slowTotal = SLOW_DURATION
 			Engine.time_scale = 1.0
 			apply_buff_speeds()
 	
@@ -345,6 +429,7 @@ func _ready():
 	_last_teleported_position = self.global_position
 	animation_tree.active = true
 	previous_frame_position = self.global_position
+	_reset_buff_totals()
 	bind_player_input_commands()
 
 func bind_player_input_commands():
@@ -362,6 +447,70 @@ func bind_player_input_commands():
 	ability6 = WallJumpCommand.new()
 	ability7 = ShrinkCommand.new()
 	ability8 = SlowDownSpeedUpCommand.new()
+
+func set_hotkey_mode(on: bool) -> void:
+	GlobalVariables.hotkeyMode = on
+	_air_hold = -1.0
+	hotkeyModeChanged.emit(on)
+
+
+func _hotkey_ready(animal: Globals.animal_type) -> bool:
+	if not can_use_ability(animal):
+		return false
+	return HOTKEYS_FREE or (hasCardCheck.is_valid() and hasCardCheck.call(animal))
+
+
+func _hotkey_use(animal: Globals.animal_type) -> void:
+	if HOTKEYS_FREE:
+		use_ability(animal)
+	else:
+		hotkeyUseCard.emit(animal)
+
+
+func _handle_hotkeys(delta: float) -> bool:
+	if Input.is_action_just_pressed("hotkey_hedgehog") and _hotkey_ready(Globals.animal_type.HEDGEHOG):
+		_hotkey_use(Globals.animal_type.HEDGEHOG)
+	if Input.is_action_just_pressed("hotkey_cat") and _hotkey_ready(Globals.animal_type.CAT):
+		_hotkey_use(Globals.animal_type.CAT)
+	if Input.is_action_just_pressed("hotkey_snail") and _hotkey_ready(Globals.animal_type.SNAIL):
+		_hotkey_use(Globals.animal_type.SNAIL)
+	if Input.is_action_just_pressed("hotkey_spider") and _hotkey_ready(Globals.animal_type.SPIDER):
+		_hotkey_use(Globals.animal_type.SPIDER)
+	if Input.is_action_just_pressed("hotkey_mouse") and _hotkey_ready(Globals.animal_type.MOUSE):
+		_hotkey_use(Globals.animal_type.MOUSE)
+
+	if _air_hold >= 0.0:
+		if is_on_floor():
+			_air_hold = -1.0
+		elif not Input.is_action_pressed("hotkey_glide"):
+			_air_hold = -1.0
+			if _hotkey_ready(Globals.animal_type.BUNNY):
+				_hotkey_use(Globals.animal_type.BUNNY)
+		else:
+			_air_hold += delta
+			if _air_hold >= BAT_HOLD_TIME:
+				_air_hold = -1.0
+				if _hotkey_ready(Globals.animal_type.BAT):
+					_hotkey_use(Globals.animal_type.BAT)
+
+	if not Input.is_action_just_pressed("jump"):
+		return false
+	if transformation.is_spider() and is_on_wall_only():
+		return false
+	if is_on_floor():
+		if Input.is_action_pressed("hotkey_frog") and _hotkey_ready(Globals.animal_type.FROG):
+			_hotkey_use(Globals.animal_type.FROG)
+			return true
+		return false
+	var space := Input.is_action_just_pressed("hotkey_glide")
+	if space and _hotkey_ready(Globals.animal_type.BAT):
+		_air_hold = 0.0
+		return true
+	if _hotkey_ready(Globals.animal_type.BUNNY):
+		_hotkey_use(Globals.animal_type.BUNNY)
+		return true
+	return false
+
 
 func _play_death() -> void:
 	dying = true
@@ -417,6 +566,9 @@ func _apply_gravity(delta: float) -> void:
 		velocity.y = 0
 		return
 
-	super._apply_gravity(delta)
+	if gliding and velocity.y < 0.0:
+		velocity.y = minf(TERMINAL_VELOCITY, velocity.y + DEFAULT_GRAVITY * delta)
+	else:
+		super._apply_gravity(delta)
 	if transformation.is_spider() and is_on_wall_only() and velocity.y > SPIDER_WALL_SLIDE:
 		velocity.y = SPIDER_WALL_SLIDE

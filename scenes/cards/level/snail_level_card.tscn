@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_snail.png" id="2_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_snail_full.png" id="2_card"]
 [ext_resource type="Texture2D" path="res://assets/animals/snail/sprite_sheets/jitsu_snail_small.png" id="3_animal"]
 [ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_snail.png" id="4_back"]
 
@@ -33,7 +33,8 @@ animal = 4
 texture = ExtResource("2_card")
 
 [node name="Animal" parent="Card/Front"]
-position = Vector2(-2, -123)
+position = Vector2(-2, -95)
+scale = Vector2(3.25, 3.25)
 texture = ExtResource("3_animal")
 hframes = 3
 vframes = 4

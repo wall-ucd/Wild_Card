@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/traps/arrow_shooter_trap.gd" id="1_yxgji"]
+[ext_resource type="Texture2D" path="res://assets/environments/hazards/traps/Shooter_Arrow_Trap_Body.png" id="2_wmhvp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcc8b"]
+atlas = ExtResource("2_wmhvp")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bxqx"]
+atlas = ExtResource("2_wmhvp")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yk81c"]
+atlas = ExtResource("2_wmhvp")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwa8l"]
+atlas = ExtResource("2_wmhvp")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfpeu"]
+atlas = ExtResource("2_wmhvp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veob4"]
+atlas = ExtResource("2_wmhvp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rg0b7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcc8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bxqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yk81c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwa8l")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfpeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_veob4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[node name="ArrowShooterTrap" type="Node2D" unique_id=1217116486]
+texture_filter = 1
+script = ExtResource("1_yxgji")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=175279949]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_rg0b7")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, 8)
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1147636126]
+position = Vector2(-1, 21)

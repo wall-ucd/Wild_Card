@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/traps/spike_runner_trap.gd" id="1_hrpau"]
+[ext_resource type="Script" path="res://scripts/level/traps/trap_area.gd" id="2_gqnvh"]
+[ext_resource type="Texture2D" path="res://assets/environments/hazards/traps/Trap_Spike_Run.png" id="3_c8ip1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrwpo"]
+atlas = ExtResource("3_c8ip1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hl373"]
+atlas = ExtResource("3_c8ip1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsowc"]
+atlas = ExtResource("3_c8ip1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa47o"]
+atlas = ExtResource("3_c8ip1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_un3pu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrwpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hl373")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsowc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xa47o")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mscv2"]
+size = Vector2(56, 46)
+
+[node name="SpikeRunnerTrap" type="Node2D" unique_id=1778273255]
+texture_filter = 1
+script = ExtResource("1_hrpau")
+
+[node name="PointA" type="Marker2D" parent="." unique_id=1429583493]
+
+[node name="PointB" type="Marker2D" parent="." unique_id=802274614]
+position = Vector2(192, 0)
+
+[node name="Cart" type="Area2D" parent="." unique_id=271297635]
+collision_layer = 0
+script = ExtResource("2_gqnvh")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Cart" unique_id=229910319]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_un3pu")
+animation = &"run"
+autoplay = "run"
+offset = Vector2(0, -16)
+
+[node name="Hitbox" type="CollisionShape2D" parent="Cart" unique_id=978926162]
+position = Vector2(1, -24)
+shape = SubResource("RectangleShape2D_mscv2")

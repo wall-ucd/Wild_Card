@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bxh2ebs3gjvkf" path="res://assets/ui/cards/glow_gradient_texture.tres" id="3_mli0n"]
 [ext_resource type="Texture2D" uid="uid://ftmgq3cnblvl" path="res://assets/ui/cards/card_sprite_sheet.png" id="4_sheet"]
 [ext_resource type="FontFile" uid="uid://blbel84i1or6p" path="res://assets/fonts/planes_valmore.ttf" id="5_font"]
+[ext_resource type="AudioStream" uid="uid://n7edv0lh8svf" path="res://audio/cards/mixkit-game-ball-tap-2073.wav" id="5_wdyae"]
+[ext_resource type="AudioStream" uid="uid://dko1djrfmd2tu" path="res://audio/cards/oxidvideos-taking-playing-card-3-522513.mp3" id="6_nc87i"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ulu11"]
 
@@ -60,3 +62,13 @@ offset_top = -140.0
 offset_right = 50.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ulu11")
 theme_override_styles/hover = SubResource("StyleBoxTexture_cgkcd")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1200828771]
+stream = ExtResource("5_wdyae")
+volume_db = -15.0
+bus = &"Sound Effects"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=508406757]
+stream = ExtResource("6_nc87i")
+volume_db = -8.0
+bus = &"Sound Effects"

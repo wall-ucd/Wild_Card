@@ -10,6 +10,9 @@ const HOVER_SCALE_DELTA : float = 10
 const DEFAULT_MODULATE : Color = Color(1,1,1,1)
 const INVALID_MODULATE : Color = Color(0.75,0.4,0.4,1)
 
+const HOVER_COOLDOWN_MS = 200
+static var last_card_click_time: int = -1000
+
 var animal : Globals.animal_type
 var quantity : int = 1
 var canUse : bool = true
@@ -48,6 +51,10 @@ func updateText() -> void:
 	$Front/CountBadge/CountLabel.text = str(quantity)
 
 func signalCardPressed():
+	last_card_click_time = Time.get_ticks_msec()
+	$HoverSound.stop()
+	playClickSound()
+
 	var display := get_parent()
 	if !canUse or (display and not display.canUse(animal)):
 		shake()
@@ -68,7 +75,31 @@ func shake() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Button.focus_mode = Control.FOCUS_NONE
 	$Button.pressed.connect(signalCardPressed)
+	$Button.mouse_entered.connect(playHoverSound)
+
+
+func playHoverSound() -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		return
+	if Time.get_ticks_msec() - last_card_click_time < HOVER_COOLDOWN_MS:
+		return
+	$HoverSound.play()
+
+
+func playClickSound() -> void:
+	if $ClickSound.stream == null:
+		return
+	# Play outside the card so consuming its last copy does not cut off audio.
+	var sound := AudioStreamPlayer.new()
+	sound.stream = $ClickSound.stream
+	sound.bus = $ClickSound.bus
+	sound.volume_db = $ClickSound.volume_db
+	sound.pitch_scale = $ClickSound.pitch_scale
+	get_parent().add_child(sound)
+	sound.finished.connect(sound.queue_free)
+	sound.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/seasonal/autumn_forest/tiles/autumn_entities_16x16.png" id="1_mhtto"]
+
+[node name="Railing" type="Sprite2D" unique_id=649528768]
+z_index = -1
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_mhtto")
+offset = Vector2(0, -6.5)
+region_enabled = true
+region_rect = Rect2(241, 19, 45, 13)

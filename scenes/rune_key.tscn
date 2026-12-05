@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/rune_key.gd" id="1_uco3u"]
+[ext_resource type="Texture2D" path="res://assets/fx/portals/glyphs/arcane_runes/arcane_runes_32x32_sheet_purple.png" id="2_k2rlv"]
+[ext_resource type="AudioStream" path="res://audio/level/pickup.wav" id="3_jumsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2m2pi"]
+size = Vector2(40, 48)
+
+[node name="RuneKey" type="Area2D" unique_id=657033326]
+z_index = 1
+texture_filter = 1
+collision_layer = 0
+script = ExtResource("1_uco3u")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=565794007]
+scale = Vector2(2, 2)
+texture = ExtResource("2_k2rlv")
+hframes = 8
+vframes = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=461033611]
+shape = SubResource("RectangleShape2D_2m2pi")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=551678127]
+stream = ExtResource("3_jumsm")
+bus = &"Sound Effects"
