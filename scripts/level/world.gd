@@ -7,6 +7,9 @@ const levels = [
 	"res://scenes/levels/level3.tscn",
 	"res://scenes/levels/level4.tscn",
 	"res://scenes/levels/level5.tscn",
+	
+	#Temp level placement for my (Michael/NeedAName) level. feel free to move this is just so it can be played
+	"res://scenes/levels/ProofOfConceptLevel.tscn",
 ]
 
 @export_file("*.tscn") var starting_level := "res://scenes/levels/tutorial_level.tscn"

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c3xe0pq6667fs"]
+
+[ext_resource type="Script" uid="uid://d1nqsg3bmytif" path="res://scripts/level/moving_platform.gd" id="1_2xk8a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ms375"]
+size = Vector2(80, 16)
+
+[node name="MovingPlatform" type="Node2D" unique_id=130330468]
+texture_filter = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_2xk8a")
+startActionTimer = null
+metadata/_custom_type_script = "uid://d1nqsg3bmytif"
+
+[node name="Collision" type="AnimatableBody2D" parent="." unique_id=1212381544]
+metadata/_edit_lock_ = true
+
+[node name="Hitbox" type="CollisionShape2D" parent="Collision" unique_id=372941834]
+shape = SubResource("RectangleShape2D_ms375")
+one_way_collision = true
+metadata/_edit_lock_ = true
+
+[node name="Sprite" type="Node2D" parent="." unique_id=758797691]
+metadata/_edit_lock_ = true
+
+[node name="Point A" type="Node2D" parent="." unique_id=908666077]
+
+[node name="Point B" type="Node2D" parent="." unique_id=1012861855]
