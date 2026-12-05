@@ -49,37 +49,37 @@ position = Vector2(-340, -4)
 position = Vector2(452, -4)
 
 [node name="FrogLevelCard" parent="Cards" unique_id=1384815402 instance=ExtResource("3_k4p8s")]
-position = Vector2(-133, -247)
+position = Vector2(-136, -228)
 
 [node name="BunnyLevelCard" parent="Cards" unique_id=721566878 instance=ExtResource("6_osfm7")]
 position = Vector2(128, -4)
 
 [node name="FrogLevelCard3" parent="Cards" unique_id=749691571 instance=ExtResource("3_k4p8s")]
-position = Vector2(292, -271)
+position = Vector2(320, -260)
 
 [node name="HedgehogLevelCard" parent="Cards" unique_id=1333356964 instance=ExtResource("4_qw86v")]
-position = Vector2(548, -497.00003)
+position = Vector2(540, -484)
 
 [node name="FrogLevelCard2" parent="Cards" unique_id=182918497 instance=ExtResource("3_k4p8s")]
-position = Vector2(482, -508)
+position = Vector2(484, -484)
 
 [node name="SpiderLevelCard" parent="Cards" unique_id=2115400278 instance=ExtResource("10_7vqu3")]
 position = Vector2(508, -4)
 
 [node name="MouseLevelCard" parent="Cards" unique_id=1205053461 instance=ExtResource("12_cm1vl")]
-position = Vector2(-469, -585)
+position = Vector2(-460, -580)
 
 [node name="SnailLevelCard" parent="Cards" unique_id=1491911462 instance=ExtResource("13_dtjwk")]
 position = Vector2(880, -484)
 
 [node name="HedgehogLevelCard3" parent="Cards" unique_id=1505440214 instance=ExtResource("4_qw86v")]
-position = Vector2(-348, -585)
+position = Vector2(-348, -580)
 
 [node name="HedgehogLevelCard4" parent="Cards" unique_id=241015443 instance=ExtResource("4_qw86v")]
-position = Vector2(752, -717)
+position = Vector2(720, -708)
 
 [node name="FrogLevelCard4" parent="Cards" unique_id=1929002938 instance=ExtResource("3_k4p8s")]
-position = Vector2(-407.99997, -585)
+position = Vector2(-404, -580)
 
 [node name="ExitPortal" parent="." unique_id=966856168 instance=ExtResource("5_v7ll0")]
 position = Vector2(145, 224)
@@ -99,13 +99,13 @@ startActionTimer = 0.0
 atlasTexture = "uid://dlamh8exw0uid"
 
 [node name="Collision" parent="MovingPlatform" index="0" unique_id=1212381544]
-position = Vector2(0, 16)
+position = Vector2(0, 12.799999)
 
 [node name="Hitbox" parent="MovingPlatform/Collision" index="0" unique_id=372941834]
 shape = SubResource("RectangleShape2D_dtjwk")
 
 [node name="Sprite" parent="MovingPlatform" index="1" unique_id=758797691]
-position = Vector2(0, 16)
+position = Vector2(0, 12.799999)
 
 [node name="Point B" parent="MovingPlatform" index="3" unique_id=1012861855]
 position = Vector2(0, 48)
@@ -122,6 +122,6 @@ startActionTimer = 0.0
 atlasTexture = "uid://dlamh8exw0uid"
 
 [node name="SpiderLevelCard" parent="." unique_id=2056207876 instance=ExtResource("10_7vqu3")]
-position = Vector2(-408, -657)
+position = Vector2(-292, -580)
 
 [editable path="MovingPlatform"]
