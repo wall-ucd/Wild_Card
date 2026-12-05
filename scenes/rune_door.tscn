@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/rune_door.gd" id="1_dducy"]
+[ext_resource type="Texture2D" path="res://assets/fx/portals/effects/arcane_rune_circle/arcane_rune_circle_64x64_sheet.png" id="2_ptywm"]
+[ext_resource type="Texture2D" path="res://assets/fx/portals/glyphs/arcane_runes/arcane_runes_32x32_sheet_purple.png" id="3_xqwfi"]
+[ext_resource type="AudioStream" path="res://audio/level/pickup.wav" id="4_p00dt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0t57p"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2m5d"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi0om"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfxv1"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0onnr"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nig0n"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0knc"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hemul"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wob4k"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s28cy"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54psq"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0v07"]
+atlas = ExtResource("2_ptywm")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c2ng"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0t57p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2m5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi0om")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfxv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0onnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nig0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0knc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hemul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wob4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s28cy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54psq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0v07")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bflvi"]
+size = Vector2(110, 136)
+
+[node name="RuneDoor" type="Area2D" unique_id=275503215]
+texture_filter = 1
+collision_layer = 0
+script = ExtResource("1_dducy")
+
+[node name="Circle" type="AnimatedSprite2D" parent="." unique_id=757159542]
+position = Vector2(0, -68)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_4c2ng")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=572703313]
+position = Vector2(0, -68)
+shape = SubResource("RectangleShape2D_bflvi")
+
+[node name="Slots" type="Node2D" parent="." unique_id=1738623308]
+position = Vector2(0, -160)
+
+[node name="Template" type="Sprite2D" parent="Slots" unique_id=2116225657]
+visible = false
+texture = ExtResource("3_xqwfi")
+hframes = 8
+vframes = 12
+
+[node name="DepositSound" type="AudioStreamPlayer2D" parent="." unique_id=596371549]
+stream = ExtResource("4_p00dt")
+bus = &"Sound Effects"

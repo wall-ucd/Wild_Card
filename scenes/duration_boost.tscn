@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/duration_boost.gd" id="1_sb3eh"]
+[ext_resource type="Texture2D" path="res://assets/environments/hazards/traps/Arrow_Double_Jump.png" id="2_ehp8q"]
+[ext_resource type="AudioStream" path="res://audio/level/pickup.wav" id="3_ruhes"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snrd3"]
+atlas = ExtResource("2_ehp8q")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vh5al"]
+atlas = ExtResource("2_ehp8q")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnrgn"]
+atlas = ExtResource("2_ehp8q")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdxp2"]
+atlas = ExtResource("2_ehp8q")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jcq5m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snrd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vh5al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnrgn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdxp2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rg5s4"]
+radius = 18.0
+
+[node name="DurationBoost" type="Area2D" unique_id=202934071]
+texture_filter = 1
+collision_layer = 0
+script = ExtResource("1_sb3eh")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1855686592]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual" unique_id=432919582]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_jcq5m")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1585221613]
+shape = SubResource("CircleShape2D_rg5s4")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=48854642]
+stream = ExtResource("3_ruhes")
+bus = &"Sound Effects"

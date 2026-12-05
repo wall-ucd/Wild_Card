@@ -11,7 +11,8 @@ func _initialize() -> void:
 func _test() -> void:
 	world = load("res://world.tscn").instantiate()
 	root.add_child(world)
-	world.get_node("BackgroundMusic").stop()
+	if world.has_node("BackgroundMusic"):
+		world.get_node("BackgroundMusic").stop()
 	player = world.get_node("Player")
 	tr = player.transformation
 	world.load_level("res://scenes/levels/test_level.tscn")
@@ -19,17 +20,15 @@ func _test() -> void:
 	assert(await _until(func(): return not player.in_cutscene, 600))
 	await _settle()
 
-	# ---- frog: needs the ground, held in place, then a high jump, turns back at the top
+	# ---- frog: needs the ground, instant high jump (no hold), turns back at the top
 	var normal_jump := await _jump_height()
 	await _settle()
 	var y0: float = player.global_position.y
 	player.use_ability(Globals.animal_type.FROG)
-	assert(tr.state == tr.State.HOLD_IN and player.form.name == "Frog" and not player.sprite.visible)
-	await _frames(3)
-	assert(abs(player.global_position.y - y0) < 0.5 and player.velocity == Vector2.ZERO) # held in place
-	assert(await _until(func(): return tr.state == tr.State.ACTIVE, 30))
-	await _frames(2)
+	assert(tr.state == tr.State.ACTIVE and player.form.name == "Frog" and not player.sprite.visible)
 	assert(player.velocity.y < 0)
+	await _frames(2)
+	assert(player.global_position.y < y0)
 	assert(not player.can_use_ability(Globals.animal_type.FROG)) # can't high jump in the air
 	var peak := y0
 	while tr.state == tr.State.ACTIVE:
@@ -40,23 +39,22 @@ func _test() -> void:
 	assert(await _until(func(): return tr.state == tr.State.IDLE, 30))
 	await _settle()
 
-	# ---- transforming keeps your velocity: held during the smoke, the fall speed comes back afterwards
+	# ---- transforming is instant: no freeze, you keep falling at the same speed
 	player.global_position.y -= 300
 	await _frames(20)
 	var falling: float = player.velocity.y
 	assert(falling > 100)
 	player.use_ability(Globals.animal_type.MOUSE)
-	assert(player.velocity.y == 0)
+	assert(tr.state == tr.State.ACTIVE)
+	assert(abs(player.velocity.y - falling) < 1.0)
 	var held_at: Vector2 = player.global_position
 	await _frames(4)
-	assert(player.global_position == held_at) # held in place during the smoke
-	assert(await _until(func(): return tr.state == tr.State.ACTIVE, 30))
-	assert(abs(player.velocity.y - falling) < 1.0) # falling again at the same speed
+	assert(player.global_position.y > held_at.y)
 	await _frames(2)
 	assert(player.shrunk and player.get_node("WeakenAura").visible)
 	assert(await _until(func(): return player.is_on_floor(), 120))
 
-	# ---- mouse: free movement, can jump, a 2.5s transformation separate from the 5s shrink
+	# ---- mouse: free movement, can jump, stays a mouse while shrunk
 	assert(tr.state == tr.State.ACTIVE and player.form.name == "Mouse" and player.form.canJump)
 	var x_before: float = player.global_position.x
 	Input.action_press("move_right")
@@ -65,9 +63,8 @@ func _test() -> void:
 	assert(player.global_position.x > x_before + 20) # moving while transformed
 	await _press("jump")
 	assert(player.velocity.y < 0) # the mouse can jump
-	assert(await _until(func(): return tr.state == tr.State.HOLD_OUT, 60 * 3))
-	assert(player.shrunk and player.get_node("WeakenAura").visible) # buff outlasts the transformation
-	assert(await _until(func(): return not player.shrunk, 60 * 8))
+	assert(await _until(func(): return tr.state == tr.State.IDLE, 60 * 8))
+	assert(not player.shrunk)
 	assert(await _until(func(): return not player.get_node("WeakenAura").visible, 60))
 	await _settle()
 
@@ -80,13 +77,11 @@ func _test() -> void:
 	assert(await _until(func(): return not player.shrunk and tr.state == tr.State.IDLE, 60 * 8))
 	await _settle()
 
-	# ---- cat: the transformation lasts 2.5 seconds, however long the buff is
+	# ---- cat: stays a cat for as long as the speed boost
 	player.use_ability(Globals.animal_type.CAT)
 	assert(await _until(func(): return tr.state == tr.State.ACTIVE, 30))
-	var t0 := Time.get_ticks_msec()
 	assert(await _until(func(): return tr.state != tr.State.ACTIVE, 60 * 4))
-	var form_secs := (Time.get_ticks_msec() - t0) / 1000.0
-	assert(abs(form_secs - tr.buffFormTime) < 0.25)
+	assert(not player.speedBoost)
 	assert(await _until(func(): return tr.state == tr.State.IDLE and not player.speedBoost, 60 * 3))
 	await _settle()
 
@@ -97,8 +92,23 @@ func _test() -> void:
 	player.use_ability(Globals.animal_type.BAT)
 	assert(player.form.name == "Bat")
 	assert(await _until(func(): return player.gliding, 30))
-	assert(await _until(func(): return tr.state == tr.State.HOLD_OUT, 60 * 3))
+	assert(await _until(func(): return tr.state == tr.State.IDLE, 60 * 3))
 	assert(not player.gliding)
+	await _settle()
+
+	await _press("jump")
+	await _frames(10)
+	player.use_ability(Globals.animal_type.BAT)
+	assert(await _until(func(): return player.gliding, 30))
+	await _frames(5)
+	player.use_ability(Globals.animal_type.BUNNY)
+	var y_jump: float = player.global_position.y
+	assert(player.velocity.y < 0)
+	assert(await _until(func(): return player.velocity.y >= 0, 40))
+	assert(player.gliding)
+	assert(y_jump - player.global_position.y < 160)
+	await _frames(20)
+	assert(player.gliding and player.velocity.y > 0 and player.velocity.y < 200)
 	await _settle()
 
 	# ---- bunny: extra jump, works on the ground and in the air
@@ -130,7 +140,7 @@ func _test() -> void:
 	player.use_ability(Globals.animal_type.CAT)
 	assert(await _until(func(): return tr.state == tr.State.ACTIVE, 30))
 	player.use_ability(Globals.animal_type.BUNNY)
-	assert(player.form.name == "Bunny" and tr.state == tr.State.HOLD_IN)
+	assert(player.form.name == "Bunny" and tr.state == tr.State.ACTIVE)
 	assert(await _until(func(): return tr.state == tr.State.IDLE, 180))
 	assert(await _until(func(): return not player.speedBoost, 60 * 3))
 	await _settle()
@@ -163,9 +173,9 @@ func _test() -> void:
 	await _frames(2)
 	var clock = player.get_node("SlowClock")
 	assert(clock.visible and clock.get_node("Face").frame <= 1)
-	assert(await _until(func(): return tr.state == tr.State.IDLE, 60 * 4)) # 2.5 real seconds as the snail
 	assert(await _until(func(): return player.slowCount < 0.1 * player.SLOW_DURATION, 60 * 6)) # half speed
 	assert(clock.visible and clock.get_node("Face").frame >= 10) # nearly round the clock
+	assert(await _until(func(): return tr.state == tr.State.IDLE, 60 * 4))
 	assert(await _until(func(): return Engine.time_scale == 1.0, 30))
 	assert(await _until(func(): return not clock.visible, 60))
 
@@ -204,7 +214,7 @@ func _test() -> void:
 	player.get_node("TakeDamageSound").stop()
 	world.queue_free()
 	await _frames(6)
-	print("PASS: snail has its own slow-time timer; death animation (untransforms first); buff animals move freely for 2.5s separate from their buff, mouse can jump, velocity kept; quick transforms for frog, mouse, bat, bunny, hedgehog, cat, spider, snail; hold keeps velocity; card checks; chaining; auras + clock; reset on death")
+	print("PASS: snail has its own slow-time timer; death animation (untransforms first); buff animals move freely while their buff lasts, mouse can jump, velocity kept; bunny double jump mid-glide peaks normally; instant transforms for frog, mouse, bat, bunny, hedgehog, cat, spider, snail; velocity kept (no hold); card checks; chaining; auras + clock; reset on death")
 	quit()
 
 func _jump_height() -> float:

@@ -41,6 +41,10 @@ func _ready() -> void:
 	%Player.setAbilityUsability.connect(setAbilityUsability)
 	%Player.addEffect.connect(addEffect)
 	%Player.removeEffect.connect(removeEffect)
+	%Player.hotkeyUseCard.connect(%UI/CardDisplay.useCardByHotkey)
+	%Player.hotkeyModeChanged.connect(%UI.setHotkeyMode)
+	%Player.hasCardCheck = %UI/CardDisplay.hasCard
+	%UI.setHotkeyMode(GlobalVariables.hotkeyMode, false)
 	
 	# UI
 	%UI/CardDisplay.useAbility.connect(useAbility)

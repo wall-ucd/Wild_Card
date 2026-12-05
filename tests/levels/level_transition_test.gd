@@ -48,7 +48,8 @@ func _test_transitions() -> void:
 	assert(await _until(func(): return not player.dying, 120))
 	await _frames(2)
 	assert(player.global_position.distance_to(checkpoint) < 5)
-	world.get_node("BackgroundMusic").stop()
+	if world.has_node("BackgroundMusic"):
+		world.get_node("BackgroundMusic").stop()
 	player.get_node("TakeDamageSound").stop()
 	await _frames(3)
 	world.queue_free()

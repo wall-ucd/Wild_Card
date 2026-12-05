@@ -15,6 +15,7 @@ const VANISH_TIME := 0.3
 const APPEAR_TIME := 0.3
 const IDLE_BEFORE_APPEAR := 0.35
 const IDLE_AFTER_APPEAR := 0.3
+const IDLE_BEFORE_ENTER := 0.35
 const PLAYER_HIDDEN_SCALE := Vector2(0.1, 0.1)
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -84,6 +85,17 @@ func play_spawn_sequence(player: Player) -> void:
 	sprite.visible = false
 	sequence_finished.emit()
 	queue_free()
+
+
+func play_unlock_sequence(player: Player) -> void:
+	_triggered = true
+	player.begin_cutscene()
+	player.set_idle_animation()
+	sprite.visible = true
+	await _play_once("open")
+	sprite.play("idle")
+	await get_tree().create_timer(IDLE_BEFORE_ENTER, false).timeout
+	_enter_portal(player)
 
 
 func _play_once(animation_name: StringName) -> void:
