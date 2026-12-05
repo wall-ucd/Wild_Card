@@ -67,6 +67,9 @@ func signalToMainMenu() -> void:
 	toMainMenu.emit()
 
 func _ready() -> void:
+	$In_Game/Retry.focus_mode = Control.FOCUS_NONE
+	$In_Game/Menu.focus_mode = Control.FOCUS_NONE
+
 	$In_Game/Retry.pressed.connect(signalRetryLevel)
 	$In_Game/Menu.pressed.connect(signalToMainMenu)
 	start_time = Time.get_ticks_msec()
