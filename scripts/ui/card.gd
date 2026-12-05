@@ -68,6 +68,7 @@ func shake() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Button.focus_mode = Control.FOCUS_NONE
 	$Button.pressed.connect(signalCardPressed)
 
 
