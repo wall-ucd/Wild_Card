@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/seasonal/tropics/tiles/tropics_entities_16x16.png" id="1_08vos"]
+
+[node name="Rock" type="Sprite2D" unique_id=1045101804]
+z_index = -1
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_08vos")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(144, 52, 16, 12)

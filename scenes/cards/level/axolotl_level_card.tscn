@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/cards/level_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_axolotl.png" id="2_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_axolotl_full.png" id="2_card"]
 [ext_resource type="Texture2D" path="res://assets/animals/axolotl/sprite_sheets/tiny_axolotl_spritesheet_albino.png" id="3_animal"]
 [ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_back_axolotl.png" id="4_back"]
 
@@ -33,7 +33,8 @@ animal = 6
 texture = ExtResource("2_card")
 
 [node name="Animal" parent="Card/Front"]
-position = Vector2(0, -75)
+position = Vector2(0, -57)
+scale = Vector2(5.0, 5.0)
 texture = ExtResource("3_animal")
 hframes = 8
 vframes = 16

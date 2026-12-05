@@ -7,6 +7,79 @@ changes
 
 ------------------------------------------------
 
+Version 1.5 - 
+--------------
+- level cards are now full art: no text box, the background pattern fills the card and the animal is bigger
+	(new res://assets/ui/cards/animal_cards/card_*_full.png). The spider sits on the left wall. UI cards unchanged.
+- added traps in res://scenes/traps/ (scripts in res://scripts/level/traps/), all kill the player on touch:
+	arrow_shooter_trap.tscn   hangs from a ceiling and shoots an arrow every fire_interval seconds. The arrow
+		(black outline) flies until it hits something or goes off screen. Rotate the node to aim it.
+		Settings: fire_interval, start_delay, arrow_speed, max_distance
+	spear_trap.tscn           pops up forever. Small hitbox on the tip while down, tall hitbox while up
+	spike_trap.tscn           pops up forever. No hitbox while down
+		(spear + spike settings: down_time, up_time, start_delay)
+	shuriken_trap.tscn        spinning saw, circle hitbox. Setting: spin_speed
+	spike_runner_trap.tscn    3 spiked cart that rolls between its PointA and PointB markers (drag them in the
+		level), flips when going left. Settings: speed, pause_time, start_at_b
+	moving_shuriken_trap.tscn saw that slides between its PointA and PointB markers on a brown track drawn
+		behind it (follows the markers). Doesn't flip. Settings: speed, pause_time, start_at_b, track_colour, track_width
+- transforming is instant: the smoke still plays but the player isn't frozen any more
+- ability hotkeys: H turns them on / off (label under the attempts counter, kept between levels)
+	frog = S/Down + jump, bunny = jump in the air, hedgehog = Shift, cat = 1, snail = 2, spider = 3, mouse = 4,
+	bat = hold Space in the air (a quick Space tap in the air is the bunny)
+	A hotkey uses that animal's card from your hand. Player setting HOTKEYS_FREE = no cards needed (testing)
+- rune keys + rune door (alternative level exit):
+	res://scenes/rune_key.tscn   purple rune that stays solid then shimmers, and bobs. Walk over it and it follows
+		you in a line with your other keys. Setting: glyph (which rune, -1 = random), solid_time, shimmer_fps
+	res://scenes/rune_door.tscn  use instead of the ExitPortal. Bring keys to it to light its slots. When full the
+		rune circle flashes away and the exit portal opens and takes you to next_level.
+		Settings: next_level, keys_required (-1 = every key in the level)
+	Dying sends every key back to where it was placed, even keys already in the door
+- duration boost:
+	
+	
+Version 1.4 - Michael
+--------------
+- added assets (placeholders, not used in any scene yet):
+	Free Pixel Portals and Runes v1.1 (res://assets/fx/portals, license included)
+		res://assets/fx/portals/effects/ - 27 effects (portals, rifts, blinks, teleports, checkpoints,
+		rune circles, spawn effects), each with its sprite sheet + open / idle / close strips
+		res://assets/fx/portals/glyphs/ - 4 rune sets (arcane, ember, tide, verdant)
+		res://assets/fx/portals/contact_sheet_v1.1.png - preview of every effect in the pack
+		res://assets/fx/portals/arcane/ - added the rest of the arcane portal files (32x32 and 128x128 sizes,
+		open / idle / close strips); the existing arcane portal used in game is unchanged
+	Trap pack (res://assets/environments/hazards/traps)
+		spikes, spear, fan, falling rock, falling platform, moving platforms, arrow shooter, shuriken,
+		spike ball, fire box, jumper, bricks, etc. GIFs are included as animation references
+		(Godot doesn't import GIFs, so they won't show in the FileSystem dock)
+
+Version 1.3 - Michael
+--------------
+- merged the system-tools branch and the UI branch into main (UI branch reconciled with the card and transformation changes)
+- level exit: replaced the coins at the end of each level with an arcane portal (res://scenes/portal.tscn, res://scripts/level/portal.gd)
+	Next Level = the scene to load, Is Exit = exit portal (on for level exits). Origin = bottom of the arch, put it on the floor
+	exit sequence: player walks into the portal, shrinks and vanishes, portal closes, next level loads
+	spawn sequence: a portal opens at the SpawnPoint at the start of every level and the player appears out of it (world.gd)
+	removed the pink plinth under the portal
+	signal_manager.gd: added onLevelChange()
+- animal transformations (res://scripts/player/transformation.gd, Transformation node on the player):
+	using a card turns the owl into that animal with a smoke puff, then back into the owl when the ability ends
+	the animal is only a visual over the owl, the owl is still the physics body / hitbox
+	short hold while transforming (holdTime = 0.15), speed is saved and given back after the hold
+	spider form lasts spiderTime (3s), cat / mouse / snail forms last buffFormTime (2.5s), max form time 6s
+	switching to another animal during a buff keeps the smoke + hold
+	all animal sprites lined up so their feet stand on the owl's feet (hedgehog Sprite2D y = -24)
+- animal_animator.gd: added canJump / canMove, ability frames (mouse, snail, cat), wall frames (spider)
+- added spider (res://scenes/animals/spider.tscn) with a WALL JUMP card (level + UI card scenes):
+	cling to and slide down walls, press jump to wall jump off
+- cards: new card design, card backs recoloured per animal, axolotl card = SWIM, bat card = GLIDE
+	moved card.gd to res://scripts/ui/card.gd
+- card usability: player.can_use_ability() decides if a card can be used; unusable cards turn red (UI) and wiggle when clicked
+	frog only on the ground, bat only in the air, a buff can't be used again while it's still running
+- timer rings (effect_display.gd) for the lasting buffs: cat, mouse, snail, bat
+- buffs: player.apply_buff_speeds() recalculates speed and jump from every active buff, so buffs stack
+
+
 Version 1.2 - Michael
 --------------
 - added animal card art: one scene per animal for the level and one for the UI (bottom left)

@@ -19,7 +19,8 @@ func _card(animal) -> Node:
 func _test() -> void:
 	world = load("res://world.tscn").instantiate()
 	root.add_child(world)
-	world.get_node("BackgroundMusic").stop()
+	if world.has_node("BackgroundMusic"):
+		world.get_node("BackgroundMusic").stop()
 	player = world.get_node("Player")
 	ui = world.get_node("Camera2D/UI")
 	display = ui.get_node("CardDisplay")

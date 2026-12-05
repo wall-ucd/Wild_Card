@@ -23,13 +23,13 @@ func addEffect(animal : Globals.animal_type) -> void:
 	match animal:
 		Globals.animal_type.CAT:
 			color = Color(0xFFFF50FF)
-			updateCallable = func(): return (player.speedCount / player.SPEED_DURATION)
+			updateCallable = func(): return (player.speedCount / player.speedTotal)
 		Globals.animal_type.MOUSE:
 			color = Color(0xFF80B0FF)
-			updateCallable = func(): return (player.shrunkCount / player.SHRINK_DURATION)
+			updateCallable = func(): return (player.shrunkCount / player.shrunkTotal)
 		Globals.animal_type.SNAIL:
 			color = Color(0xB080FFFF)
-			updateCallable = func(): return (player.slowCount / player.SLOW_DURATION)
+			updateCallable = func(): return (player.slowCount / player.slowTotal)
 		Globals.animal_type.BAT:
 			color = Color(0x8000A0FF)
 			updateCallable = func(): return (player.glideCount / player.GLIDE_DURATION)

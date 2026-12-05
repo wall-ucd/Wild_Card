@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/seasonal/misc_universal/tiles/flowers_16x16.png" id="1_8uu7p"]
+
+[node name="FlowerWhite" type="Sprite2D" unique_id=2105692206]
+z_index = -1
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_8uu7p")
+offset = Vector2(0, -4.5)
+region_enabled = true
+region_rect = Rect2(3, 7, 9, 9)

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/traps/moving_shuriken_trap.gd" id="1_jxv2k"]
+[ext_resource type="PackedScene" path="res://scenes/traps/shuriken_trap.tscn" id="2_hos5c"]
+[ext_resource type="Script" path="res://scripts/level/traps/shuriken_trap.gd" id="3_wtv3h"]
+
+[node name="MovingShurikenTrap" type="Node2D" unique_id=1540627967]
+texture_filter = 1
+script = ExtResource("1_jxv2k")
+
+[node name="PointA" type="Marker2D" parent="." unique_id=906972758]
+
+[node name="PointB" type="Marker2D" parent="." unique_id=870467226]
+position = Vector2(192, 0)
+
+[node name="Saw" type="Area2D" parent="." unique_id=325708360 instance=ExtResource("2_hos5c")]
+texture_filter = 1
+collision_layer = 0
+script = ExtResource("3_wtv3h")

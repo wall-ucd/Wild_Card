@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/traps/arrow_projectile.gd" id="1_3thoh"]
+[ext_resource type="Texture2D" path="res://assets/environments/hazards/traps/Shooter_Arrow.png" id="2_ucodk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tph77"]
+size = Vector2(16, 16)
+
+[node name="ArrowProjectile" type="Area2D" unique_id=615194176]
+texture_filter = 1
+collision_layer = 0
+script = ExtResource("1_3thoh")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=557223042]
+scale = Vector2(2, 2)
+texture = ExtResource("2_ucodk")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1723671004]
+shape = SubResource("RectangleShape2D_tph77")
+
+[node name="OnScreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=1194171009]
+rect = Rect2(-8, -10, 16, 20)
