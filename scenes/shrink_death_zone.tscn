@@ -3,14 +3,13 @@
 [ext_resource type="Script" uid="uid://cua5nl528wwxd" path="res://scripts/level/shrink_death_zone.gd" id="1_8ao2b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yx88b"]
-size = Vector2(19.186066, 10.443037)
+size = Vector2(32, 32)
 
 [node name="shrink_zone" type="Area2D" unique_id=89509626]
+scale = Vector2(2, 2)
 script = ExtResource("1_8ao2b")
 
 [node name="Area2D" type="CollisionShape2D" parent="." unique_id=277492122]
-position = Vector2(-0.50000143, 3.4999995)
-scale = Vector2(1.7199982, 3.1600003)
 shape = SubResource("RectangleShape2D_yx88b")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

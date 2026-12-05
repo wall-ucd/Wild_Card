@@ -55,7 +55,7 @@ func signalCardPressed():
 	$HoverSound.stop()
 	playClickSound()
 
-	var display := get_parent() as CardDisplay
+	var display := get_parent()
 	if !canUse or (display and not display.canUse(animal)):
 		shake()
 		return
