@@ -26,7 +26,7 @@ var wallJumping:bool = false
 var wallCount:float = WALL_JUMP_BOUNCE_DURATION
 var shrunk:bool = false
 var shrunkCount:float = SHRINK_DURATION
-var inShrinkDeathZone:bool = false
+var inShrinkDeathZone:int = 0
 var slowTime:bool = false
 var slowCount:float = SLOW_DURATION
 const SLOW_SPEED_MULTIPLIER := 1.25
@@ -130,10 +130,10 @@ func take_damage():
 	_dead = true
 	
 func enter_shrink_zone():
-	inShrinkDeathZone = true
+	inShrinkDeathZone += 1
 
 func exit_shrink_zone():
-	inShrinkDeathZone = false
+	inShrinkDeathZone -= 1
 
 func can_use_ability(animal: Globals.animal_type) -> bool:
 	if in_cutscene or _dead or dying:
@@ -227,6 +227,7 @@ func on_death() -> void:
 	teleport_to_spawn(_last_teleported_position)
 	set_idle_animation()
 	GlobalVariables.playerDieCount += 1
+	inShrinkDeathZone = 0
 	_dead = false
 
 func _physics_process(delta: float):
@@ -281,8 +282,9 @@ func _physics_process(delta: float):
 	if shrunk:
 		shrunkCount -= delta
 		if shrunkCount <= 0:
-			if inShrinkDeathZone:
+			if inShrinkDeathZone > 0:
 				_dead = true
+			inShrinkDeathZone = 0
 			shrunk = false
 			scale = Vector2(1, 1)
 			shrunkCount = SHRINK_DURATION
