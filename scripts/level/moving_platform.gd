@@ -135,9 +135,9 @@ func _physics_process(delta: float) -> void:
 	var newPos : Vector2
 	match currentAction:
 		Action.FORWARD:
-			newPos = $"Point A".position + pointsDiff * (travelTime - actionTimer)
+			newPos = $"Point A".position + pointsDiff * (travelTime - actionTimer) / travelTime
 		Action.BACKWARD:
-			newPos = $"Point B".position - pointsDiff * (travelTime - actionTimer)
+			newPos = $"Point B".position - pointsDiff * (travelTime - actionTimer) / travelTime
 		Action.HOLDING_A:
 			newPos = $"Point A".position
 		Action.HOLDING_B:
