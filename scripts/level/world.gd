@@ -1,7 +1,7 @@
 extends Node2D
 
 const levels = [
-	"res://scenes/levels/level_sean1.tscn",
+	"res://scenes/levels/tutorial_level.tscn",
 	"res://scenes/levels/level1.tscn",
 	"res://scenes/levels/level2.tscn",
 	"res://scenes/levels/level3.tscn",
@@ -11,6 +11,9 @@ const levels = [
 	#Temp level placement for my (Michael) levels. feel free to move this is just so it can be played
 	"res://scenes/levels/MichaelLevel1.tscn",
 	"res://scenes/levels/trap_test_level.tscn",
+	
+	# Sean's levels. To move later
+	"res://scenes/levels/level_sean1.tscn",
 ]
 
 @export_file("*.tscn") var starting_level := "res://scenes/levels/tutorial_level.tscn"

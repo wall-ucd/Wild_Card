@@ -81,6 +81,9 @@ position = Vector2(720, -708)
 [node name="FrogLevelCard4" parent="Cards" unique_id=1929002938 instance=ExtResource("3_k4p8s")]
 position = Vector2(-404, -580)
 
+[node name="SpiderLevelCard2" parent="Cards" unique_id=2056207876 instance=ExtResource("10_7vqu3")]
+position = Vector2(-292, -580)
+
 [node name="ExitPortal" parent="." unique_id=966856168 instance=ExtResource("5_v7ll0")]
 position = Vector2(145, 224)
 next_level = "res://scenes/levels/test_level.tscn"
@@ -89,6 +92,13 @@ next_level = "res://scenes/levels/test_level.tscn"
 
 [node name="CameraPosition" type="Marker2D" parent="SpawnPoint" unique_id=1498884734]
 position = Vector2(-96, -340)
+
+[node name="Semi-solid" parent="." unique_id=857098706 instance=ExtResource("13_cm1vl")]
+position = Vector2(880, -656)
+width = 3
+travelTime = 0.0
+startActionTimer = 0.0
+atlasTexture = "uid://dlamh8exw0uid"
 
 [node name="MovingPlatform" parent="." unique_id=130330468 instance=ExtResource("13_cm1vl")]
 position = Vector2(-208, 176)
@@ -99,13 +109,13 @@ startActionTimer = 0.0
 atlasTexture = "uid://dlamh8exw0uid"
 
 [node name="Collision" parent="MovingPlatform" index="0" unique_id=1212381544]
-position = Vector2(0, 12.799999)
+position = Vector2(0, 3.2000008)
 
 [node name="Hitbox" parent="MovingPlatform/Collision" index="0" unique_id=372941834]
 shape = SubResource("RectangleShape2D_dtjwk")
 
 [node name="Sprite" parent="MovingPlatform" index="1" unique_id=758797691]
-position = Vector2(0, 12.799999)
+position = Vector2(0, 3.2000008)
 
 [node name="Point B" parent="MovingPlatform" index="3" unique_id=1012861855]
 position = Vector2(0, 48)
@@ -113,15 +123,5 @@ position = Vector2(0, 48)
 [node name="shrink_zone" parent="." unique_id=89509626 instance=ExtResource("14_dtjwk")]
 position = Vector2(-496.00003, 48)
 scale = Vector2(3, 3)
-
-[node name="Semi-solid" parent="." unique_id=857098706 instance=ExtResource("13_cm1vl")]
-position = Vector2(880, -656)
-width = 3
-travelTime = 0.0
-startActionTimer = 0.0
-atlasTexture = "uid://dlamh8exw0uid"
-
-[node name="SpiderLevelCard" parent="." unique_id=2056207876 instance=ExtResource("10_7vqu3")]
-position = Vector2(-292, -580)
 
 [editable path="MovingPlatform"]
