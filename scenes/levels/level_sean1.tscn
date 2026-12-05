@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" path="res://scenes/cards/level/bat_level_card.tscn" id="10_2271h"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/mouse_level_card.tscn" id="12_cm1vl"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/snail_level_card.tscn" id="13_dtjwk"]
+[ext_resource type="PackedScene" uid="uid://c3xe0pq6667fs" path="res://scenes/moving_platform_ex.tscn" id="14_dtjwk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dtjwk"]
+size = Vector2(112, 16)
 
 [node name="Level5" type="Node2D" unique_id=1010537841]
 texture_filter = 1
@@ -35,38 +39,38 @@ tile_set = ExtResource("3_jmrlr")
 [node name="Cards" type="Node2D" parent="." unique_id=498041779]
 
 [node name="CatLevelCard" parent="Cards" unique_id=648121899 instance=ExtResource("4_v7ll0")]
-position = Vector2(-393, -15)
+position = Vector2(-396, -4)
 
 [node name="LevelKillzone" parent="Cards" unique_id=558527424 instance=ExtResource("6_2271h")]
 position = Vector2(1024, 1216)
 scale = Vector2(80, 2)
 
 [node name="HedgehogLevelCard2" parent="Cards" unique_id=1317836265 instance=ExtResource("4_qw86v")]
-position = Vector2(-336, -15)
+position = Vector2(-340, -4)
 
 [node name="BatLevelCard" parent="Cards" unique_id=1087195175 instance=ExtResource("10_2271h")]
-position = Vector2(455, -15)
+position = Vector2(452, -4)
 
 [node name="FrogLevelCard" parent="Cards" unique_id=1384815402 instance=ExtResource("3_k4p8s")]
 position = Vector2(-133, -247)
 
 [node name="BunnyLevelCard" parent="Cards" unique_id=721566878 instance=ExtResource("6_osfm7")]
-position = Vector2(137, -24)
+position = Vector2(128, -4)
 
 [node name="FrogLevelCard3" parent="Cards" unique_id=749691571 instance=ExtResource("3_k4p8s")]
 position = Vector2(292, -271)
 
 [node name="BatLevelCard2" parent="Cards" unique_id=1029925689 instance=ExtResource("10_2271h")]
-position = Vector2(878, -496)
+position = Vector2(880, -484)
 
 [node name="HedgehogLevelCard" parent="Cards" unique_id=1333356964 instance=ExtResource("4_qw86v")]
-position = Vector2(539, -486)
+position = Vector2(548, -497.00003)
 
 [node name="FrogLevelCard2" parent="Cards" unique_id=182918497 instance=ExtResource("3_k4p8s")]
-position = Vector2(485, -485)
+position = Vector2(482, -508)
 
 [node name="SpiderLevelCard" parent="Cards" unique_id=2115400278 instance=ExtResource("10_7vqu3")]
-position = Vector2(509, -15)
+position = Vector2(508, -4)
 
 [node name="MouseLevelCard" parent="Cards" unique_id=1205053461 instance=ExtResource("12_cm1vl")]
 position = Vector2(-469, -585)
@@ -85,3 +89,24 @@ next_level = "res://scenes/levels/test_level.tscn"
 
 [node name="CameraPosition" type="Marker2D" parent="SpawnPoint" unique_id=1498884734]
 position = Vector2(0, -340)
+
+[node name="MovingPlatformEx" parent="." unique_id=130330468 instance=ExtResource("14_dtjwk")]
+position = Vector2(83, -73)
+width = 7
+
+[node name="Collision" parent="MovingPlatformEx" index="0" unique_id=1212381544]
+position = Vector2(119.25, 37.25)
+
+[node name="Hitbox" parent="MovingPlatformEx/Collision" index="0" unique_id=372941834]
+shape = SubResource("RectangleShape2D_dtjwk")
+
+[node name="Sprite" parent="MovingPlatformEx" index="1" unique_id=758797691]
+position = Vector2(119.25, 37.25)
+
+[node name="Point A" parent="MovingPlatformEx" index="2" unique_id=908666077]
+position = Vector2(132.5, 48.5)
+
+[node name="Point B" parent="MovingPlatformEx" index="3" unique_id=1012861855]
+position = Vector2(0, -64)
+
+[editable path="MovingPlatformEx"]
