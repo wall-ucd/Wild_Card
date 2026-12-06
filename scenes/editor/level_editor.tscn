@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/editor/level_editor.gd" id="1_editor"]
+[ext_resource type="Script" path="res://scripts/level/level_background.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/editor/editor_camera_2d.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/editor/editor_overlay.gd" id="4_overlay"]
+
+[node name="LevelEditor" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_editor")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Parallax" type="Node2D" parent="Background"]
+script = ExtResource("2_bg")
+scenery = "res://assets/environments/seasonal/grassland/grassland_scenery.tscn"
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="TileLayers" type="Node2D" parent="WorldRoot"]
+
+[node name="Objects" type="Node2D" parent="WorldRoot"]
+
+[node name="Markers" type="Node2D" parent="WorldRoot"]
+
+[node name="EditorOverlay" type="Node2D" parent="."]
+script = ExtResource("4_overlay")
+
+[node name="EditorCamera2D" type="Camera2D" parent="."]
+script = ExtResource("3_cam")
+
+[node name="EditorUILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="PlayHUDLayer" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
