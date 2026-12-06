@@ -3,6 +3,9 @@ extends Command
 
 
 func execute(character: Character) -> Status:
-	if character.is_on_floor():
+	if character.jumpEligible:
 		character.velocity.y = character.jump_velocity
+		character.jumping = true
+	else:
+		character.jumpStored = true
 	return Status.DONE

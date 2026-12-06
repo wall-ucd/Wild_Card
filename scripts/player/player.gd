@@ -79,6 +79,15 @@ var ability6:Command #wall jump
 var ability7:Command #shrink
 var ability8:Command #Slowdown speed up
 
+#variables for quality of life movement features
+var COYOTE_DURATION:float = 0.05
+var coyoteTime:float = COYOTE_DURATION
+var JUMP_BUFFER_LENGTH:float = 0.1
+var jumpBuffer:float = JUMP_BUFFER_LENGTH
+var jumpStored:bool = false
+var topOfJump:bool = false
+var jumpEligible:bool = true
+
 const FROG_JUMP_MULTIPLIER := 1.5
 const SPIDER_WALL_SLIDE := 60.0
 
@@ -106,6 +115,7 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	slowCount = SLOW_DURATION
 	speedBoost = false
 	speedCount = SPEED_DURATION
+	jumping = false
 	_reset_buff_totals()
 	boostTimeLeft = 0.0
 	if has_node("BoostClock"):
@@ -225,9 +235,10 @@ func use_ability(animal : Globals.animal_type):
 func perform_ability(animal: Globals.animal_type, time_mult := 1.0) -> void:
 	match animal:
 		Globals.animal_type.FROG:
-			velocity.y = DEFAULT_JUMP_VELOCITY * FROG_JUMP_MULTIPLIER
+			ability5.execute(self)
+			up_cmd.execute(self)
 		Globals.animal_type.BUNNY:
-			velocity.y = DEFAULT_JUMP_VELOCITY
+			ability1.execute(self)
 		Globals.animal_type.HEDGEHOG:
 			ability2.execute(self)
 		Globals.animal_type.BAT:
@@ -359,6 +370,25 @@ func _physics_process(delta: float):
 	if boostTimeLeft > 0.0:
 		boostTimeLeft = maxf(boostTimeLeft - delta, 0.0)
 	_update_boost_clock()
+
+	if jumpBuffer <= 0:
+		jumpStored = false
+		jumpBuffer = JUMP_BUFFER_LENGTH
+	else:
+		jumpBuffer -= delta
+
+	if is_on_floor() && velocity.y == 0:
+		jumpEligible = true
+		coyoteTime = COYOTE_DURATION
+		jumping = false
+		if jumpStored:
+			up_cmd.execute(self)
+		jumpStored = false
+	elif !is_on_floor() && !jumping && coyoteTime > 0:
+		jumpEligible = true
+		coyoteTime -= delta
+	else:
+		jumpEligible = false
 
 	if shrunk:
 		shrunkCount -= delta
@@ -565,7 +595,14 @@ func _apply_gravity(delta: float) -> void:
 	if dashing:
 		velocity.y = 0
 		return
-
+	
+	#less gravity at top of jump
+	if abs(velocity.y) < 30 && jumping:
+		@warning_ignore("integer_division")
+		gravity = DEFAULT_GRAVITY / 2
+	else:
+		gravity = DEFAULT_GRAVITY
+		
 	if gliding and velocity.y < 0.0:
 		velocity.y = minf(TERMINAL_VELOCITY, velocity.y + DEFAULT_GRAVITY * delta)
 	else:
