@@ -119,3 +119,5 @@ func scrollLayers(delta: float) -> void:
 		var x = (cameraX * layer.parallax) / pixelScale - layer.drift
 		var height = layer.sprite.texture.get_height()
 		layer.sprite.region_rect = Rect2(floor(x), 0, ceil(screenSize.x / pixelScale) + 1, height)
+		# move by the leftover part of a pixel so slow scrolling is smooth
+		layer.sprite.position.x = -round((x - floor(x)) * pixelScale)

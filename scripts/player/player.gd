@@ -45,7 +45,7 @@ var wallJumping:bool = false
 var wallCount:float = WALL_JUMP_BOUNCE_DURATION
 var shrunk:bool = false
 var shrunkCount:float = SHRINK_DURATION
-var inShrinkDeathZone:bool = false
+var inShrinkDeathZone:int = 0
 var slowTime:bool = false
 var slowCount:float = SLOW_DURATION
 const SLOW_SPEED_MULTIPLIER := 1.25
@@ -79,6 +79,15 @@ var ability6:Command #wall jump
 var ability7:Command #shrink
 var ability8:Command #Slowdown speed up
 
+#variables for quality of life movement features
+var COYOTE_DURATION:float = 0.05
+var coyoteTime:float = COYOTE_DURATION
+var JUMP_BUFFER_LENGTH:float = 0.1
+var jumpBuffer:float = JUMP_BUFFER_LENGTH
+var jumpStored:bool = false
+var topOfJump:bool = false
+var jumpEligible:bool = true
+
 const FROG_JUMP_MULTIPLIER := 1.5
 const SPIDER_WALL_SLIDE := 60.0
 
@@ -106,6 +115,7 @@ func teleport_to_spawn(spawn_position: Vector2) -> void:
 	slowCount = SLOW_DURATION
 	speedBoost = false
 	speedCount = SPEED_DURATION
+	jumping = false
 	_reset_buff_totals()
 	boostTimeLeft = 0.0
 	if has_node("BoostClock"):
@@ -154,10 +164,10 @@ func take_damage():
 	_dead = true
 	
 func enter_shrink_zone():
-	inShrinkDeathZone = true
+	inShrinkDeathZone += 1
 
 func exit_shrink_zone():
-	inShrinkDeathZone = false
+	inShrinkDeathZone -= 1
 
 func can_use_ability(animal: Globals.animal_type) -> bool:
 	if in_cutscene or _dead or dying:
@@ -225,9 +235,10 @@ func use_ability(animal : Globals.animal_type):
 func perform_ability(animal: Globals.animal_type, time_mult := 1.0) -> void:
 	match animal:
 		Globals.animal_type.FROG:
-			velocity.y = DEFAULT_JUMP_VELOCITY * FROG_JUMP_MULTIPLIER
+			ability5.execute(self)
+			up_cmd.execute(self)
 		Globals.animal_type.BUNNY:
-			velocity.y = DEFAULT_JUMP_VELOCITY
+			ability1.execute(self)
 		Globals.animal_type.HEDGEHOG:
 			ability2.execute(self)
 		Globals.animal_type.BAT:
@@ -300,6 +311,7 @@ func on_death() -> void:
 	teleport_to_spawn(_last_teleported_position)
 	set_idle_animation()
 	GlobalVariables.playerDieCount += 1
+	inShrinkDeathZone = 0
 	_dead = false
 
 func _physics_process(delta: float):
@@ -336,7 +348,7 @@ func _physics_process(delta: float):
 		elif form == null or form.canJump:
 			up_cmd.execute(self)
 	
-	if ABILITY_DEBUG and not GlobalVariables.hotkeyMode:
+	if (ABILITY_DEBUG or GlobalVariables.cheats) and not GlobalVariables.hotkeyMode:
 		#Ability activations. Only works when ABILITY_DEBUG is true, otherwise handled through cards.
 		if Input.is_action_just_pressed("ability0"):
 			ability0.execute(self)
@@ -359,11 +371,31 @@ func _physics_process(delta: float):
 		boostTimeLeft = maxf(boostTimeLeft - delta, 0.0)
 	_update_boost_clock()
 
+	if jumpBuffer <= 0:
+		jumpStored = false
+		jumpBuffer = JUMP_BUFFER_LENGTH
+	else:
+		jumpBuffer -= delta
+
+	if is_on_floor() && velocity.y == 0:
+		jumpEligible = true
+		coyoteTime = COYOTE_DURATION
+		jumping = false
+		if jumpStored:
+			up_cmd.execute(self)
+		jumpStored = false
+	elif !is_on_floor() && !jumping && coyoteTime > 0:
+		jumpEligible = true
+		coyoteTime -= delta
+	else:
+		jumpEligible = false
+
 	if shrunk:
 		shrunkCount -= delta
 		if shrunkCount <= 0:
-			if inShrinkDeathZone:
+			if inShrinkDeathZone > 0:
 				_dead = true
+			inShrinkDeathZone = 0
 			shrunk = false
 			scale = Vector2(1, 1)
 			shrunkCount = SHRINK_DURATION
@@ -455,11 +487,11 @@ func set_hotkey_mode(on: bool) -> void:
 func _hotkey_ready(animal: Globals.animal_type) -> bool:
 	if not can_use_ability(animal):
 		return false
-	return HOTKEYS_FREE or (hasCardCheck.is_valid() and hasCardCheck.call(animal))
+	return HOTKEYS_FREE or GlobalVariables.cheats or (hasCardCheck.is_valid() and hasCardCheck.call(animal))
 
 
 func _hotkey_use(animal: Globals.animal_type) -> void:
-	if HOTKEYS_FREE:
+	if HOTKEYS_FREE or GlobalVariables.cheats:
 		use_ability(animal)
 	else:
 		hotkeyUseCard.emit(animal)
@@ -563,7 +595,15 @@ func _apply_gravity(delta: float) -> void:
 	if dashing:
 		velocity.y = 0
 		return
-
+	
+	# less gravity at top of jump (but not while gliding or the bat can't glide)
+	if not gliding:
+		if abs(velocity.y) < 30 && jumping:
+			@warning_ignore("integer_division")
+			gravity = DEFAULT_GRAVITY / 2
+		else:
+			gravity = DEFAULT_GRAVITY
+		
 	if gliding and velocity.y < 0.0:
 		velocity.y = minf(TERMINAL_VELOCITY, velocity.y + DEFAULT_GRAVITY * delta)
 	else:

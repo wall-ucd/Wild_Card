@@ -90,7 +90,7 @@ func _ready() -> void:
 	abilityUsable.fill(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	for c in cards:
 		updateCardUsability(c)
 	

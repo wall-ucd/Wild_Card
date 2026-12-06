@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fx/portals/glyphs/verdant_runes/verdant_runes_32x32_sheet.png" id="1_xatwp"]
+[ext_resource type="Script" path="res://scripts/fx/verdant_glyph.gd" id="2_0pvs8"]
+
+[node name="VerdantGlyph" type="Sprite2D" unique_id=1054536416]
+texture_filter = 1
+texture = ExtResource("1_xatwp")
+hframes = 8
+vframes = 12
+script = ExtResource("2_0pvs8")

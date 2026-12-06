@@ -1,6 +1,7 @@
 extends Node2D
 
 const levels = [
+	"res://scenes/levels/intro_level.tscn",
 	"res://scenes/levels/tutorial_level.tscn",
 	"res://scenes/levels/level1.tscn",
 	"res://scenes/levels/level2.tscn",
@@ -11,6 +12,9 @@ const levels = [
 	#Temp level placement for my (Michael) levels. feel free to move this is just so it can be played
 	"res://scenes/levels/MichaelLevel1.tscn",
 	"res://scenes/levels/trap_test_level.tscn",
+	
+	# Sean's levels. To move later
+	"res://scenes/levels/level_sean1.tscn",
 ]
 
 @export_file("*.tscn") var starting_level := "res://scenes/levels/tutorial_level.tscn"
@@ -50,7 +54,10 @@ func load_level(scene_path: String) -> void:
 	$Player.teleport_to_spawn(spawn.global_position)
 	var camera_position := spawn.get_node_or_null("CameraPosition") as Marker2D
 	$Camera2D.global_position = camera_position.global_position if camera_position else spawn.global_position
-	_play_spawn_portal(spawn.global_position)
+	if current_level.has_method("play_level_intro"):
+		current_level.play_level_intro($Player)
+	else:
+		_play_spawn_portal(spawn.global_position)
 
 
 func _play_spawn_portal(spawn_position: Vector2) -> void:

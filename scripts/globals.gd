@@ -2,9 +2,14 @@ class_name Globals
 extends Node
 
 var level = 0
-var levelsBeaten = 4
+var levelsBeaten = 5
 @export var playerDieCount:int = 0
-var hotkeyMode := false
+# animal hotkeys (on by default)
+var hotkeyMode := true
+# cheats: number keys use abilities and hotkeys don't need cards
+var cheats := false
+# mute all sound
+var muted := false
 
 
 enum animal_type {

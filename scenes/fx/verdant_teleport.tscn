@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fx/portals/effects/verdant_teleport/verdant_teleport_64x104_soft_top.png" id="1_an22o"]
+[ext_resource type="Script" path="res://scripts/fx/one_shot_effect.gd" id="2_wsevt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh5qn"]
+atlas = ExtResource("1_an22o")
+region = Rect2(0, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opfvt"]
+atlas = ExtResource("1_an22o")
+region = Rect2(64, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ag4s"]
+atlas = ExtResource("1_an22o")
+region = Rect2(128, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5nf3"]
+atlas = ExtResource("1_an22o")
+region = Rect2(192, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgu6i"]
+atlas = ExtResource("1_an22o")
+region = Rect2(256, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1sbx"]
+atlas = ExtResource("1_an22o")
+region = Rect2(320, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtp6o"]
+atlas = ExtResource("1_an22o")
+region = Rect2(384, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p33dk"]
+atlas = ExtResource("1_an22o")
+region = Rect2(448, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4gfe"]
+atlas = ExtResource("1_an22o")
+region = Rect2(512, 0, 64, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7qfk"]
+atlas = ExtResource("1_an22o")
+region = Rect2(576, 0, 64, 104)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3xlwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh5qn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opfvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ag4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5nf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgu6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1sbx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtp6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p33dk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4gfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7qfk")
+}],
+"loop": 0,
+"name": &"teleport",
+"speed": 12.0
+}]
+
+[node name="VerdantTeleport" type="AnimatedSprite2D" unique_id=1002392319]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3xlwt")
+animation = &"teleport"
+offset = Vector2(0, -52)
+script = ExtResource("2_wsevt")

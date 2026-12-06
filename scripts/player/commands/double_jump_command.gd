@@ -3,6 +3,7 @@ extends Command
 
 
 func execute(character: Character) -> Status:
-	if !character.is_on_floor() && !character.gliding:
+	if !character.gliding:
 		character.velocity.y = character.DEFAULT_JUMP_VELOCITY
+		character.jumping = true
 	return Status.DONE

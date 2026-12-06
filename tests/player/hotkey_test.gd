@@ -10,6 +10,8 @@ func _initialize() -> void:
 	call_deferred("_test")
 
 func _test() -> void:
+	# hotkeys are on by default so turn them off first
+	root.get_node("GlobalVariables").hotkeyMode = false
 	world = load("res://world.tscn").instantiate()
 	root.add_child(world)
 	player = world.get_node("Player")
