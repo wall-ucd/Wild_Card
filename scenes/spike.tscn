@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://kw56644g71ar" path="res://assets/environments/hazards/spikes/spike_16_bit_sheet.png" id="2_spikes"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7a7y0"]
-points = PackedVector2Array(-7, 5, 7, 5, 0, -7)
+points = PackedVector2Array(-6, 5, 6, 5, 0, -6)
 
 [node name="Spike" type="Area2D" unique_id=1715203384]
 texture_filter = 1

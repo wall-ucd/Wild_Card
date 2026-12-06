@@ -110,13 +110,13 @@ startActionTimer = 0.0
 atlasTexture = "uid://dlamh8exw0uid"
 
 [node name="Collision" parent="MovingPlatform" index="0" unique_id=1212381544]
-position = Vector2(0, 41.6)
+position = Vector2(0, 22.4)
 
 [node name="Hitbox" parent="MovingPlatform/Collision" index="0" unique_id=372941834]
 shape = SubResource("RectangleShape2D_dtjwk")
 
 [node name="Sprite" parent="MovingPlatform" index="1" unique_id=758797691]
-position = Vector2(0, 41.6)
+position = Vector2(0, 22.4)
 
 [node name="Point B" parent="MovingPlatform" index="3" unique_id=1012861855]
 position = Vector2(0, 48)
@@ -125,15 +125,12 @@ position = Vector2(0, 48)
 position = Vector2(-496.00003, 48)
 scale = Vector2(3, 3)
 
-[node name="SnailLevelCard" parent="." unique_id=204031559 instance=ExtResource("13_dtjwk")]
-position = Vector2(64, -14)
-
 [node name="Spike" parent="." unique_id=1715203384 instance=ExtResource("15_kx6pq")]
-position = Vector2(238, 64)
+position = Vector2(238, 62)
 rotation = 1.5707964
 
 [node name="Spike2" parent="." unique_id=2084583683 instance=ExtResource("15_kx6pq")]
-position = Vector2(402, 64)
+position = Vector2(402, 62)
 rotation = 4.712389
 
 [editable path="MovingPlatform"]
