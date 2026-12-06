@@ -115,8 +115,10 @@ const SKIP_FONT := preload("res://assets/ui/sprout_lands/fonts/pixel_letters_fon
 ]
 # what he says after the cards
 @export var after_cards_lines: PackedStringArray = [
-	"Those are Wild Cards. Each one lets you harness the powers of a different creature for a short time. Pick them up and try them out.",
-	"Using the cards, bring both rune keys back to the rune door, and it will open a portal for you. Good luck!",
+	"Those are Wild Cards. These cards transform you into the creature on them.",
+	"For a short amount of time, you can do anything they can do. Pick them up and try them out!",
+	"Using the cards, bring both rune keys back to the rune door, and it will open a portal for you.", 
+	"Good luck!",
 ]
 # what he says when the portal is open
 @export var farewell_lines: PackedStringArray = [

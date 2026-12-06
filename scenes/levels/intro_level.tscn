@@ -186,34 +186,34 @@ position = Vector2(843, 155)
 
 [node name="WizardTriggerBunny" parent="." unique_id=1938938854 instance=ExtResource("21_rtp3x")]
 position = Vector2(128, 997)
-dialogue_lines = PackedStringArray("This is the bunny card. Press \'space\' or click on the card midair to perform a double jump.")
+dialogue_lines = PackedStringArray("This is the bunny card. Press \'space\' or click on the card to perform a double jump.", "This card can only be used while midair.")
 
 [node name="WizardSpot" parent="WizardTriggerBunny" index="1"]
 position = Vector2(-151, -295)
 
 [node name="WizardTriggerHedgehog" parent="." unique_id=1074084013 instance=ExtResource("21_rtp3x")]
 position = Vector2(-84, 708)
-dialogue_lines = PackedStringArray("This is the hedgehog card. Press \'shift\' or click on the card to perform a dash. This card can be used midair.")
+dialogue_lines = PackedStringArray("This is the hedgehog card. Press \'shift\' or click on the card to perform a dash.", "This card can be used midair.")
 
 [node name="WizardSpot" parent="WizardTriggerHedgehog" index="1"]
 position = Vector2(-337, -6)
 
 [node name="WizardTriggerSpider" parent="." unique_id=683861655 instance=ExtResource("21_rtp3x")]
 position = Vector2(-569, 703)
-dialogue_lines = PackedStringArray("This is the spider card. Press \'3\' or click on the card to transform into a spider. The spider can hang on walls and wall jump")
+dialogue_lines = PackedStringArray("This is the spider card. Press \'3\' or click on the card to transform into a spider.", "The spider can hang on walls and wall jump.")
 
 [node name="WizardSpot" parent="WizardTriggerSpider" index="1"]
 position = Vector2(59, -450)
 
 [node name="WizardTriggerCat" parent="." unique_id=778012289 instance=ExtResource("21_rtp3x")]
 position = Vector2(-435, 261)
-dialogue_lines = PackedStringArray("This is the cat card. Press \'1\' or click on the card to transform into a cat. The cat grants a speed boost which persists even if you transform into other animals.")
+dialogue_lines = PackedStringArray("This is the cat card. Press \'1\' or click on the card to transform into a cat.", "The cat grants a speed boost which persists even if you transform into other animals.")
 
 [node name="WizardSpot" parent="WizardTriggerCat" index="1"]
 position = Vector2(467, -6)
 
 [node name="WizardTriggerMouse" parent="." unique_id=357662573 instance=ExtResource("21_rtp3x")]
-dialogue_lines = PackedStringArray("This is the mouse card. Press \'4\' or click on the card to transform into the mouse. As a mouse you shrink down and can fit into tight spaces. This effect persists even if you transform into another animal")
+dialogue_lines = PackedStringArray("This is the mouse card. Press \'4\' or click on the card to transform into the mouse.", "As a mouse you shrink down and can fit into tight spaces.", "This effect persists even if you transform into another animal")
 
 [node name="CollisionShape2D" parent="WizardTriggerMouse" index="0"]
 position = Vector2(-94, 36)
@@ -223,13 +223,13 @@ position = Vector2(-569, 24)
 
 [node name="WizardTriggerFrog" parent="." unique_id=1676350130 instance=ExtResource("21_rtp3x")]
 position = Vector2(1135, 996)
-dialogue_lines = PackedStringArray("This is the frog card. Hold \'s\' and press the \'jump\' button or click on the card to perform a super leap. This card cannot be used midair.")
+dialogue_lines = PackedStringArray("This is the frog card. Hold \'s\' and press the \'jump\' button or click on the card to perform a super leap.", "This card cannot be used midair.")
 
 [node name="WizardSpot" parent="WizardTriggerFrog" index="1"]
 position = Vector2(101, -203)
 
 [node name="WizardTriggerSnail" parent="." unique_id=1627752808 instance=ExtResource("21_rtp3x")]
-dialogue_lines = PackedStringArray("This is the snail card. Press \'2\' or click on the card in order to transform into a snail. The snail slows down time for both yourself and the environment. This effect persists even if you transform into another animal.")
+dialogue_lines = PackedStringArray("This is the snail card. Press \'2\' or click on the card in order to transform into a snail.", "The snail slows down time for both yourself and the environment.", "This effect persists even if you transform into another animal.")
 
 [node name="CollisionShape2D" parent="WizardTriggerSnail" index="0"]
 position = Vector2(1456, 740)
@@ -239,7 +239,7 @@ position = Vector2(1407, 125)
 
 [node name="WizardTriggerBat" parent="." unique_id=1235410630 instance=ExtResource("21_rtp3x")]
 position = Vector2(1293, 130)
-dialogue_lines = PackedStringArray("This is the bat card. Hold \'space\' or click on the card  while midair to transform into a bat and glide. This card can only be used while midair.")
+dialogue_lines = PackedStringArray("This is the bat card. Hold \'space\' or click on the card  while midair to transform into a bat and glide.", "This card can only be used while midair.")
 
 [node name="WizardSpot" parent="WizardTriggerBat" index="1"]
 position = Vector2(-410, 58)
