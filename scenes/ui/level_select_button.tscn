@@ -1,70 +1,37 @@
 [gd_scene format=3 uid="uid://dxcpmhyw3cdpl"]
 
 [ext_resource type="Script" uid="uid://d4camrr726s85" path="res://scripts/ui/level_select_button.gd" id="1_en4eo"]
+[ext_resource type="Texture2D" uid="uid://nr174qgxtchp" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/square/brown2_neutral.png" id="1_la525"]
+[ext_resource type="Texture2D" uid="uid://ml5wf5aexy4m" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/square/grey_neutral.png" id="1_ydbs6"]
+[ext_resource type="Texture2D" uid="uid://cvgv88a3l0erc" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/square/brown3_pressed.png" id="2_x338f"]
+[ext_resource type="FontFile" uid="uid://blbel84i1or6p" path="res://assets/fonts/planes_valmore.ttf" id="3_c3e1u"]
+[ext_resource type="Texture2D" uid="uid://c73px6l25mdo0" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/square/brown3_neutral.png" id="3_x338f"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en4eo"]
-bg_color = Color(0, 0.3333335, 1, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0, 0.2000001, 0.6, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydbs6"]
-bg_color = Color(0.6, 0.3, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.18, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3e1u"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0.3, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xil4x"]
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.36, 0.36, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
-
-[node name="LevelSelectButton" type="Button" unique_id=389636695]
+[node name="LevelSelectButton" type="TextureButton" unique_id=134436029]
+texture_filter = 1
 offset_left = -50.0
 offset_top = -50.0
 offset_right = 50.0
 offset_bottom = 50.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 64
-theme_override_styles/normal = SubResource("StyleBoxFlat_en4eo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ydbs6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_c3e1u")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_xil4x")
 disabled = true
-text = "1"
+texture_normal = ExtResource("1_la525")
+texture_pressed = ExtResource("2_x338f")
+texture_hover = ExtResource("3_x338f")
+texture_disabled = ExtResource("1_ydbs6")
+stretch_mode = 0
 script = ExtResource("1_en4eo")
 metadata/_custom_type_script = "uid://d4camrr726s85"
+
+[node name="Label" type="Label" parent="." unique_id=961473262]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 102.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0.53333324, 0.8, 1)
+theme_override_fonts/font = ExtResource("3_c3e1u")
+theme_override_font_sizes/font_size = 64
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1

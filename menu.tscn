@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://cc5omy8etoc3q" path="res://assets/environments/swamp/background/background.png" id="2_ouk20"]
 [ext_resource type="Script" uid="uid://8n68tlbrunjp" path="res://scripts/ui/title_screen.gd" id="3_ytr4m"]
 [ext_resource type="Script" uid="uid://4l8cvv4uorvf" path="res://scripts/ui/level_select.gd" id="4_4hy44"]
+[ext_resource type="Texture2D" uid="uid://b8sdu6j6ylx2y" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/rectangular/brown2_neutral.png" id="6_kk3ma"]
+[ext_resource type="Texture2D" uid="uid://d4ffa0m8h0alw" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/rectangular/brown3_pressed.png" id="7_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://b8vw121vi2mr" path="res://assets/ui/sprout_lands/sprite_sheets/buttons/individual_buttons/rectangular/brown3_neutral.png" id="8_iqepy"]
+[ext_resource type="Script" uid="uid://bjo0d5g7muve4" path="res://scripts/ui/back_button.gd" id="9_iqepy"]
+[ext_resource type="FontFile" uid="uid://blbel84i1or6p" path="res://assets/fonts/planes_valmore.ttf" id="9_nrnbx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
 bg_color = Color(0, 1, 0.3333335, 1)
@@ -78,42 +83,6 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytr4m"]
-bg_color = Color(1, 0, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecwwl"]
-bg_color = Color(0.6, 0.3, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.18, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l48gv"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0.3, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
 [node name="Menu" type="Control" unique_id=942476872]
 layout_mode = 3
 anchors_preset = 15
@@ -139,6 +108,7 @@ grow_vertical = 2
 texture = ExtResource("2_ouk20")
 
 [node name="TitleScreen" type="Control" parent="." unique_id=2017994553]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -203,7 +173,6 @@ text = "Level
 Select"
 
 [node name="LevelSelect" type="Control" parent="." unique_id=1682235436]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -220,18 +189,30 @@ script = ExtResource("4_4hy44")
 unlockAll = true
 metadata/_custom_type_script = "uid://4l8cvv4uorvf"
 
-[node name="Back" type="Button" parent="LevelSelect" unique_id=54168460]
+[node name="Back" type="TextureButton" parent="LevelSelect" unique_id=1161331725]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = -130.0
-offset_right = 190.0
-offset_bottom = -30.0
+offset_top = -148.0
+offset_right = 212.0
+offset_bottom = -15.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_ytr4m")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ecwwl")
-theme_override_styles/hover = SubResource("StyleBoxFlat_l48gv")
+texture_normal = ExtResource("6_kk3ma")
+texture_pressed = ExtResource("7_nrnbx")
+texture_hover = ExtResource("8_iqepy")
+stretch_mode = 0
+script = ExtResource("9_iqepy")
+
+[node name="Label" type="Label" parent="LevelSelect/Back" unique_id=1552006466]
+layout_mode = 0
+offset_right = 182.0
+offset_bottom = 133.0
+theme_override_colors/font_color = Color(0.8, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_nrnbx")
+theme_override_font_sizes/font_size = 50
 text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
