@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bmx1mdvs8jx13" path="res://scripts/level/hurt_spikes.gd" id="1_v3chb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7n1j"]
-size = Vector2(20, 6.962024)
+size = Vector2(29.813522, 6.962024)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4n47x"]
 size = Vector2(2, 50)
@@ -13,7 +13,7 @@ scale = Vector2(63.320007, 2)
 script = ExtResource("1_v3chb")
 
 [node name="Area2D" type="CollisionShape2D" parent="." unique_id=29281279]
-position = Vector2(0, -11)
+position = Vector2(5.2353125, -11)
 scale = Vector2(1.7199982, 3.1600003)
 shape = SubResource("RectangleShape2D_h7n1j")
 

@@ -5,12 +5,12 @@ func _initialize() -> void:
 	call_deferred("_test_transitions")
 
 func _test_transitions() -> void:
-	root.get_node("GlobalVariables").level = load("res://scripts/level/world.gd").levels.find("res://scenes/levels/tutorial_level.tscn")
+	root.get_node("GlobalVariables").level = load("res://scripts/level/world.gd").levels.find("res://scenes/levels/level1.tscn")
 	var world = load("res://world.tscn").instantiate()
 	root.add_child(world)
 	await _frames(3)
 	var player = world.get_node("Player")
-	assert(world.current_level.name == "TutorialLevel")
+	assert(world.current_level.name == "Level1")
 	assert(world.get_node("LevelContainer").get_child_count() == 1)
 	# spawn sequence: player is hidden in a cutscene, then appears at the spawn point with control back
 	assert(player.in_cutscene and not player.visible)
@@ -24,7 +24,7 @@ func _test_transitions() -> void:
 	# exit sequence: pulled to the centre, vanishes, portal closes, next level loads
 	assert(await _until(func(): return player.in_cutscene, 20))
 	assert(await _until(func(): return not player.visible, 120))
-	assert(await _until(func(): return world.current_level.name == "Level1", 300))
+	assert(await _until(func(): return world.current_level.name == "Level2", 300))
 	assert(world.get_node("LevelContainer").get_child_count() == 1)
 	assert(player._last_teleported_position == world.current_level.get_node("SpawnPoint").global_position)
 	assert(world.get_node("Camera2D").global_position == world.current_level.get_node("SpawnPoint/CameraPosition").global_position)

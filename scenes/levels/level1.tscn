@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="6_nfihu"]
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="98_levelbg"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="card_hedgehog"]
-[ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="hint"]
 [ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
 
 [node name="Level1" type="Node2D" unique_id=905451117]
@@ -43,10 +42,3 @@ position = Vector2(624, 800)
 
 [node name="Hints" type="Node2D" parent="." unique_id=196380260]
 z_index = 1
-
-[node name="HedgehogHint" parent="Hints" unique_id=93652034 instance=ExtResource("hint")]
-offset_left = 311.0
-offset_top = 465.0
-offset_right = 871.0
-offset_bottom = 513.0
-text = "Dash forward with Hedgehog!"

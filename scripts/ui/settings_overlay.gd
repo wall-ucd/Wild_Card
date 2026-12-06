@@ -10,6 +10,7 @@ const SAVE_PATH := "user://settings.cfg"
 const CONTROLS := [
 	["MOVE", "A D / ARROWS"],
 	["JUMP", "W / SPACE / UP"],
+	["RETRY", "R"],
 	["NEXT TEXT", "ENTER"],
 	["SKIP INTRO", "ESC"],
 	["HOTKEYS", "H (ON / OFF)"],
