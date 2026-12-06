@@ -43,17 +43,31 @@ https://bdragon1727.itch.io/free-smoke-fx-pixel-2
 
 11. Free Pixel Portals & Runes
 https://miraforge.itch.io/
+	verdant effects used in the intro cutscene (glyphs, rune circle, portal, teleport)
 
 12. Free Trap Platformer
 https://bdragon1727.itch.io/free-trap-platformer
+
+13. Wizard Animated
+https://tnypixels.itch.io/wizard-animated
 
 UI
 ------------
 1. Sprout Lands - UI Pack (Basic pack) by Cup Nooble  [free basic license: non-commercial use only, no redistribution]
 https://cupnooble.itch.io/
+	used for: dialogue box, continue dots, pixel_letters font, settings menu, toggles, buttons, icons
+	modified versions made from it (allowed by the license): pixel_letters_font.png, ui_big_levels_button.png,
+	ui_big_back_button.png, ui_square_button.png, ui_icon_buttons.png (the retry icon in it is new)
 
 2. Card Game Layout Templated
 https://guawoo.itch.io/card-game-layout-template
 
 3. Free Pixel Status Auras & Buffs
 https://miraforge.itch.io/free-pixel-status-auras-and-buffs
+
+Audio
+------------
+1. Mixkit - Game Ball Tap (mixkit-game-ball-tap-2073.wav, card hover)  [link needed]
+
+2. oxidvideos - Taking Playing Card 3 (oxidvideos-taking-playing-card-3-522513.mp3, card click and the
+	cards flying in the intro)  [link needed]

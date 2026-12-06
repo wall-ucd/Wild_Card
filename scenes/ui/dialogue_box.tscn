@@ -1,0 +1,92 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/dialogue_ui/premade_dialog_box_big.png" id="2_box"]
+[ext_resource type="FontFile" path="res://assets/ui/sprout_lands/fonts/pixel_letters_font.png" id="3_font"]
+[ext_resource type="SpriteFrames" path="res://assets/ui/sprout_lands/sprite_sheets/dialogue_ui/continue_indicator_frames.tres" id="4_dots"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Control" parent="Root"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -456.0
+offset_top = -218.0
+offset_right = 456.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Box" type="NinePatchRect" parent="Root/Panel"]
+layout_mode = 0
+offset_right = 304.0
+offset_bottom = 70.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+texture = ExtResource("2_box")
+patch_margin_left = 150
+patch_margin_top = 30
+patch_margin_right = 153
+patch_margin_bottom = 33
+
+[node name="Portrait" type="Control" parent="Root/Panel/Box"]
+clip_contents = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 48.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Root/Panel/Box/Portrait"]
+centered = false
+
+[node name="Text" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 66.0
+offset_right = 861.0
+offset_bottom = 183.0
+theme_override_colors/font_color = Color(0.37, 0.24, 0.22, 1)
+theme_override_constants/line_spacing = 4
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 30
+
+[node name="Dots" type="Node2D" parent="Root/Panel"]
+
+[node name="Dot1" type="AnimatedSprite2D" parent="Root/Panel/Dots"]
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4_dots")
+animation = &"bounce"
+centered = false
+
+[node name="Dot2" type="AnimatedSprite2D" parent="Root/Panel/Dots"]
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4_dots")
+animation = &"bounce"
+centered = false
+
+[node name="Dot3" type="AnimatedSprite2D" parent="Root/Panel/Dots"]
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4_dots")
+animation = &"bounce"
+centered = false
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Sound Effects"

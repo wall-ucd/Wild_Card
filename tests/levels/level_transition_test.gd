@@ -5,6 +5,7 @@ func _initialize() -> void:
 	call_deferred("_test_transitions")
 
 func _test_transitions() -> void:
+	root.get_node("GlobalVariables").level = load("res://scripts/level/world.gd").levels.find("res://scenes/levels/tutorial_level.tscn")
 	var world = load("res://world.tscn").instantiate()
 	root.add_child(world)
 	await _frames(3)

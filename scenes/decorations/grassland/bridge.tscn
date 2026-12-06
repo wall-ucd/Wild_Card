@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cxyg43jkvqmm5"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/seasonal/grassland/tiles/grassland_entities_16x16.png" id="1_mu735"]
+[ext_resource type="Texture2D" uid="uid://cfutqdhu10ysi" path="res://assets/environments/seasonal/grassland/tiles/grassland_entities_16x16.png" id="1_mu735"]
 
 [node name="Bridge" type="Sprite2D" unique_id=764308891]
 z_index = -1

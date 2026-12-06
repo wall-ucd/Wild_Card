@@ -348,7 +348,7 @@ func _physics_process(delta: float):
 		elif form == null or form.canJump:
 			up_cmd.execute(self)
 	
-	if ABILITY_DEBUG and not GlobalVariables.hotkeyMode:
+	if (ABILITY_DEBUG or GlobalVariables.cheats) and not GlobalVariables.hotkeyMode:
 		#Ability activations. Only works when ABILITY_DEBUG is true, otherwise handled through cards.
 		if Input.is_action_just_pressed("ability0"):
 			ability0.execute(self)
@@ -487,11 +487,11 @@ func set_hotkey_mode(on: bool) -> void:
 func _hotkey_ready(animal: Globals.animal_type) -> bool:
 	if not can_use_ability(animal):
 		return false
-	return HOTKEYS_FREE or (hasCardCheck.is_valid() and hasCardCheck.call(animal))
+	return HOTKEYS_FREE or GlobalVariables.cheats or (hasCardCheck.is_valid() and hasCardCheck.call(animal))
 
 
 func _hotkey_use(animal: Globals.animal_type) -> void:
-	if HOTKEYS_FREE:
+	if HOTKEYS_FREE or GlobalVariables.cheats:
 		use_ability(animal)
 	else:
 		hotkeyUseCard.emit(animal)
@@ -596,12 +596,13 @@ func _apply_gravity(delta: float) -> void:
 		velocity.y = 0
 		return
 	
-	#less gravity at top of jump
-	if abs(velocity.y) < 30 && jumping:
-		@warning_ignore("integer_division")
-		gravity = DEFAULT_GRAVITY / 2
-	else:
-		gravity = DEFAULT_GRAVITY
+	# less gravity at top of jump (but not while gliding or the bat can't glide)
+	if not gliding:
+		if abs(velocity.y) < 30 && jumping:
+			@warning_ignore("integer_division")
+			gravity = DEFAULT_GRAVITY / 2
+		else:
+			gravity = DEFAULT_GRAVITY
 		
 	if gliding and velocity.y < 0.0:
 		velocity.y = minf(TERMINAL_VELOCITY, velocity.y + DEFAULT_GRAVITY * delta)

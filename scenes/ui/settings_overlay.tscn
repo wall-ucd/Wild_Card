@@ -1,0 +1,332 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_overlay.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_icon_buttons.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/setting_menu.png" id="3_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_settings_buttons.png" id="4_buttons"]
+[ext_resource type="FontFile" path="res://assets/ui/sprout_lands/fonts/pixel_letters_font.png" id="5_font"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gear_normal"]
+atlas = ExtResource("2_icons")
+region = Rect2(0, 56, 26, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gear_pressed"]
+atlas = ExtResource("2_icons")
+region = Rect2(26, 56, 26, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_close_normal"]
+atlas = ExtResource("2_icons")
+region = Rect2(0, 84, 26, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_close_pressed"]
+atlas = ExtResource("2_icons")
+region = Rect2(26, 84, 26, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_settings_panel"]
+atlas = ExtResource("3_menu")
+region = Rect2(11, 12, 106, 122)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blank_panel"]
+atlas = ExtResource("3_menu")
+region = Rect2(139, 12, 106, 122)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_underline"]
+atlas = ExtResource("3_menu")
+region = Rect2(34, 35, 60, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_toggle_off"]
+atlas = ExtResource("4_buttons")
+region = Rect2(2, 151, 28, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_toggle_on"]
+atlas = ExtResource("4_buttons")
+region = Rect2(66, 151, 28, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arrow"]
+atlas = ExtResource("4_buttons")
+region = Rect2(1, 213, 14, 21)
+
+[node name="SettingsOverlay" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_script")
+
+[node name="Gear" type="TextureButton" parent="."]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_top = 16.0
+offset_right = -68.0
+offset_bottom = 44.0
+grow_horizontal = 0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_gear_normal")
+texture_pressed = SubResource("AtlasTexture_gear_pressed")
+
+[node name="Menu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.08, 0.55)
+
+[node name="Panels" type="Control" parent="Menu"]
+layout_mode = 0
+offset_right = 672.0
+offset_bottom = 366.0
+mouse_filter = 2
+
+[node name="SettingsPanel" type="Control" parent="Menu/Panels"]
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 366.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Menu/Panels/SettingsPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 106.0
+offset_bottom = 122.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_settings_panel")
+
+[node name="Close" type="TextureButton" parent="Menu/Panels/SettingsPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 284.0
+offset_top = -14.0
+offset_right = 310.0
+offset_bottom = 14.0
+scale = Vector2(2, 2)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_close_normal")
+texture_pressed = SubResource("AtlasTexture_close_pressed")
+
+[node name="Cheats" type="Control" parent="Menu/Panels/SettingsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 126.0
+offset_right = 294.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Menu/Panels/SettingsPanel/Cheats"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 180.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.37, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 30
+text = "CHEATS"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Toggle" type="TextureButton" parent="Menu/Panels/SettingsPanel/Cheats"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 186.0
+offset_top = 0.0
+offset_right = 214.0
+offset_bottom = 18.0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_toggle_off")
+texture_pressed = SubResource("AtlasTexture_toggle_on")
+toggle_mode = true
+
+[node name="Hotkeys" type="Control" parent="Menu/Panels/SettingsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 180.0
+offset_right = 294.0
+offset_bottom = 234.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Menu/Panels/SettingsPanel/Hotkeys"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 180.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.37, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 30
+text = "HOTKEYS"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Toggle" type="TextureButton" parent="Menu/Panels/SettingsPanel/Hotkeys"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 186.0
+offset_top = 0.0
+offset_right = 214.0
+offset_bottom = 18.0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_toggle_off")
+texture_pressed = SubResource("AtlasTexture_toggle_on")
+toggle_mode = true
+
+[node name="Mute" type="Control" parent="Menu/Panels/SettingsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 234.0
+offset_right = 294.0
+offset_bottom = 288.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Menu/Panels/SettingsPanel/Mute"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 180.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.37, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 30
+text = "MUTE"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Toggle" type="TextureButton" parent="Menu/Panels/SettingsPanel/Mute"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 186.0
+offset_top = 0.0
+offset_right = 214.0
+offset_bottom = 18.0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_toggle_off")
+texture_pressed = SubResource("AtlasTexture_toggle_on")
+toggle_mode = true
+
+[node name="Controls" type="Control" parent="Menu/Panels/SettingsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 288.0
+offset_right = 294.0
+offset_bottom = 342.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Menu/Panels/SettingsPanel/Controls"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 180.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.37, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 30
+text = "CONTROLS"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Open" type="TextureButton" parent="Menu/Panels/SettingsPanel/Controls"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 228.0
+offset_top = -4.0
+offset_right = 242.0
+offset_bottom = 17.0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_arrow")
+texture_pressed = SubResource("AtlasTexture_arrow")
+
+[node name="ControlsPanel" type="Control" parent="Menu/Panels"]
+visible = false
+layout_mode = 0
+offset_left = 354.0
+offset_right = 672.0
+offset_bottom = 366.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Menu/Panels/ControlsPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 106.0
+offset_bottom = 122.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_blank_panel")
+
+[node name="Title" type="Label" parent="Menu/Panels/ControlsPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 33.0
+offset_right = 318.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.953, 0.957, 0.906, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 30
+text = "CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_shadow_color = Color(0.82, 0.667, 0.486, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+
+[node name="Underline" type="TextureRect" parent="Menu/Panels/ControlsPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 69.0
+offset_top = 69.0
+offset_right = 129.0
+offset_bottom = 73.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_underline")
+
+[node name="Close" type="TextureButton" parent="Menu/Panels/ControlsPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 284.0
+offset_top = -14.0
+offset_right = 310.0
+offset_bottom = 14.0
+scale = Vector2(2, 2)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_close_normal")
+texture_pressed = SubResource("AtlasTexture_close_pressed")
+
+[node name="List" type="GridContainer" parent="Menu/Panels/ControlsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 294.0
+offset_bottom = 348.0
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Template" type="Label" parent="Menu/Panels/ControlsPanel/List"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.37, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 15
+text = "KEY"

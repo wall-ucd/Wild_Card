@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://dqiplsan1p6rx"
+path="res://.godot/imported/pixel_letters_font.png-4eda0642e13f9de1c0e839117b6bf155.fontdata"
+
+[deps]
+
+source_file="res://assets/ui/sprout_lands/fonts/pixel_letters_font.png"
+dest_files=["res://.godot/imported/pixel_letters_font.png-4eda0642e13f9de1c0e839117b6bf155.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("65-90", "49-57", "48", "32", "57344-57345", "62", "60", "46", "58", "44", "59", "39", "34", "40", "33", "63", "41", "43", "45", "215", "47", "61", "57346-57354", "97-122")
+kerning_pairs=PackedStringArray()
+columns=13
+rows=7
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=2

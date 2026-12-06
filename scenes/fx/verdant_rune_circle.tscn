@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fx/portals/effects/verdant_rune_circle/verdant_rune_circle_64x64_sheet.png" id="1_a861c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehhyt"]
+atlas = ExtResource("1_a861c")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgrjd"]
+atlas = ExtResource("1_a861c")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmbqr"]
+atlas = ExtResource("1_a861c")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdlfh"]
+atlas = ExtResource("1_a861c")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8qfr"]
+atlas = ExtResource("1_a861c")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h51xe"]
+atlas = ExtResource("1_a861c")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcsvm"]
+atlas = ExtResource("1_a861c")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v278x"]
+atlas = ExtResource("1_a861c")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd51o"]
+atlas = ExtResource("1_a861c")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su43e"]
+atlas = ExtResource("1_a861c")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uvap"]
+atlas = ExtResource("1_a861c")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5eybw"]
+atlas = ExtResource("1_a861c")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r1own"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehhyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgrjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmbqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdlfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8qfr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h51xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcsvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v278x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd51o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_su43e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3uvap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5eybw")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 12.0
+}]
+
+[node name="VerdantRuneCircle" type="AnimatedSprite2D" unique_id=669807732]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_r1own")
+animation = &"loop"
+autoplay = "loop"
