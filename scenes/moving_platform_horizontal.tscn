@@ -55,7 +55,7 @@ one_way_collision = true
 
 [node name="Sprite2D" type="Sprite2D" parent="moving_platform_horizontal" unique_id=1563797494]
 texture_filter = 1
-position = Vector2(-58, 0)
+position = Vector2(-59, -1)
 scale = Vector2(2.326647, 2.2800012)
 texture = ExtResource("1_ms375")
 region_enabled = true
@@ -63,7 +63,7 @@ region_rect = Rect2(143.11124, 47.777336, 32.789307, 15.0004425)
 
 [node name="Sprite2D2" type="Sprite2D" parent="moving_platform_horizontal" unique_id=397143413]
 texture_filter = 1
-position = Vector2(2, 0)
+position = Vector2(0, -1)
 scale = Vector2(2.326647, 2.2800012)
 texture = ExtResource("1_ms375")
 region_enabled = true
@@ -71,7 +71,7 @@ region_rect = Rect2(157.00008, 47.777336, 18.900467, 15.0004425)
 
 [node name="Sprite2D3" type="Sprite2D" parent="moving_platform_horizontal" unique_id=1173265738]
 texture_filter = 1
-position = Vector2(60, 0)
+position = Vector2(58, -1)
 scale = Vector2(2.326647, 2.2800012)
 texture = ExtResource("1_ms375")
 region_enabled = true

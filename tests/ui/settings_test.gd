@@ -75,7 +75,7 @@ func _test() -> void:
 	_escape()
 	for i in 10:
 		await process_frame
-	assert(world.current_level.scene_file_path == "res://scenes/levels/tutorial_level.tscn")
+	assert(world.current_level.scene_file_path == levels[1])
 
 	# title screen has the gear too
 	change_scene_to_file("res://menu.tscn")

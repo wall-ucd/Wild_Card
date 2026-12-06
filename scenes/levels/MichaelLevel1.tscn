@@ -1,10 +1,9 @@
-[gd_scene format=4 uid="uid://bmurs2ojkcjl5"]
+[gd_scene format=4 uid="uid://bdsovubmm8ko0"]
 
 [ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="1_6ckh7"]
 [ext_resource type="TileSet" uid="uid://o86f2j3ls8o2" path="res://assets/environments/seasonal/misc_universal/liquids_tileset.tres" id="2_1oxmr"]
 [ext_resource type="TileSet" uid="uid://b4f8py7knd0oh" path="res://assets/environments/seasonal/autumn_forest/autumn_forest_tileset.tres" id="3_whpap"]
 [ext_resource type="PackedScene" path="res://scenes/cards/level/frog_level_card.tscn" id="4_w02r5"]
-[ext_resource type="PackedScene" path="res://scenes/ability_hint.tscn" id="5_v7k1p"]
 [ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="6_7sftp"]
 [ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="7_exkek"]
 [ext_resource type="PackedScene" uid="uid://c4mptot0w2aiq" path="res://scenes/moving_platform_vertical.tscn" id="8_wodhr"]
@@ -46,13 +45,6 @@ position = Vector2(280, 1048)
 
 [node name="Hints" type="Node2D" parent="." unique_id=217765458]
 z_index = 1
-
-[node name="BatHint" parent="Hints" unique_id=7803934 instance=ExtResource("5_v7k1p")]
-offset_left = -435.0
-offset_top = 1633.0
-offset_right = 125.0
-offset_bottom = 1681.0
-text = "Glide with Bat!"
 
 [node name="ExitPortal" parent="." unique_id=1185039761 instance=ExtResource("6_7sftp")]
 position = Vector2(960, 256)

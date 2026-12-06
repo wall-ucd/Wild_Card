@@ -1,0 +1,65 @@
+[gd_scene format=4 uid="uid://v68aq258l0pg"]
+
+[ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/bat_level_card.tscn" id="card_Bat"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/bunny_level_card.tscn" id="card_Bunny"]
+[ext_resource type="PackedScene" uid="uid://ctwp2ksn3ueqq" path="res://scenes/cards/level/frog_level_card.tscn" id="card_Frog"]
+[ext_resource type="PackedScene" uid="uid://cgjydcmxfo8f8" path="res://scenes/level_killzone.tscn" id="killzone"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal_scene"]
+[ext_resource type="TileSet" uid="uid://b4f8py7knd0oh" path="res://assets/environments/seasonal/autumn_forest/autumn_forest_tileset.tres" id="terrain"]
+
+[node name="Level6" type="Node2D" unique_id=2057745579]
+texture_filter = 1
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1719968094]
+layer = -10
+
+[node name="Parallax" type="Node2D" parent="Background" unique_id=688395195]
+script = ExtResource("background")
+scenery = "res://assets/environments/seasonal/autumn_forest/autumn_forest_scenery.tscn"
+
+[node name="Platforms" type="TileMapLayer" parent="." unique_id=663770608]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAADACEAAAADAAEAAAADACIAAAADAAIAAAADACMAAAADAAYAAAAEACEAAAAEAAEAAAAEACIAAAAEAAIAAAAEACMAAAAEAAYAAAAFACEAAAAEAAEAAAAFACIAAAAEAAIAAAAFACMAAAAEAAYAAAAGACEAAAAEAAEAAAAGACIAAAAEAAIAAAAGACMAAAAEAAYAAAAHACEAAAAEAAEAAAAHACIAAAAEAAIAAAAHACMAAAAEAAYAAAAIACEAAAAEAAEAAAAIACIAAAAEAAIAAAAIACMAAAAEAAYAAAAJACEAAAAEAAEAAAAJACIAAAAEAAIAAAAJACMAAAAEAAYAAAAKACEAAAAEAAEAAAAKACIAAAAEAAIAAAAKACMAAAAEAAYAAAALACEAAAAEAAEAAAALACIAAAAEAAIAAAALACMAAAAEAAYAAAAMACEAAAAFAAEAAAAMACIAAAAFAAIAAAAMACMAAAAFAAYAAAAOABwAAAADAAEAAAAOAB0AAAADAAIAAAAOAB4AAAADAAYAAAAPABwAAAAEAAEAAAAPAB0AAAAEAAIAAAAPAB4AAAAEAAYAAAAQABwAAAAEAAEAAAAQAB0AAAAEAAIAAAAQAB4AAAAEAAYAAAARABwAAAAEAAEAAAARAB0AAAAEAAIAAAARAB4AAAAEAAYAAAASABwAAAAEAAEAAAASAB0AAAAEAAIAAAASAB4AAAAEAAYAAAATABwAAAAFAAEAAAATAB0AAAAFAAIAAAATAB4AAAAFAAYAAAAPABAAAAADAAEAAAAPABEAAAADAAYAAAAQABAAAAAEAAEAAAAQABEAAAAEAAYAAAARABAAAAAEAAEAAAARABEAAAAEAAYAAAASABAAAAAEAAEAAAASABEAAAAEAAYAAAATABAAAAAFAAEAAAATABEAAAAFAAYAAAAGAAoAAAADAAEAAAAGAAsAAAADAAYAAAAHAAoAAAAEAAEAAAAHAAsAAAAEAAYAAAAIAAoAAAAEAAEAAAAIAAsAAAAEAAYAAAAJAAoAAAAEAAEAAAAJAAsAAAAEAAYAAAAKAAoAAAAEAAEAAAAKAAsAAAAEAAYAAAALAAoAAAAEAAEAAAALAAsAAAAEAAYAAAAMAAoAAAAFAAEAAAAMAAsAAAAFAAYAAAAoABMAAAADAAEAAAAoABQAAAADAAYAAAApABMAAAAEAAEAAAApABQAAAAEAAYAAAAqABMAAAAEAAEAAAAqABQAAAAEAAYAAAArABMAAAAEAAEAAAArABQAAAAEAAYAAAAsABMAAAAEAAEAAAAsABQAAAAEAAYAAAAtABMAAAAFAAEAAAAtABQAAAAFAAYAAAA=")
+tile_set = ExtResource("terrain")
+
+[node name="Shuttles" type="Node2D" parent="." unique_id=1696239528]
+
+[node name="Cards" type="Node2D" parent="." unique_id=740539337]
+
+[node name="FirstFrog" parent="Cards" unique_id=867319330 instance=ExtResource("card_Frog")]
+position = Vector2(304, 1003)
+scale = Vector2(0.75, 0.75)
+
+[node name="FirstFrog2" parent="Cards" unique_id=2126952091 instance=ExtResource("card_Frog")]
+position = Vector2(552, 832)
+scale = Vector2(0.75, 0.75)
+
+[node name="RabbitCard" parent="Cards" unique_id=14421007 instance=ExtResource("card_Bunny")]
+position = Vector2(363, 582)
+scale = Vector2(0.75, 0.75)
+
+[node name="ThirdFrog" parent="Cards" unique_id=412983521 instance=ExtResource("card_Frog")]
+position = Vector2(571, 433)
+scale = Vector2(0.75, 0.75)
+
+[node name="BatCard" parent="Cards" unique_id=396006553 instance=ExtResource("card_Bat")]
+position = Vector2(312, 245)
+scale = Vector2(0.75, 0.75)
+
+[node name="Hints" type="Node2D" parent="." unique_id=217765458]
+z_index = 1
+
+[node name="ExitPortal" parent="." unique_id=1487701515 instance=ExtResource("portal_scene")]
+position = Vector2(1391, 610)
+next_level = "res://scenes/levels/level7.tscn"
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=934544643]
+position = Vector2(152, 1020)
+
+[node name="CameraPosition" type="Marker2D" parent="SpawnPoint" unique_id=73951685]
+position = Vector2(872, -420)
+
+[node name="LevelKillzone" parent="." unique_id=558583196 instance=ExtResource("killzone")]
+position = Vector2(701, 1257)
+scale = Vector2(80, 2)

@@ -49,14 +49,16 @@ func _test() -> void:
 	await _until(func(): return not player.speedBoost and tr.state == tr.State.IDLE, 300)
 	await _settle()
 
-	boost = _add_boost(1.5, 5.0)
+	# Exercise a boosted Mouse form past the normal six-second cap.
+	var mouse_multiplier: float = 8.0 / player.SHRINK_DURATION
+	boost = _add_boost(mouse_multiplier, 5.0)
 	await _grab(boost)
 	player.use_ability(Globals.animal_type.FROG)
 	assert(player.has_duration_boost())
 	await _settle()
 	player.use_ability(Globals.animal_type.MOUSE)
 	assert(not player.has_duration_boost())
-	assert(is_equal_approx(player.shrunkTotal, player.SHRINK_DURATION * 1.5))
+	assert(is_equal_approx(player.shrunkTotal, player.SHRINK_DURATION * mouse_multiplier))
 	await _frames(int(6.5 * 60))
 	assert(player.shrunk and player.form != null and player.form.name == "Mouse")
 	assert(await _until(func(): return not player.shrunk and tr.state == tr.State.IDLE, 120))
