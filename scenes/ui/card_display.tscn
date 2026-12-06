@@ -14,3 +14,4 @@ offset_bottom = -45.0
 grow_vertical = 2
 script = ExtResource("1_u3iep")
 cardSpacing = 190
+maxCardsBeforeShrinking = 3
