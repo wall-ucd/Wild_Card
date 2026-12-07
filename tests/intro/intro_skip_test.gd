@@ -27,7 +27,7 @@ func _test() -> void:
 	Input.parse_input_event(ev)
 	for i in 10:
 		await process_frame
-	assert(world.current_level.scene_file_path == "res://scenes/levels/tutorial_level.tscn")
+	assert(world.current_level.scene_file_path == levels[1])
 	assert(world.get_node("Camera2D/UI").visible)
 	# tutorial gives control back like normal
 	var player = world.get_node("Player")

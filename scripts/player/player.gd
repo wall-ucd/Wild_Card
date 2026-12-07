@@ -7,7 +7,7 @@ var GLIDE_DURATION:float = 2
 var SPEED_DURATION:float = 2
 var JUMP_DURATION:float = 2
 var WALL_JUMP_BOUNCE_DURATION:float = 0.2
-var SHRINK_DURATION:float = 5
+var SHRINK_DURATION:float = 2
 var SLOW_DURATION:float = 2
 
 #make true to enable ability use on key press
@@ -232,14 +232,23 @@ func use_ability(animal : Globals.animal_type):
 	transformation.start(animal)
 
 
+func _stop_glide() -> void:
+	if gliding:
+		gliding = false
+		glideCount = GLIDE_DURATION
+		gravity = DEFAULT_GRAVITY
+
+
 func perform_ability(animal: Globals.animal_type, time_mult := 1.0) -> void:
 	match animal:
 		Globals.animal_type.FROG:
+			_stop_glide()
 			ability5.execute(self)
 			up_cmd.execute(self)
 		Globals.animal_type.BUNNY:
 			ability1.execute(self)
 		Globals.animal_type.HEDGEHOG:
+			_stop_glide()
 			ability2.execute(self)
 		Globals.animal_type.BAT:
 			ability3.execute(self)
