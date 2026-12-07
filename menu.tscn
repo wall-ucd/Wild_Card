@@ -5,9 +5,9 @@
 [ext_resource type="Script" uid="uid://8n68tlbrunjp" path="res://scripts/ui/title_screen.gd" id="3_ytr4m"]
 [ext_resource type="Script" uid="uid://4l8cvv4uorvf" path="res://scripts/ui/level_select.gd" id="4_4hy44"]
 [ext_resource type="PackedScene" path="res://scenes/ui/title_background_strips.tscn" id="90_titlebg"]
-[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_play_button.png" id="91_playbtn"]
-[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_levels_button.png" id="92_levelsbtn"]
-[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_back_button.png" id="93_backbtn"]
+[ext_resource type="Texture2D" uid="uid://catis2m21nqvd" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_play_button.png" id="91_playbtn"]
+[ext_resource type="Texture2D" uid="uid://fw8r3cay6ein" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_levels_button.png" id="92_levelsbtn"]
+[ext_resource type="Texture2D" uid="uid://c8oct2kgihq5r" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_back_button.png" id="93_backbtn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play_normal"]
 atlas = ExtResource("91_playbtn")
@@ -42,7 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mae5d")
 
-[node name="Background" parent="." instance=ExtResource("90_titlebg")]
+[node name="Background" parent="." unique_id=1005517065 instance=ExtResource("90_titlebg")]
 layout_mode = 1
 
 [node name="TitleScreen" type="Control" parent="." unique_id=2017994553]
@@ -100,7 +100,6 @@ texture_pressed = SubResource("AtlasTexture_levels_pressed")
 texture_hover = SubResource("AtlasTexture_levels_normal")
 
 [node name="LevelSelect" type="Control" parent="." unique_id=1682235436]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -123,14 +122,13 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -126.0
-offset_right = 126.0
-offset_bottom = -94.0
+offset_left = -25.0
+offset_top = -82.0
+offset_right = 71.0
+offset_bottom = -50.0
 grow_vertical = 0
 scale = Vector2(3, 3)
 focus_mode = 0
 texture_normal = SubResource("AtlasTexture_back_normal")
 texture_pressed = SubResource("AtlasTexture_back_pressed")
 texture_hover = SubResource("AtlasTexture_back_normal")
-

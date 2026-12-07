@@ -3,6 +3,7 @@ extends Control
 
 const WORLD_SCRIPT = preload("res://scripts/level/world.gd")
 
+## Buttons past the last level in world.gd's list are shown greyed out.
 @export var numLevels : int = 30
 @export var numColumns : int = 6
 @export var spacing : float = 96
@@ -37,7 +38,7 @@ func _ready() -> void:
 		var posX = (size.x / 2) + (spacing * col) - iconsRegionWidth/2
 		var posY = (size.y / 2) + (spacing * row) - iconsRegionHeight/2
 		var newButton := buttonPreload.instantiate()
-		newButton.init(Vector2(posX, posY), i, buttonScale)
+		newButton.init(Vector2(posX, posY), i)
 		newButton.selected.connect(goToLevel)
 		levelIcons.push_back(newButton)
 		add_child(newButton)

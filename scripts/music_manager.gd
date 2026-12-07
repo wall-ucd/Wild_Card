@@ -49,12 +49,11 @@ func play_gameplay_music() -> void:
 	song_index = 0
 	last_song = ""
 
-	var files = DirAccess.get_files_at(PLAYLIST_FOLDER)
+	# ResourceLoader.list_directory also works in exported builds, where the
+	# folder only holds .import files and DirAccess finds no .mp3 files.
+	var files = ResourceLoader.list_directory(PLAYLIST_FOLDER)
 
-	for file in files:
-		# handle imported resources in exported builds.
-		var filename = file.trim_suffix(".remap")
-
+	for filename in files:
 		if filename.get_extension().to_lower() == "mp3":
 			var song_path = PLAYLIST_FOLDER.path_join(filename)
 

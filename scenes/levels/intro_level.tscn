@@ -69,7 +69,7 @@ position = Vector2(-80, -410)
 
 [node name="RuneDoor" parent="." unique_id=1601690917 instance=ExtResource("90_runedoor")]
 position = Vector2(640, 864)
-next_level = "res://scenes/levels/tutorial_level.tscn"
+next_level = "res://scenes/levels/level1.tscn"
 
 [node name="level_killzone" parent="." unique_id=1300237386 instance=ExtResource("23_dwcid")]
 position = Vector2(560, 1400)
