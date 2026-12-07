@@ -2,117 +2,36 @@
 
 [ext_resource type="Texture2D" uid="uid://ctl731g4npuyl" path="res://assets/ui/wild_card.png" id="1_lti8b"]
 [ext_resource type="Script" uid="uid://c46x24gnmiyq3" path="res://scripts/ui/menu.gd" id="1_mae5d"]
-[ext_resource type="Texture2D" uid="uid://cc5omy8etoc3q" path="res://assets/environments/swamp/background/background.png" id="2_ouk20"]
 [ext_resource type="Script" uid="uid://8n68tlbrunjp" path="res://scripts/ui/title_screen.gd" id="3_ytr4m"]
 [ext_resource type="Script" uid="uid://4l8cvv4uorvf" path="res://scripts/ui/level_select.gd" id="4_4hy44"]
+[ext_resource type="PackedScene" path="res://scenes/ui/title_background_strips.tscn" id="90_titlebg"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_play_button.png" id="91_playbtn"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_levels_button.png" id="92_levelsbtn"]
+[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_big_back_button.png" id="93_backbtn"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
-bg_color = Color(0, 1, 0.3333335, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0, 0.6, 0.2000001, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_normal"]
+atlas = ExtResource("91_playbtn")
+region = Rect2(0, 32, 96, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqepy"]
-bg_color = Color(0.6, 0.3, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.18, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_pressed"]
+atlas = ExtResource("91_playbtn")
+region = Rect2(96, 32, 96, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrnbx"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0.3, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="AtlasTexture" id="AtlasTexture_levels_normal"]
+atlas = ExtResource("92_levelsbtn")
+region = Rect2(0, 0, 96, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1wq0"]
-bg_color = Color(0, 0.31000015, 0.93, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0, 0.2000001, 0.6, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="AtlasTexture" id="AtlasTexture_levels_pressed"]
+atlas = ExtResource("92_levelsbtn")
+region = Rect2(96, 0, 96, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dwrpx"]
-bg_color = Color(0.6, 0.3, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.18, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="AtlasTexture" id="AtlasTexture_back_normal"]
+atlas = ExtResource("93_backbtn")
+region = Rect2(0, 0, 96, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7jxm"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0.3, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytr4m"]
-bg_color = Color(1, 0, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecwwl"]
-bg_color = Color(0.6, 0.3, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.18, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l48gv"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0.3, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="AtlasTexture" id="AtlasTexture_back_pressed"]
+atlas = ExtResource("93_backbtn")
+region = Rect2(96, 0, 96, 32)
 
 [node name="Menu" type="Control" unique_id=942476872]
 layout_mode = 3
@@ -123,20 +42,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mae5d")
 
-[node name="Background" type="TextureRect" parent="." unique_id=760411024]
+[node name="Background" parent="." instance=ExtResource("90_titlebg")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -576.692
-offset_top = -344.0
-offset_right = 576.69275
-offset_bottom = 489.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_ouk20")
 
 [node name="TitleScreen" type="Control" parent="." unique_id=2017994553]
 layout_mode = 1
@@ -166,41 +73,31 @@ grow_horizontal = 2
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_lti8b")
 
-[node name="Play" type="Button" parent="TitleScreen" unique_id=1299277237]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 360.0
-offset_top = 360.0
-offset_right = 560.0
-offset_bottom = 520.0
-grow_vertical = 2
-theme_override_font_sizes/font_size = 64
-theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_iqepy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_nrnbx")
-text = "Play"
+[node name="Play" type="TextureButton" parent="TitleScreen" unique_id=1299277237]
+texture_filter = 1
+layout_mode = 0
+offset_left = 280.0
+offset_top = 400.0
+offset_right = 376.0
+offset_bottom = 432.0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_play_normal")
+texture_pressed = SubResource("AtlasTexture_play_pressed")
+texture_hover = SubResource("AtlasTexture_play_normal")
 
-[node name="LevelSelect" type="Button" parent="TitleScreen" unique_id=1061528052]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 552.0
-offset_top = 360.0
-offset_right = 752.0
-offset_bottom = 520.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = SubResource("StyleBoxFlat_h1wq0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_dwrpx")
-theme_override_styles/hover = SubResource("StyleBoxFlat_g7jxm")
-text = "Level
-Select"
+[node name="LevelSelect" type="TextureButton" parent="TitleScreen" unique_id=1061528052]
+texture_filter = 1
+layout_mode = 0
+offset_left = 584.0
+offset_top = 400.0
+offset_right = 680.0
+offset_bottom = 432.0
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_levels_normal")
+texture_pressed = SubResource("AtlasTexture_levels_pressed")
+texture_hover = SubResource("AtlasTexture_levels_normal")
 
 [node name="LevelSelect" type="Control" parent="." unique_id=1682235436]
 visible = false
@@ -220,18 +117,20 @@ script = ExtResource("4_4hy44")
 unlockAll = true
 metadata/_custom_type_script = "uid://4l8cvv4uorvf"
 
-[node name="Back" type="Button" parent="LevelSelect" unique_id=54168460]
+[node name="Back" type="TextureButton" parent="LevelSelect" unique_id=54168460]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = -130.0
-offset_right = 190.0
-offset_bottom = -30.0
+offset_top = -126.0
+offset_right = 126.0
+offset_bottom = -94.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_ytr4m")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ecwwl")
-theme_override_styles/hover = SubResource("StyleBoxFlat_l48gv")
-text = "Back"
+scale = Vector2(3, 3)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_back_normal")
+texture_pressed = SubResource("AtlasTexture_back_pressed")
+texture_hover = SubResource("AtlasTexture_back_normal")
+

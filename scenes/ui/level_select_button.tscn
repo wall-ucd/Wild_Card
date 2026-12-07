@@ -1,69 +1,48 @@
 [gd_scene format=3 uid="uid://dxcpmhyw3cdpl"]
 
 [ext_resource type="Script" uid="uid://d4camrr726s85" path="res://scripts/ui/level_select_button.gd" id="1_en4eo"]
+[ext_resource type="Texture2D" uid="uid://di1kuycxqvl17" path="res://assets/ui/sprout_lands/sprite_sheets/ui_square_button.png" id="2_square"]
+[ext_resource type="FontFile" uid="uid://dqiplsan1p6rx" path="res://assets/ui/sprout_lands/fonts/pixel_letters_font.png" id="3_font"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en4eo"]
-bg_color = Color(0, 0.3333335, 1, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0, 0.2000001, 0.6, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+content_margin_top = 0.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_square")
+region_rect = Rect2(0, 0, 32, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydbs6"]
-bg_color = Color(0.6, 0.3, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.18, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+content_margin_top = 6.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_square")
+region_rect = Rect2(32, 0, 32, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3e1u"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.6, 0.3, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_disabled"]
+content_margin_top = 0.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_square")
+region_rect = Rect2(0, 0, 32, 32)
+modulate_color = Color(0.62, 0.6, 0.6, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xil4x"]
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.36, 0.36, 0.36, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_size = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [node name="LevelSelectButton" type="Button" unique_id=389636695]
-offset_left = -50.0
-offset_top = -50.0
-offset_right = 50.0
-offset_bottom = 50.0
+texture_filter = 1
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 64
-theme_override_styles/normal = SubResource("StyleBoxFlat_en4eo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ydbs6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_c3e1u")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_xil4x")
+theme_override_colors/font_color = Color(0.7137255, 0.5372549, 0.38431373, 1)
+theme_override_colors/font_pressed_color = Color(0.7137255, 0.5372549, 0.38431373, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.5372549, 0.38431373, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.42, 0.42, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_normal")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 disabled = true
 text = "1"
 script = ExtResource("1_en4eo")
