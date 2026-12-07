@@ -31,6 +31,7 @@ const CONTROLS := [
 @onready var cheats_toggle: TextureButton = $Menu/Panels/SettingsPanel/Cheats/Toggle
 @onready var hotkeys_toggle: TextureButton = $Menu/Panels/SettingsPanel/Hotkeys/Toggle
 @onready var mute_toggle: TextureButton = $Menu/Panels/SettingsPanel/Mute/Toggle
+@onready var fullscreen_toggle: TextureButton = $Menu/Panels/SettingsPanel/Fullscreen/Toggle
 @onready var controls_button: TextureButton = $Menu/Panels/SettingsPanel/Controls/Open
 @onready var controls_list: GridContainer = $Menu/Panels/ControlsPanel/List
 
@@ -49,6 +50,7 @@ func _ready() -> void:
 	cheats_toggle.toggled.connect(_set_cheats)
 	hotkeys_toggle.toggled.connect(_set_hotkeys)
 	mute_toggle.toggled.connect(_set_muted)
+	fullscreen_toggle.toggled.connect(_set_fullscreen)
 	_fill_controls()
 	get_viewport().size_changed.connect(_layout)
 
@@ -64,6 +66,8 @@ func open() -> void:
 	cheats_toggle.set_pressed_no_signal(GlobalVariables.cheats)
 	hotkeys_toggle.set_pressed_no_signal(GlobalVariables.hotkeyMode)
 	mute_toggle.set_pressed_no_signal(GlobalVariables.muted)
+	# Esc in the browser can leave fullscreen so check it again too
+	fullscreen_toggle.set_pressed_no_signal(_is_fullscreen())
 	controls_panel.visible = false
 	menu.visible = true
 	gear.visible = false
@@ -113,6 +117,19 @@ func _set_muted(on: bool) -> void:
 	GlobalVariables.muted = on
 	_apply_mute()
 	_save()
+
+
+# fullscreen isn't saved because browsers only allow it after a click
+func _set_fullscreen(on: bool) -> void:
+	if on:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+func _is_fullscreen() -> bool:
+	var mode := DisplayServer.window_get_mode()
+	return mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 
 
 func _apply_mute() -> void:

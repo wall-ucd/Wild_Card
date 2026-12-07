@@ -1,7 +1,8 @@
 extends Node2D
-
+ 
 const levels = [
 	"res://scenes/levels/intro_level.tscn",
+	"res://scenes/levels/tutorial_level.tscn",
 	"res://scenes/levels/level1.tscn",
 	"res://scenes/levels/level2.tscn",
 	"res://scenes/levels/level3.tscn",
@@ -14,35 +15,38 @@ const levels = [
 	"res://scenes/levels/level10.tscn",
 	"res://scenes/levels/MichaelLevel1.tscn",
 	"res://scenes/levels/level_sean1.tscn",
-	"res://scenes/levels/trap_test_level.tscn",
+	"res://scenes/levels/MichaelLevel2.tscn"
 ]
-
+ 
 @export_file("*.tscn") var starting_level: String = levels[0]
 var fallback_level := "res://scenes/levels/test_level.tscn"
-
+ 
 var current_level: Node2D
-
+ 
 const PORTAL_SCENE := preload("res://scenes/portal.tscn")
 # SpawnPoint is where the player's origin stands; the portal's origin (the bottom of its arch) sits on the floor below.
 const SPAWN_PORTAL_OFFSET := Vector2(0, 36)
-
+ 
 # Following camera settings (used ONLY on intro_level.tscn, recycled from ECS 179 Obscura PushBox + Smooth Catchup).
 const INTRO_LEVEL_PATH := "res://scenes/levels/intro_level.tscn"
+# Turn this off (World node > Inspector) to keep the camera fixed at the level's
+# SpawnPoint/CameraPosition marker instead of following the player.
+@export var follow_camera_enabled := false
 const INTRO_CAM_PUSH_RATIO := 0.5
 const INTRO_CAM_PUSHBOX_HALF := Vector2(260.0, 150.0)
 const INTRO_CAM_SPEEDUP_HALF := Vector2(120.0, 70.0)
 const INTRO_CAM_CATCHUP_SPEED := 360.0
 const INTRO_CAM_CATCHUP_REF_DIST := 220.0
-
+ 
 var _intro_follow_camera := false
 var _intro_cam_bounds := Rect2()
 var _intro_cam_settling := false
-
+ 
 func _ready() -> void:
 	var index: int = GlobalVariables.level
 	var target: String = levels[index] if index >= 0 and index < levels.size() else fallback_level
 	load_level(target)
-
+ 
 func load_level(scene_path: String) -> void:
 	var target := scene_path if ResourceLoader.exists(scene_path) else fallback_level
 	var level_index := levels.find(target)
@@ -81,15 +85,15 @@ func load_level(scene_path: String) -> void:
 	$Player.teleport_to_spawn(spawn.global_position)
 	var camera_position := spawn.get_node_or_null("CameraPosition") as Marker2D
 	$Camera2D.global_position = camera_position.global_position if camera_position else spawn.global_position
-	_intro_follow_camera = (target == INTRO_LEVEL_PATH)
+	_intro_follow_camera = follow_camera_enabled and (target == INTRO_LEVEL_PATH)
 	_intro_cam_bounds = _compute_level_bounds(current_level) if _intro_follow_camera else Rect2()
 	_intro_cam_settling = _intro_follow_camera
 	if current_level.has_method("play_level_intro"):
 		current_level.play_level_intro($Player)
 	else:
 		_play_spawn_portal(spawn.global_position)
-
-
+ 
+ 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("retry") or event.is_echo():
 		return
@@ -98,8 +102,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	_intro_cam_settling = _intro_follow_camera
 	$Camera2D/UI.signalRetryLevel()
 	get_viewport().set_input_as_handled()
-
-
+ 
+ 
 func _process(delta: float) -> void:
 	if not _intro_follow_camera or current_level == null:
 		return
@@ -110,7 +114,7 @@ func _process(delta: float) -> void:
 	var player_pos: Vector2 = $Player.global_position
 	var vel: Vector2 = $Player.velocity
 	var cam_pos: Vector2 = $Camera2D.global_position
-
+ 
 	if _intro_cam_settling:
 		var desired := _clamp_intro_camera(player_pos)
 		cam_pos = cam_pos.move_toward(desired, 900.0 * delta)
@@ -118,7 +122,7 @@ func _process(delta: float) -> void:
 			_intro_cam_settling = false
 		$Camera2D.global_position = cam_pos
 		return
-
+ 
 	# Recycled Obscura PushBoxCamera 2D axis tracking.
 	cam_pos.x = _follow_axis(
 		cam_pos.x, player_pos.x, vel.x, 16.0,
@@ -135,10 +139,10 @@ func _process(delta: float) -> void:
 		var dist := cam_pos.distance_to(player_pos)
 		var speed := INTRO_CAM_CATCHUP_SPEED * dist / INTRO_CAM_CATCHUP_REF_DIST
 		cam_pos = cam_pos.move_toward(player_pos, speed * delta)
-
+ 
 	$Camera2D.global_position = _clamp_intro_camera(cam_pos)
-
-
+ 
+ 
 func _follow_axis(
 	camera: float, player: float, velocity: float, half_size: float,
 	outer_min: float, outer_max: float, inner_min: float, inner_max: float, delta: float
@@ -158,8 +162,8 @@ func _follow_axis(
 			ratio = INTRO_CAM_PUSH_RATIO
 	camera += velocity * ratio * delta
 	return clampf(camera, player + half_size - outer_max, player - half_size - outer_min)
-
-
+ 
+ 
 func _compute_level_bounds(level: Node2D) -> Rect2:
 	var platforms := level.get_node_or_null("Platforms") as TileMapLayer
 	if platforms == null or platforms.tile_set == null:
@@ -171,31 +175,31 @@ func _compute_level_bounds(level: Node2D) -> Rect2:
 	var top_left := platforms.to_global(Vector2(used.position) * ts)
 	var bottom_right := platforms.to_global(Vector2(used.end) * ts)
 	return Rect2(top_left, bottom_right - top_left)
-
-
+ 
+ 
 func _clamp_intro_camera(pos: Vector2) -> Vector2:
 	var vp := get_viewport()
-	var vp_size: Vector2 = vp.get_visible_rect().size if vp else Vector2(1152.0, 648.0)
+	var vp_size: Vector2 = vp.get_visible_rect().size if vp else Vector2(1280.0, 720.0)
 	var cam := $Camera2D as Camera2D
 	var half_view: Vector2 = vp_size * 0.5 / cam.zoom
-
+ 
 	var min_x: float = _intro_cam_bounds.position.x + half_view.x
 	var max_x: float = _intro_cam_bounds.end.x - half_view.x
 	pos.x = _intro_cam_bounds.get_center().x if min_x > max_x else clampf(pos.x, min_x, max_x)
-
+ 
 	var min_y: float = _intro_cam_bounds.position.y + half_view.y
 	var max_y: float = _intro_cam_bounds.end.y - half_view.y
 	pos.y = _intro_cam_bounds.get_center().y if min_y > max_y else clampf(pos.y, min_y, max_y)
 	return pos
-
-
+ 
+ 
 func _play_spawn_portal(spawn_position: Vector2) -> void:
 	var portal := PORTAL_SCENE.instantiate() as Portal
 	portal.is_exit = false
 	portal.position = current_level.to_local(spawn_position + SPAWN_PORTAL_OFFSET)
 	current_level.add_child(portal)
 	portal.play_spawn_sequence($Player)
-
+ 
 func _on_level_requested(scene_path: String) -> void:
 	if scene_path == "res://menu.tscn":
 		get_tree().change_scene_to_file("res://menu.tscn")
