@@ -110,21 +110,13 @@ startActionTimer = 0.0
 atlasTexture = "uid://dlamh8exw0uid"
 
 [node name="Collision" parent="MovingPlatform" index="0" unique_id=1212381544]
-<<<<<<< HEAD
-position = Vector2(0, 22.4)
-=======
 position = Vector2(0, 3.2000003)
->>>>>>> origin/main
 
 [node name="Hitbox" parent="MovingPlatform/Collision" index="0" unique_id=372941834]
 shape = SubResource("RectangleShape2D_dtjwk")
 
 [node name="Sprite" parent="MovingPlatform" index="1" unique_id=758797691]
-<<<<<<< HEAD
-position = Vector2(0, 22.4)
-=======
 position = Vector2(0, 3.2000003)
->>>>>>> origin/main
 
 [node name="Point B" parent="MovingPlatform" index="3" unique_id=1012861855]
 position = Vector2(0, 48)
