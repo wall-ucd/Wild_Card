@@ -7,11 +7,20 @@
 [ext_resource type="PackedScene" uid="uid://ov71gkp404q4" path="res://scenes/levels/tutorial_level.tscn" id="4_tutorial"]
 [ext_resource type="PackedScene" uid="uid://c8ynv1hsaiyq6" path="res://scenes/ui/effect_display.tscn" id="6_gbfbk"]
 [ext_resource type="Script" uid="uid://cimlhnuj3uydv" path="res://scripts/level/world.gd" id="8_world"]
-[ext_resource type="Texture2D" path="res://assets/ui/sprout_lands/sprite_sheets/ui_icon_buttons.png" id="94_iconbtns"]
-[ext_resource type="FontFile" path="res://assets/ui/sprout_lands/fonts/pixel_letters_font.png" id="95_pixelfont"]
+[ext_resource type="Script" uid="uid://bucuo42e8ufpb" path="res://scripts/fx/time_slow_effect.gd" id="10_wse8f"]
+[ext_resource type="AudioStream" uid="uid://b1c8xksefa17y" path="res://audio/cards/za_warudo_time_stop.mp3" id="11_k3n1d"]
+[ext_resource type="AudioStream" uid="uid://dcvpmk072je4q" path="res://audio/cards/time_resumes.mp3" id="12_2o6r5"]
+[ext_resource type="Shader" uid="uid://dhm2vrhp4pcce" path="res://scripts/fx/time_slow.gdshader" id="13_time_shader"]
+[ext_resource type="Texture2D" uid="uid://ceyjv0ys5sc67" path="res://assets/ui/sprout_lands/sprite_sheets/ui_icon_buttons.png" id="94_iconbtns"]
+[ext_resource type="FontFile" uid="uid://dqiplsan1p6rx" path="res://assets/ui/sprout_lands/fonts/pixel_letters_font.png" id="95_pixelfont"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwbse"]
-size = Vector2(29, 53)
+[sub_resource type="AtlasTexture" id="AtlasTexture_retry_normal"]
+atlas = ExtResource("94_iconbtns")
+region = Rect2(0, 28, 26, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_retry_pressed"]
+atlas = ExtResource("94_iconbtns")
+region = Rect2(26, 28, 26, 28)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_home_normal"]
 atlas = ExtResource("94_iconbtns")
@@ -21,13 +30,20 @@ region = Rect2(0, 0, 26, 28)
 atlas = ExtResource("94_iconbtns")
 region = Rect2(26, 0, 26, 28)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_retry_normal"]
-atlas = ExtResource("94_iconbtns")
-region = Rect2(0, 28, 26, 28)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwbse"]
+size = Vector2(29, 53)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_retry_pressed"]
-atlas = ExtResource("94_iconbtns")
-region = Rect2(26, 28, 26, 28)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_time_slow"]
+shader = ExtResource("13_time_shader")
+shader_parameter/progress = 0.0
+shader_parameter/strength = 0.08
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/max_radius = 1.5
+shader_parameter/aberration = 0.425
+shader_parameter/width = 0.04
+shader_parameter/feather = 0.135
+shader_parameter/desaturation = 0.35
+shader_parameter/time_tint = Color(0.95, 0.92, 1, 1)
 
 [node name="World" type="Node2D" unique_id=978490405]
 script = ExtResource("8_world")
@@ -170,5 +186,26 @@ position = Vector2(96, 478)
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=1778749065]
 position = Vector2(1.5, 7.5)
 shape = SubResource("RectangleShape2D_dwbse")
+
+[node name="TimeSlowEffect" type="CanvasLayer" parent="." unique_id=1695202858]
+script = ExtResource("10_wse8f")
+activation_sound = ExtResource("11_k3n1d")
+expiration_sound = ExtResource("12_2o6r5")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="TimeSlowEffect" unique_id=1803064370]
+copy_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="TimeSlowEffect" unique_id=613384275]
+visible = false
+material = SubResource("ShaderMaterial_time_slow")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sound" type="AudioStreamPlayer" parent="TimeSlowEffect" unique_id=154009356]
+bus = &"Sound Effects"
 
 [editable path="Player"]
