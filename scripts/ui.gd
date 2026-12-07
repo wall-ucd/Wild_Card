@@ -77,6 +77,16 @@ func _ready() -> void:
 	$In_Game/Retry.pressed.connect(signalRetryLevel)
 	$In_Game/Menu.pressed.connect(signalToMainMenu)
 	start_time = Time.get_ticks_msec()
+	# make the UI cover the whole screen, even if the window is a different shape
+	get_viewport().size_changed.connect(_fit_to_screen)
+	_fit_to_screen()
+
+func _fit_to_screen() -> void:
+	var cam := get_parent() as Camera2D
+	if cam == null:
+		return
+	size = get_viewport_rect().size / cam.zoom
+	position = -size / 2.0
 
 func _process(delta: float) -> void:
 	elapsed += delta
