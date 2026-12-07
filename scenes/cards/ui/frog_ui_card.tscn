@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://dvw3o4luy6mca"]
 
-[ext_resource type="PackedScene" path="res://scenes/cards/ui_card_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/ui/cards/animal_cards/card_frog.png" id="2_card"]
-[ext_resource type="Texture2D" path="res://assets/animals/frog/sprite_sheets/frog_green_spritesheet.png" id="3_animal"]
+[ext_resource type="PackedScene" uid="uid://brpgbm4qopyml" path="res://scenes/cards/ui_card_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://dqnd6tkkiiym3" path="res://assets/ui/cards/animal_cards/card_frog.png" id="2_card"]
+[ext_resource type="Texture2D" uid="uid://dwevv2perxbmk" path="res://assets/animals/frog/sprite_sheets/frog_green_spritesheet.png" id="3_animal"]
 
 [sub_resource type="Animation" id="Animation_idle"]
-length = 1
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -25,17 +24,16 @@ _data = {
 &"idle": SubResource("Animation_idle")
 }
 
-[node name="FrogUiCard" instance=ExtResource("1_base")]
+[node name="FrogUiCard" unique_id=142024662 instance=ExtResource("1_base")]
 
-[node name="Base" parent="Front"]
+[node name="Base" parent="Front" parent_id_path=PackedInt32Array(217167467) index="0" unique_id=1705558114]
 texture = ExtResource("2_card")
 
-[node name="Animal" parent="Front"]
+[node name="Animal" parent="Front" parent_id_path=PackedInt32Array(217167467) index="1" unique_id=1555254103]
 position = Vector2(0, -99)
 texture = ExtResource("3_animal")
 hframes = 16
 vframes = 16
-frame = 0
 
-[node name="IdleAnimation" parent="Front"]
+[node name="IdleAnimation" parent="Front" parent_id_path=PackedInt32Array(217167467) index="2" unique_id=741743031]
 libraries/ = SubResource("AnimationLibrary_idle")

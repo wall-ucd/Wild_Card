@@ -2,6 +2,7 @@ class_name CardDisplay
 extends Control
 
 @export var cardSpacing := 210
+@export var maxCardsBeforeShrinking := 1
 
 signal useAbility(animal : Globals.animal_type)
 var canUseCheck : Callable
@@ -22,7 +23,15 @@ var cardScenes = {
 
 func adjustCardPositions():
 	for i in cards.size():
-		cards[i].setXPos(cardSpacing * i)
+		cards[i].setXPos(cardSpacing * i * getScale())
+		cards[i].externScale = getScale() * Vector2.ONE
+
+# Gets the adjusted scale, for when the number of cards exceeds cardsBeforeShrinking
+func getScale() -> float:
+	if cards.size() <= maxCardsBeforeShrinking:
+		return 1
+	return float(maxCardsBeforeShrinking) / cards.size()
+	
 
 func addCard(type : Globals.animal_type) -> void:
 	# Check if card of type already exists
@@ -41,6 +50,9 @@ func addCard(type : Globals.animal_type) -> void:
 	# Connect signals
 	instance.removeCard.connect(removeCard)
 	instance.useCard.connect(useCard)
+
+	# Adjust positions
+	adjustCardPositions()
 
 func clearHand() -> void:
 	# Free the cards

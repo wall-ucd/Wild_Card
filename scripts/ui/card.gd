@@ -17,6 +17,7 @@ var animal : Globals.animal_type
 var quantity : int = 1
 var canUse : bool = true
 var hoverScale = HOVER_SCALE_MIN
+var externScale = 1
 
 func setCanUse(newVal : bool):
 	canUse = newVal
@@ -109,4 +110,4 @@ func _process(delta: float) -> void:
 		hoverScale = move_toward(hoverScale, HOVER_SCALE_MAX, delta * HOVER_SCALE_DELTA)
 	else:
 		hoverScale = move_toward(hoverScale, HOVER_SCALE_MIN, delta * HOVER_SCALE_DELTA)
-	scale = hoverScale * Vector2(1,1)
+	scale = hoverScale * externScale * Vector2.ONE
