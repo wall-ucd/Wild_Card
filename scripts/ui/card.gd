@@ -54,12 +54,12 @@ func updateText() -> void:
 func signalCardPressed():
 	last_card_click_time = Time.get_ticks_msec()
 	$HoverSound.stop()
-	playClickSound()
 
 	var display := get_parent()
 	if !canUse or (display and not display.canUse(animal)):
 		shake()
 		return
+	playClickSound()
 	
 	# Emit signal
 	useCard.emit(animal)

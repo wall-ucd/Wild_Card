@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_speaker.gd" id="1_speaker"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/wizard/wizard_portrait_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" path="res://audio/dialogue/blip_soft_triangle.wav" id="3_voice"]
+
+[resource]
+script = ExtResource("1_speaker")
+display_name = "Wizard"
+portrait_frames = ExtResource("2_frames")
+portrait_animation = &"idle"
+portrait_scale = 2.0
+portrait_offset = Vector2(-8, -4)
+voice = ExtResource("3_voice")

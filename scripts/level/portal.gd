@@ -18,6 +18,9 @@ const IDLE_AFTER_APPEAR := 0.3
 const IDLE_BEFORE_ENTER := 0.35
 const PLAYER_HIDDEN_SCALE := Vector2(0.1, 0.1)
 
+# optional: runs before the player walks in (used for the wizard's goodbye)
+var before_enter: Callable
+
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var anchor: Marker2D = $PlayerAnchor
 
@@ -95,6 +98,8 @@ func play_unlock_sequence(player: Player) -> void:
 	await _play_once("open")
 	sprite.play("idle")
 	await get_tree().create_timer(IDLE_BEFORE_ENTER, false).timeout
+	if before_enter.is_valid():
+		await before_enter.call(player)
 	_enter_portal(player)
 
 

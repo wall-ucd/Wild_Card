@@ -1,11 +1,59 @@
 Format
 ------------------------------------------------
 
-Version X.X - Name of creator
+Version X.X - 
 ------------
 changes
 
 ------------------------------------------------
+
+Version 1.6 - 
+--------------
+- merged the animations-and-assets branch into main:
+	wizard npc (res://scenes/npcs/wizard.tscn): idle in 4 directions, teleport_in() / teleport_out()
+	verdant portal effects (res://scenes/fx/verdant_*.tscn) and the intro level (res://scenes/levels/intro_level.tscn)
+	the intro level is now level 1 (before the tutorial). levelsBeaten = 5 so the same levels stay unlocked
+	removed the waterfall and the second intro level (ability_showcase_level)
+- intro cutscene (res://scripts/intro/intro.gd). In order:
+	wizard teleports in, glyph ring, ward, portal opens, player is summoned, portal closes
+	dialogue, player steps left, the rune door appears under where the portal was
+	the rune keys fly out of the door to their spots, dialogue
+	mini cards spin around the wizard then fly to their spots, dialogue, then the player can play
+	when the keys open the portal the wizard teleports next to it and says goodbye before you go in
+	keys, cards and the rune door are hidden until they appear. the old exit portal was replaced by the rune door
+	all the timings, dialogue and sounds are in the Inspector on IntroLevel
+	"Press Escape to Skip Tutorial" shows during cutscenes. Escape skips to the tutorial
+- dialogue system (res://scenes/ui/dialogue_box.tscn):
+	await DialogueBox.create(self).play(lines, speaker)
+	uses the Sprout Lands dialogue box and pixel_letters font. typewriter text, 3 lines per page,
+	bouncing dots when a page is done, Enter for the next page (Enter while typing shows the whole page)
+	speakers are .tres files (res://assets/characters/wizard/wizard_speaker.tres): portrait, voice blip, pitch
+	the camera moves down if the box would cover the player
+	new input actions: dialogue_next (Enter), skip_tutorial (Escape)
+- wizard trigger (res://scenes/wizard_trigger.tscn): drop it in a level, resize the area, move WizardSpot and
+	type the lines. When the player walks in the wizard teleports there, talks, and leaves.
+	Settings: wizard_facing, only_once, wait_for_ground, hide_ui, camera_follow
+	8 triggers added to the intro level, one for each animal card
+- sounds (res://audio/level/intro): wizard teleport, glyph, ward, portal open / loop / close, player summon,
+	and a talking blip for the wizard (res://audio/dialogue/blip_soft_triangle.wav)
+- title screen: new background (res://scenes/ui/title_background_strips.tscn), 4 season strips side by side
+	showing one scrolling world. Things change season when they cross a line. Animals act things out:
+	frog jumps onto an island, bats fly across, bunny double jumps, cat chases the mouse, hedgehog dashes, snail
+	new PLAY and LEVELS buttons, new BACK and numbered level buttons on the level select
+- settings menu (res://scenes/ui/settings_overlay.tscn, autoload SettingsOverlay):
+	gear in the top right on every screen. Opening it pauses the game in a level
+	CHEATS (number keys 0-7 use abilities, hotkeys don't need cards), HOTKEYS (same as H), MUTE,
+	CONTROLS (shows every key). Saved to user://settings.cfg. Default: cheats off, hotkeys on
+	ABILITY_DEBUG on the player in world.tscn is now off (use the CHEATS setting instead)
+- in game UI: time and attempts moved to the top right in the pixel_letters font.
+	the timer stops while the game is paused. new retry and home buttons
+- portal.gd: before_enter (runs before the player walks in, used for the wizard's goodbye).
+	rune_door.gd: before_portal_enter passes it to the portal
+- level_background.gd: smoother slow scrolling
+- fixed: the bat couldn't glide (the new less-gravity-at-the-top-of-a-jump code reset the glide's gravity every frame)
+- fixed: errors when a level is swapped out during the intro or right after the rune door loads
+- tests: intro_test, intro_skip_test, wizard_trigger_test, dialogue_test, settings_test.
+	transformation_test (bunny during a bat glide) and rune_door_test fail since the jump changes in main
 
 Version 1.5 - 
 --------------
@@ -38,7 +86,7 @@ Version 1.5 -
 - duration boost:
 	
 	
-Version 1.4 - Michael
+Version 1.4 - 
 --------------
 - added assets (placeholders, not used in any scene yet):
 	Free Pixel Portals and Runes v1.1 (res://assets/fx/portals, license included)
@@ -53,7 +101,7 @@ Version 1.4 - Michael
 		spike ball, fire box, jumper, bricks, etc. GIFs are included as animation references
 		(Godot doesn't import GIFs, so they won't show in the FileSystem dock)
 
-Version 1.3 - Michael
+Version 1.3 - 
 --------------
 - merged the system-tools branch and the UI branch into main (UI branch reconciled with the card and transformation changes)
 - level exit: replaced the coins at the end of each level with an arcane portal (res://scenes/portal.tscn, res://scripts/level/portal.gd)
@@ -80,7 +128,7 @@ Version 1.3 - Michael
 - buffs: player.apply_buff_speeds() recalculates speed and jump from every active buff, so buffs stack
 
 
-Version 1.2 - Michael
+Version 1.2 - 
 --------------
 - added animal card art: one scene per animal for the level and one for the UI (bottom left)
 	res://scenes/cards/level/ (frog_level_card.tscn etc.) and res://scenes/cards/ui/ (frog_ui_card.tscn etc.)
@@ -113,7 +161,7 @@ Version 1.2 - Michael
 - added docs/animations.txt: every animation and how to call it
 
 
-Version 1.1 - Michael
+Version 1.1 - 
 --------------
 - added animations (Sprite2D + AnimationPlayer + AnimationTree, same pattern as frog/player):
 	bunny (idle, walk, jump), hedgehog (idle, walk, dash), mouse (idle, walk), snail - jitsu large (idle, walk),
@@ -133,7 +181,7 @@ Version 1.1 - Michael
 - added (unused for now): card sprite sheet (res://assets/ui/cards), Sprout Lands UI pack (res://assets/ui/sprout_lands),
   FX pack (res://assets/fx/fx_pack)
 
-Version 1.0 - Michael
+Version 1.0 - 
 --------------
 - reorganized assets folder
 - added docs and tests folder (res://docs & res://tests)

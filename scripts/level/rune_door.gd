@@ -19,6 +19,9 @@ const SLOT_EMPTY := Color(0.35, 0.3, 0.45, 0.55)
 const UNLOCK_PAUSE := 0.35
 const FLASH_TIME := 0.45
 
+# optional: given to the portal so it runs before the player walks in
+var before_portal_enter: Callable
+
 @onready var circle: AnimatedSprite2D = $Circle
 @onready var slots: Node2D = $Slots
 @onready var deposit_sound: AudioStreamPlayer2D = $DepositSound
@@ -45,6 +48,8 @@ func required() -> int:
 
 
 func _setup_slots() -> void:
+	if not is_inside_tree():
+		return  # level was changed before this ran
 	for s in _slot_sprites:
 		s.queue_free()
 	_slot_sprites.clear()
@@ -114,7 +119,7 @@ func _reset_keys() -> void:
 
 
 func _unlock() -> void:
-	if _unlocking:
+	if _unlocking or not is_inside_tree():
 		return
 	_unlocking = true
 	unlocked.emit()
@@ -142,6 +147,7 @@ func _unlock() -> void:
 	portal.next_level = next_level
 	portal.position = position
 	portal.level_requested.connect(func(path): level_requested.emit(path))
+	portal.before_enter = before_portal_enter
 	get_parent().add_child(portal)
 	if player:
 		portal.play_unlock_sequence(player)

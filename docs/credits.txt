@@ -26,34 +26,45 @@ https://dustdfg.itch.io/pixel-art-hedgehog
 5. Animated Pixel Rabbits 32x32 — Free Asset Pack for Top-Down Games.
 https://last-tick.itch.io/32x32-pixel-bunnies-animated-npc
 
-6. Budgie Parakeets | | Pixel Asset Pack
-https://pop-shop-packs.itch.io/budgie-parakeet-birds-pixel-asset-pack
-
-7. Snail Pack
+6. Snail Pack
 https://jitsukoan.itch.io/snail-pack
 
-8. Free FX - Pixel Art Effect - FX062
+7. Free FX - Pixel Art Effect - FX062
 https://nyknck.itch.io/fx062
 
-9. Cave Bats || Pixel Asset Pack
+8. Cave Bats || Pixel Asset Pack
 https://pop-shop-packs.itch.io/cave-bat-pixel-asset-pack
 
-10. Free Smoke FX Pixel 2
+9. Free Smoke FX Pixel 2
 https://bdragon1727.itch.io/free-smoke-fx-pixel-2
 
-11. Free Pixel Portals & Runes
+10. Free Pixel Portals & Runes
 https://miraforge.itch.io/
+	verdant effects used in the intro cutscene (glyphs, rune circle, portal, teleport)
 
-12. Free Trap Platformer
+11. Free Trap Platformer
 https://bdragon1727.itch.io/free-trap-platformer
+
+12. Wizard Animated
+https://tnypixels.itch.io/wizard-animated
 
 UI
 ------------
 1. Sprout Lands - UI Pack (Basic pack) by Cup Nooble  [free basic license: non-commercial use only, no redistribution]
 https://cupnooble.itch.io/
+	used for: dialogue box, continue dots, pixel_letters font, settings menu, toggles, buttons, icons
+	modified versions made from it (allowed by the license): pixel_letters_font.png, ui_big_levels_button.png,
+	ui_big_back_button.png, ui_square_button.png, ui_icon_buttons.png (the retry icon in it is new)
 
 2. Card Game Layout Templated
 https://guawoo.itch.io/card-game-layout-template
 
 3. Free Pixel Status Auras & Buffs
 https://miraforge.itch.io/free-pixel-status-auras-and-buffs
+
+Audio
+------------
+1. Mixkit - Game Ball Tap (mixkit-game-ball-tap-2073.wav, card hover)  [link needed]
+
+2. oxidvideos - Taking Playing Card 3 (oxidvideos-taking-playing-card-3-522513.mp3, card click and the
+	cards flying in the intro)  [link needed]

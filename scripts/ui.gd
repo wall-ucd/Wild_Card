@@ -5,6 +5,8 @@ signal toMainMenu
 
 var attempts : int = 1
 var start_time: int = 0
+# time played (stops when paused)
+var elapsed := 0.0
 
 func clearHand() -> void:
 	$CardDisplay.clearHand()
@@ -39,10 +41,12 @@ func setHotkeyMode(on : bool, announce : bool = true) -> void:
 		var counter := $In_Game/Top_Text/Attempts_Counter as Label
 		_hotkeyLabel = counter.duplicate() as Label
 		_hotkeyLabel.name = "Hotkey_Mode"
-		_hotkeyLabel.add_theme_font_size_override("font_size", 24)
-		_hotkeyLabel.offset_left = -477.94006
-		_hotkeyLabel.offset_top = 45.0
-		_hotkeyLabel.offset_bottom = 80.0
+		# under the attempts counter
+		_hotkeyLabel.add_theme_font_size_override("font_size", 30)
+		_hotkeyLabel.add_theme_constant_override("shadow_offset_x", 2)
+		_hotkeyLabel.add_theme_constant_override("shadow_offset_y", 2)
+		_hotkeyLabel.offset_top = 184.0
+		_hotkeyLabel.offset_bottom = 214.0
 		counter.get_parent().add_child(_hotkeyLabel)
 	if _hotkeyTween:
 		_hotkeyTween.kill()
@@ -73,9 +77,20 @@ func _ready() -> void:
 	$In_Game/Retry.pressed.connect(signalRetryLevel)
 	$In_Game/Menu.pressed.connect(signalToMainMenu)
 	start_time = Time.get_ticks_msec()
+	# make the UI cover the whole screen, even if the window is a different shape
+	get_viewport().size_changed.connect(_fit_to_screen)
+	_fit_to_screen()
 
-func _process(_delta: float) -> void:
-	var elapsed_seconds: int = int((Time.get_ticks_msec() - start_time) / 1000.0)
+func _fit_to_screen() -> void:
+	var cam := get_parent() as Camera2D
+	if cam == null:
+		return
+	size = get_viewport_rect().size / cam.zoom
+	position = -size / 2.0
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	var elapsed_seconds: int = int(elapsed)
 	var hours: int = int(elapsed_seconds / 3600)
 	var minutes: int = int((elapsed_seconds % 3600) / 60)
 	var seconds: int = elapsed_seconds % 60
