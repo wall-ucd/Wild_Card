@@ -3,6 +3,7 @@ extends Control
 
 const WORLD_SCRIPT = preload("res://scripts/level/world.gd")
 
+## Buttons past the last level in world.gd's list are shown greyed out.
 @export var numLevels : int = 30
 @export var numColumns : int = 6
 @export var spacing : float = 96

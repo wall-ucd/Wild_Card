@@ -2,7 +2,6 @@ extends Node2D
  
 const levels = [
 	"res://scenes/levels/intro_level.tscn",
-	"res://scenes/levels/tutorial_level.tscn",
 	"res://scenes/levels/level1.tscn",
 	"res://scenes/levels/level2.tscn",
 	"res://scenes/levels/level3.tscn",
@@ -43,6 +42,8 @@ var _intro_cam_bounds := Rect2()
 var _intro_cam_settling := false
  
 func _ready() -> void:
+	# Start the level music here too, so it plays even when world.tscn is run directly.
+	MusicManager.play_gameplay_music()
 	var index: int = GlobalVariables.level
 	var target: String = levels[index] if index >= 0 and index < levels.size() else fallback_level
 	load_level(target)

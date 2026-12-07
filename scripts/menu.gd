@@ -2,7 +2,7 @@ extends Control
 
 
 func startGame() -> void:
-	# start at level 1 (tutorial is before it in the list now)
+	# start at level 1 (intro_level is before it in the list)
 	GlobalVariables.level = load("res://scripts/level/world.gd").levels.find("res://scenes/levels/level1.tscn")
 	MusicManager.play_gameplay_music()
 	get_tree().change_scene_to_file("res://world.tscn")
