@@ -21,10 +21,11 @@ var cardScenes = {
 	Globals.animal_type.SPIDER: preload("res://scenes/cards/ui/spider_ui_card.tscn"),
 }
 
-func adjustCardPositions():
+func adjustCardPositions() -> void:
+	var card_scale := getScale()
 	for i in cards.size():
-		cards[i].setXPos(cardSpacing * i * getScale())
-		cards[i].externScale = getScale() * Vector2.ONE
+		cards[i].setXPos(cardSpacing * i * card_scale)
+		cards[i].externScale = card_scale
 
 # Gets the adjusted scale, for when the number of cards exceeds cardsBeforeShrinking
 func getScale() -> float:

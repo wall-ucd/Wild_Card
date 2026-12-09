@@ -6,9 +6,10 @@ extends CanvasLayer
 @export_group("Sounds")
 @export var activation_sound: AudioStream
 @export var expiration_sound: AudioStream
+@export var expiration_sound_lead_time := 1.31
 @export var sound_volume_db := -6.0
 
-@onready var player: Player = get_parent().get_node("Player")
+@export var player: Player
 @onready var overlay: ColorRect = $Overlay
 @onready var sound: AudioStreamPlayer = $Sound
 
@@ -19,14 +20,20 @@ var _resume_sound_played := false
 var _ending_started := false
 
 func _ready() -> void:
+	if player == null and get_parent() != null:
+		player = get_parent().get_node_or_null("Player") as Player
 	shader_material = overlay.material as ShaderMaterial
 	sound.volume_db = sound_volume_db
 	overlay.hide()
 
 
 func _process(_delta: float) -> void:
+	if player == null or shader_material == null:
+		return
+
 	if player.dying or player._dead or player.in_cutscene:
-		_reset_effect()
+		if _active or overlay.visible or _tween != null:
+			_reset_effect()
 		return
 
 	if player.slowTime and not _active:
@@ -41,10 +48,10 @@ func _process(_delta: float) -> void:
 			_deactivate()
 
 	if player.slowTime:
-		var remaining_time := player.slowCount / Engine.time_scale
+		var remaining_time := player.slowCount / maxf(Engine.time_scale, 0.001)
 
 		if not _resume_sound_played and expiration_sound != null:
-			if remaining_time <= 1.31:
+			if remaining_time <= expiration_sound_lead_time:
 				_resume_sound_played = true
 				_play_sound(expiration_sound)
 
@@ -54,8 +61,10 @@ func _process(_delta: float) -> void:
 
 
 func _update_center() -> void:
-	var screen_position := player.get_global_transform_with_canvas().origin
 	var screen_size := get_viewport().get_visible_rect().size
+	if screen_size.x <= 0.0 or screen_size.y <= 0.0:
+		return
+	var screen_position := player.get_global_transform_with_canvas().origin
 	var center := screen_position / screen_size
 	var aspect := screen_size.x / screen_size.y
 
@@ -114,7 +123,10 @@ func _reset_effect() -> void:
 		_tween = null
 
 	_active = false
-	shader_material.set_shader_parameter("progress", 0.0)
+	_ending_started = false
+	_resume_sound_played = false
+	if shader_material != null:
+		shader_material.set_shader_parameter("progress", 0.0)
 
 	overlay.hide()
 	sound.stop()

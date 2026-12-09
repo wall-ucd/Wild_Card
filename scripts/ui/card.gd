@@ -16,8 +16,9 @@ static var last_card_click_time: int = -1000
 var animal : Globals.animal_type
 var quantity : int = 1
 var canUse : bool = true
-var hoverScale = HOVER_SCALE_MIN
-var externScale = 1
+var hoverScale: float = HOVER_SCALE_MIN
+var externScale: float = 1.0
+var _shake_tween: Tween
 
 func setCanUse(newVal : bool):
 	canUse = newVal
@@ -40,7 +41,7 @@ func increment() -> void:
 	# update label text
 	updateText()
 
-# Return true if the card has been used up
+# Decrement the card count and update the displayed badge.
 func decrement() -> void:
 	# decrement counter
 	quantity -= 1
@@ -51,12 +52,12 @@ func decrement() -> void:
 func updateText() -> void:
 	$Front/CountBadge/CountLabel.text = str(quantity)
 
-func signalCardPressed():
+func signalCardPressed() -> void:
 	last_card_click_time = Time.get_ticks_msec()
 	$HoverSound.stop()
 
-	var display := get_parent()
-	if !canUse or (display and not display.canUse(animal)):
+	var display := get_parent() as CardDisplay
+	if !canUse or (display != null and not display.canUse(animal)):
 		shake()
 		return
 	playClickSound()
@@ -70,9 +71,11 @@ func signalCardPressed():
 		removeCard.emit(self)
 
 func shake() -> void:
-	var tween := create_tween()
+	if _shake_tween != null and _shake_tween.is_valid():
+		_shake_tween.kill()
+	_shake_tween = create_tween()
 	for x in [4.0, -4.0, 3.0, -2.0, 0.0]:
-		tween.tween_property($Front, "position:x", x, 0.04)
+		_shake_tween.tween_property($Front, "position:x", x, 0.04)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
