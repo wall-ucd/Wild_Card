@@ -1,0 +1,387 @@
+# Wild Card #
+
+## Summary ##
+
+Wild Card is a 2D pixel-art puzzle platformer where your powers come from a hand of cards. A wizard summons you through a portal into a world of seasonal levels, and the only way forward is to borrow the abilities of animals. Each level hides animal cards, and playing one turns you into that animal for a moment: leap high as a frog, double jump as a bunny, glide as a bat, dash as a hedgehog, cling to walls as a spider, shrink as a mouse, sprint as a cat, or slow time as a snail. Every card is used up when you play it, so each level becomes a small puzzle about which cards to spend, and in what order, to get past spikes, saws and arrow traps and reach the exit portal.
+
+## Project Resources
+
+[Web-playable version of the game](https://needaname132.itch.io/wild-card)  
+[Trailer](TODO)  
+[Press Kit](TODO)  
+[Proposal](https://docs.google.com/document/d/1dqBrB4QJ2v_ioggGK_BymO60mUN70iB53w4pWliab7k/edit?usp=sharing)  
+
+## Gameplay Explanation ##
+
+Each level is a single screen. Collect the animal cards scattered around it and use them to reach the exit portal (or, in some levels, bring the rune keys to the rune door to open it). Each card is used up when you play it, so plan which cards to use and in what order. Touching a trap or falling off the level sends you back to the start with an empty hand. The intro level has the wizard explain each card as you find it.
+
+### Controls
+
+| Action | Keys |
+|---|---|
+| Move | A / D or Left / Right arrows |
+| Jump | W, Space or Up arrow |
+| Use a card | Click it in your hand (bottom left), or use its hotkey (below) |
+| Retry the level | R (or the retry button, top right) |
+| Next line of dialogue | Enter (Enter while text is typing shows the whole page) |
+| Skip the intro cutscene / tutorial | Esc |
+| Turn hotkeys on or off | H |
+| Settings | Gear icon, top right (pauses the game) |
+
+### The cards
+
+A card can only be used if it is in your hand. Picking up a second card of the same animal stacks it (the number on the card goes up). A card that can't be used right now turns red and wiggles if you click it.
+
+| Card | Hotkey | What it does | Notes |
+|---|---|---|---|
+| **Frog** | Hold S (or Down) + Jump | Super leap: an immediate jump with 1.5x jump height | Ground only |
+| **Bunny** | Jump while in the air | Double jump | Air only |
+| **Bat** | Hold Space while in the air | Glide: gravity drops to a fraction of normal for about 2 seconds or until you land | Air only. A quick Space tap in the air is the bunny; holding it is the bat |
+| **Hedgehog** | Shift | Fast horizontal dash in the direction you face, ignoring gravity | Usable in the air |
+| **Cat** | 1 | 2x movement speed for 2 seconds | Lasts even if you transform into another animal |
+| **Snail** | 2 | Slows down time for the whole world (traps, platforms and you) for a short time | Lasts even if you transform into another animal |
+| **Spider** | 3 | Spider form for 3 seconds: slide slowly down walls and press Jump to wall jump off them | |
+| **Mouse** | 4 | Shrink to half size for 2 seconds to fit through tight gaps | If you are still inside a gap too small for the owlet when it ends, you die |
+
+The cat, snail and mouse effects stack with other cards, so starting one of them before a jump can get you further. Chaining cards in the air, like a bunny double jump into a hedgehog dash, is the key to most levels.
+
+## Additional Work
+
+<!-- TODO: work that doesn't fit into anyone's roles, with links. Delete this section if there is none. -->
+
+# External Code, Ideas, and Structure #
+
+### Art assets
+
+All asset credits are also kept in [docs/credits.txt](docs/credits.txt), and license files are stored next to the assets they cover.
+
+| Asset | Author | License / terms | Used for | Notes |
+|---|---|---|---|---|
+| [Free Swamp 2D Tileset Pixel Art](https://free-game-assets.itch.io/free-swamp-2d-tileset-pixel-art) | CraftPix | [CraftPix license](https://craftpix.net/file-licenses/) ([copy](assets/environments/swamp/LICENSE.txt)): free for personal and commercial use, modification allowed, no attribution required, no resale or redistribution of the files | Swamp tiles and props |  |
+| [Seasonal Tilesets](https://grafxkid.itch.io/seasonal-tilesets) | GrafxKid | CC0 1.0 ([copy](assets/environments/seasonal/LICENSE.txt)): public domain, credit optional | Grassland, autumn, winter and tropics tiles and backgrounds |  |
+| [Spikes](https://omniclause.itch.io/spikes) | Omniclause | No formal license. Creator's terms: use in any project as is or modified, no credit needed | Spike tiles |  |
+| [Free Trap Platformer](https://bdragon1727.itch.io/free-trap-platformer) | BDragon1727 | Creator's terms: free for non-commercial use, modification allowed, no resale or redistribution | Trap sprites |  |
+| [Free Smoke FX Pixel 2](https://bdragon1727.itch.io/free-smoke-fx-pixel-2) | BDragon1727 | Creator's terms: free for non-commercial use, modification allowed, no resale or redistribution | Transformation smoke |  |
+| [Frogs Pixel Asset Pack](https://pop-shop-packs.itch.io/frogs-pixel-asset-pack) | Pop Shop Packs | Creator's terms: personal and commercial use, modification allowed, credit appreciated but not required, no redistribution as a standalone asset, no NFTs or generative AI | Frog sprite |  |
+| [Cave Bat Pixel Asset Pack](https://pop-shop-packs.itch.io/cave-bat-pixel-asset-pack) | Pop Shop Packs | Creator's terms: personal and commercial use, modification allowed, credit appreciated but not required, no redistribution as a standalone asset, no NFTs or generative AI | Bat sprite |  |
+| [Tiny Cat Pixel Asset Pack](https://pop-shop-packs.itch.io/tiny-cat-pixel-asset-pack) | Pop Shop Packs | Creator's terms: personal and commercial use, modification allowed, credit appreciated but not required, no redistribution as a standalone asset, no NFTs or generative AI | Cat sprite | Idle frames moved down 1 pixel so the cat stands on the ground |
+| [Tiny Axolotl](https://pop-shop-packs.itch.io/tiny-axolotl) | Pop Shop Packs | Creator's terms: personal and commercial use, modification allowed, credit appreciated but not required, no redistribution as a standalone asset, no NFTs or generative AI | Axolotl sprite (test level only) | Swimming frames realigned so it doesn't float while it moves |
+| [Rodents (Rat Rework)](https://opengameart.org/content/rodents-rat-rework) | Tuomo Untinen (Reemax) & Jordan Irwin (AntumDeluge) | CC BY 3.0 / CC BY-SA 3.0 ([copies](assets/animals/rodent/)): attribution required | Mouse sprite | Idle frames moved down 1 pixel so the mouse stands on the ground |
+| [Pixel Art Hedgehog](https://dustdfg.itch.io/pixel-art-hedgehog) | dustdfg | CC BY-SA 4.0 ([copy](assets/animals/hedgehog/CC-BY-SA-4.0.txt)): attribution required, modified versions must use the same license | Hedgehog sprite | Added a ball-dash sheet (`hedgehog_dash.png`: curl, roll, uncurl) drawn from the original frames and colours. It stays under CC BY-SA 4.0 |
+| [Animated Pixel Rabbits 32x32](https://last-tick.itch.io/32x32-pixel-bunnies-animated-npc) | Last tick | Creator's terms: free for commercial and non-commercial use, no redistribution or resale as standalone content | Bunny sprite | Some walk and landing frames realigned so the bunny doesn't sink into the ground |
+| [Snail Pack](https://jitsukoan.itch.io/snail-pack) | Jitsu Koan | Creator's terms ([copy](assets/animals/snail/Credits.txt)): free to use and edit, commercial allowed, **credit required to TheRealFusion** | Snail sprite |  |
+| [Free Tiny Hero Sprites (Owlet Monster)](https://free-game-assets.itch.io/free-tiny-hero-sprites-pixel-art) | CraftPix | [CraftPix license](https://craftpix.net/file-licenses/) ([copy](assets/characters/LICENSE.txt)): free for personal and commercial use, modification allowed, no attribution required, no resale or redistribution of the files | Player character |  |
+| [2D Pixel Art Spider Sprites](https://elthen.itch.io/2d-pixel-art-spider-sprites) | Elthen's Pixel Art Shop | Creator's terms: free for commercial and non-commercial projects, credit not required (full terms are in a licensing post on the creator's Patreon) | Spider sprite | Added wall-cling and wall-jump rows made by rotating the original frames; back leg extended 1 pixel in the idle frames; walk frames moved down 1 pixel |
+| [Clock Pixel Art](https://bontt.itch.io/clock-pixel-art) | Bont | Creator's terms: use for anything, **credit required** | Snail time-slow and duration boost clocks | Original hands removed and redrawn as a 12-frame sheet where the hand makes a full loop (`snail_clock_32x32_sheet.png`, `boost_clock_32x32_sheet.png`) |
+| [Wizard Animated](https://tnypixels.itch.io/wizard-animated) | Tnypixels | No license or terms stated on the page | Wizard NPC |  |
+| [Free FX - Pixel Art Effect - FX062](https://nyknck.itch.io/fx062) | NYKNCK | No formal license. In the page comments the creator says it can be used with a link credit | Effects |  |
+| [Free Pixel Portals & Runes](https://miraforge.itch.io/free-pixel-portals-and-runes) | Mira Forge | Mira Forge license ([copy](assets/fx/portals/LICENSE_mira_forge_portals.txt)): personal and commercial use, modification allowed, credit appreciated but not required, no re-sharing as an asset pack | Portals, rune door, rune keys, intro effects | Removed the pink plinth under the arcane portal |
+| [Free Pixel Status Auras & Buffs](https://miraforge.itch.io/free-pixel-status-auras-and-buffs) | Mira Forge | Mira Forge license ([copy](assets/fx/buffs/LICENSE.txt)): personal and commercial use, modification allowed, credit appreciated but not required, no re-sharing as an asset pack | Buff auras |  |
+| [Sprout Lands UI Pack (Basic)](https://cupnooble.itch.io/sprout-lands-ui-pack) | Cup Nooble | Free Basic Pack license ([copy](assets/ui/sprout_lands/read_me.txt)): non-commercial use only, modification allowed, no redistribution or resale even if modified, no NFTs. | Dialogue box, pixel font, buttons, settings menu | Modified `pixel_letters_font.png`, `ui_big_levels_button.png`, `ui_big_back_button.png`, `ui_square_button.png` and `ui_icon_buttons.png`. The retry icon is new, drawn in the pack's style |
+| [Card Game Layout Template](https://guawoo.itch.io/card-game-layout-template) | guawoo | Creator's Terms: You can use these assets in any way except for redistributing, reselling, or claiming them as your own. | Card base | Card fronts recoloured per animal with a unique pattern background for each; full-art level cards (`card_*_full.png`); card backs recoloured to match each card |
+
+### Audio
+
+| Asset | Source | Used for |
+|---|---|---|
+| Game Ball Tap | Mixkit <!-- TODO: link --> | Card hover |
+| Taking Playing Card 3 | oxidvideos <!-- TODO: link --> | Card click, cards flying in the intro |
+| 8-bit lose life | chisper <!-- TODO: link --> | Player death |
+| `za_warudo_time_stop.mp3`, `time_resumes.mp3` | <!-- TODO: source --> | Snail time slow |
+| Background music (`audio/music/idkwbifn/`) | <!-- TODO: artist, album, link, license --> | Level and menu music |
+| Intro sounds (`audio/level/intro/`), dialogue blip | Made by team | Intro cutscene and wizard voice |
+
+# Team Member Contributions
+
+## Team Member 1: Michael Metz ([@M-Metz-01](https://github.com/M-Metz-01))
+
+### Main Role: Animations and Visuals
+
+I was responsible for how the game looks and moves: character animation, visual effects, card art and the title screen.
+
+- **Art direction and assets:** found and chose every visual asset in the game, and picked packs that share a similar pixel-art style and palette so the game looks cohesive (see the [art assets table](#art-assets)).
+- **Character animations:** set up the player and all eight animals with Sprite2D + AnimationPlayer + AnimationTree (idle, walk, jump, land, death), and wrote [animal_animator.gd](scripts/animals/animal_animator.gd) so each animal plays the right animation from its movement.
+- **Sprite work:** made new frames from existing assets, such as the hedgehog's ball dash, the spider's wall cling and wall jump, and the 12-frame snail clock. Also lined up animal sprites so they stand on the ground.
+- **Transformation visuals:** the smoke puff when transforming, buff auras and timer clocks ([scripts/fx/](scripts/fx/)).
+- **Card art:** designed the animal cards (unique backgrounds per animal, recoloured card backs, full-art level cards) and their float, spin and pickup animations.
+- **Levels and menus:** layered parallax backgrounds ([level_background.gd](scripts/level/level_background.gd)), the portal spawn and exit sequences, and the title screen of four season strips showing one scrolling world ([title_show.gd](scripts/ui/title_show.gd), [title_strip.gd](scripts/ui/title_strip.gd)).
+- **Tools:** an [animation tester](tests/animation_tester/) scene so I and the rest of the team could test and preview any asset's animations.
+
+### Sub-Role: Narrative Design
+
+I gave the game its story and used it to teach the player the mechanics.
+
+- **Story:** a wizard summons the player through a portal and gives them animal cards to find their way through the seasonal levels.
+- **Intro cutscene:** the wizard teleports in, opens the portal, summons the player and introduces the rune door, keys and cards ([intro.gd](scripts/intro/intro.gd)).
+- **Dialogue system:** a typewriter dialogue box with a speaker portrait and a voice blip, reusable for any character ([dialogue_box.gd](scripts/ui/dialogue_box.gd), [dialogue_speaker.gd](scripts/ui/dialogue_speaker.gd)).
+- **Wizard triggers:** an area level designers can drop into a level so the wizard appears and explains something ([wizard_trigger.gd](scripts/level/wizard_trigger.gd)). The intro level uses one per animal card as an in-story tutorial.
+
+### Contributions outside of roles
+
+- **Animal transformations:** using a card turns the player into that animal with a smoke puff and back again when the ability ends ([transformation.gd](scripts/player/transformation.gd)).
+- **Ability hotkeys:** a keyboard shortcut for each animal card, toggled with H, as an alternative to clicking cards (`_handle_hotkeys()` in [player.gd](scripts/player/player.gd)).
+- **Level exits:** replaced the end-of-level coins with exit portals ([portal.gd](scripts/level/portal.gd)), and added the rune keys and rune door as a second kind of exit ([rune_key.gd](scripts/level/rune_key.gd), [rune_key_trail.gd](scripts/level/rune_key_trail.gd), [rune_door.gd](scripts/level/rune_door.gd)).
+- **Traps:** arrow shooter, spear, pop-up spike, shuriken, moving shuriken and spike runner traps that level designers can drop into levels ([scripts/level/traps/](scripts/level/traps/)).
+- **Duration boost pickup:** makes the next cat, mouse, snail or spider card last longer ([duration_boost.gd](scripts/level/duration_boost.gd)).
+- **Settings menu and in-game UI:** the settings menu with cheats, hotkeys, mute, fullscreen and a controls list ([settings_overlay.gd](scripts/ui/settings_overlay.gd)), plus the retry and home buttons in levels.
+- **Sound effects:** the intro cutscene sounds and the wizard's voice blip.
+- **Levels:** made level 1, the intro level ([intro_level.tscn](scenes/levels/intro_level.tscn)), level 12 ([MichaelLevel1.tscn](scenes/levels/MichaelLevel1.tscn)) and level 14 ([MichaelLevel2.tscn](scenes/levels/MichaelLevel2.tscn)).
+- **Main menu background:** the title screen background of four season strips showing one scrolling world, with the animals acting out their abilities ([title_background_strips.tscn](scenes/ui/title_background_strips.tscn), [title_show.gd](scripts/ui/title_show.gd), [title_strip.gd](scripts/ui/title_strip.gd)).
+- **Testing:** wrote automated tests for the game's systems. They were removed from main to save space, so the links below point to [the commit that has them](https://github.com/wall-ucd/Wild_Card/tree/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests):
+  - [Level transitions](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/levels/level_transition_test.gd)
+  - [Transformations](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/player/transformation_test.gd)
+  - [Card UI](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/ui/card_ui_test.gd)
+  - [Traps](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/levels/traps_test.gd)
+  - [Rune door](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/levels/rune_door_test.gd)
+  - [Duration boost](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/levels/duration_boost_test.gd)
+  - [Hotkeys](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/player/hotkey_test.gd)
+  - [Intro](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/intro/intro_test.gd)
+  - [Intro skip](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/intro/intro_skip_test.gd)
+  - [Wizard triggers](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/levels/wizard_trigger_test.gd)
+  - [Dialogue](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/ui/dialogue_test.gd)
+  - [Settings](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/ui/settings_test.gd)
+  - The [animation tester](https://github.com/wall-ucd/Wild_Card/tree/main/tests/animation_tester) is still in the final version for previewing animations.
+
+### Joint contributions
+
+- **UI and cards:** SM-GameDev built the in-game UI and the card hand: the [card scene with hover and click effects](https://github.com/wall-ucd/Wild_Card/commit/a475a42893dd967a84d0c8ec84435314219f65cc), [adding](https://github.com/wall-ucd/Wild_Card/commit/69415452549bd32fb4e76ea33062a804e344d34c) and [removing](https://github.com/wall-ucd/Wild_Card/commit/76ba151a5cde23f27e42a7e25bb7209d6cbc58f7) cards, the [effect duration indicators](https://github.com/wall-ucd/Wild_Card/commit/0a3d0a3252a8660de4acb954f844912e239d151c), and the [main menu and level select](https://github.com/wall-ucd/Wild_Card/commit/83f6d5805f6bab8c803510f253ca1dbddcba61f1). I added the art and animations to their cards ([card anims](https://github.com/wall-ucd/Wild_Card/commit/9430f317f732855faa8bd1414d7e9f73df69e76b)).
+- **Abilities and animations:** C28423 made the [player](https://github.com/wall-ucd/Wild_Card/commit/16e853e2030f55b5a5746a510d492b07f25e99db) and the abilities ([3 abilities](https://github.com/wall-ucd/Wild_Card/commit/93d28739d263e90a6f04b5a87ca4a2a2a09c5d7c), [4 abilities](https://github.com/wall-ucd/Wild_Card/commit/9405484564d721834e3ed87baab01f44766f04bb), [shrink](https://github.com/wall-ucd/Wild_Card/commit/d87d4bfa78475ea19a1570c51266f4625ed139da)), and wall-ucd [reworked the dash and glide](https://github.com/wall-ucd/Wild_Card/commit/432121e235286409234f66155d6fa6ce2f4044ed). I made the [animal animations](https://github.com/wall-ucd/Wild_Card/commit/57afd07631dda4cdd859bfcee0491d95dbb2ca63) work with those abilities, timed to each ability's length, and wall-ucd [mapped each animal to its ability](https://github.com/wall-ucd/Wild_Card/commit/2951ef7618b79dcec62b6d592b74c37e04c03e5f) following my design.
+- **Snail slow time:** Matthew Coyle [wrote the slow-time ability](https://github.com/wall-ucd/Wild_Card/commit/cd378774d226e805582bb5252997da031a6400b1), I added the clock that shows how much time is left, and wall-ucd [added its sound effect](https://github.com/wall-ucd/Wild_Card/commit/fd2adb8a36aa524bfa67cff8eac47f56ac06fd23).
+- **Levels and traps:** Chiamin Yeh [built the puzzle campaign levels](https://github.com/wall-ucd/Wild_Card/commit/99ebf0bc242d2adc2bf6255b3ee1bf2bbf8f97bc) and SM-GameDev [made their own levels](https://github.com/wall-ucd/Wild_Card/commit/ba3baadab9ac284b07dc1f3650bb6e2c1ed9fa83). I [found the trap assets](https://github.com/wall-ucd/Wild_Card/commit/9307e95029b3fc928889160506ea8c299968216b) and [made the traps](https://github.com/wall-ucd/Wild_Card/commit/2e7d7c09d79e99c61e21b62bf55c64fe9fbdd505) for them to use, and Chiamin Yeh used them in [the later campaign levels](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d).
+
+### Competency Claims
+
+#### Claim 1: Evaluation and Iteration - Mastered
+
+**GitHub Username:** M-Metz-01  
+**Relevant Game System(s):** Animal cards (level pickups and the hand)
+
+##### Claim
+
+I am claiming Mastered in Evaluation and Iteration for the animal card art. The cards are the player's main source of information: which ability they're picking up and which ones they have. I redesigned them twice, each time in response to a specific problem with how players read them.
+
+##### Technical Approach
+
+A card has to answer one question at a glance: "which animal is this?" That has to work in two places: floating and spinning in the level at half size, and in the hand at the bottom of the screen. Each animal's card is a scene that inherits from a shared base ([level_card_base.tscn](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scenes/cards/level_card_base.tscn), [ui_card_base.tscn](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scenes/cards/ui_card_base.tscn)), so a change to the frame, float or spin applies to every card, and a change to one animal's art stays local to its scene.
+
+##### Development and Iteration
+
+- **Version 1 ([commit](https://github.com/wall-ucd/Wild_Card/commit/9430f317f732855faa8bd1414d7e9f73df69e76b)):** each card showed the animal on a slice of its habitat's level background. Animals from the same season shared a background, so the hedgehog, mouse and bat all had the autumn background, and the cat and snail both had grassland.
+
+  <img width="2428" height="1122" alt="cardsIteration1" src="https://github.com/user-attachments/assets/b07555e7-48fe-40fa-8ad1-291a13df9ec9" />
+
+- **Version 2 ([commit](https://github.com/wall-ucd/Wild_Card/commit/57afd07631dda4cdd859bfcee0491d95dbb2ca63)):** every animal got its own colour and a pattern that hints at its ability, like a clock for the snail and speed lines for the cat ([example](https://github.com/wall-ucd/Wild_Card/blob/57afd07631dda4cdd859bfcee0491d95dbb2ca63/assets/ui/cards/animal_cards/card_snail.png)), plus the ability name in the game's pixel font. Because level cards spin, their backs showed a single colour that didn't match the fronts, so I recoloured each back to match its card.
+
+  <img width="3000" height="1170" alt="cardIteration2" src="https://github.com/user-attachments/assets/1f6e92f2-df01-48b4-a87f-6a905d5c60ab" />
+
+- **Version 3 ([commit](https://github.com/wall-ucd/Wild_Card/commit/2e7d7c09d79e99c61e21b62bf55c64fe9fbdd505)):** level cards became full art: no text, the pattern fills the card and the animal is about 1.5-2× bigger ([example](https://github.com/wall-ucd/Wild_Card/blob/2e7d7c09d79e99c61e21b62bf55c64fe9fbdd505/assets/ui/cards/animal_cards/card_snail_full.png)). The hand cards kept their text, since they're shown larger.
+
+  <img width="2144" height="846" alt="cardIteration3" src="https://github.com/user-attachments/assets/2f83f396-0cf3-4862-a8b9-680966ad7a17" />
+
+##### Testing and Evaluation
+
+These changes came about through my teammates testing and observations. The first iteration was through just my own, but as my teammates tried the abilities they noticed how it was difficult to tell the animals apart and that it was not exactly clear what each card did. From there I created the second version using their comments with unique colors, backgrounds, and text which helped differentiate between them. Then from the same style of testing we noticed that on lower resolutions (also on higher ones but it was much worse on lower ones) the text on the cards was practically unreadable for the ones placed in the level. So from there I removed the text from the level versions and increased the size of the animals in order to make it more apparent what each card was.
+
+One limitation: colour is still a large part of how cards are told apart, so colour-blind players rely mostly on the pattern and the animal's shape.
+
+##### Your Contribution
+
+I made every contribution to this aspect of the project. The cards were done entirely by me (with the exception of the sprites of the animals on them) so I made the choices on the color, positions, and designs for each version.
+
+##### Supporting Evidence
+
+- [Version 1 commit](https://github.com/wall-ucd/Wild_Card/commit/9430f317f732855faa8bd1414d7e9f73df69e76b) - Cards with shared habitat backgrounds.
+- [Version 2 commit](https://github.com/wall-ucd/Wild_Card/commit/57afd07631dda4cdd859bfcee0491d95dbb2ca63) - Unique colour-coded backgrounds and matching card backs.
+- [Version 3 commit](https://github.com/wall-ucd/Wild_Card/commit/2e7d7c09d79e99c61e21b62bf55c64fe9fbdd505) - Full-art level cards.
+
+#### Claim 2: Debugging and Testing - Mastered
+
+**GitHub Username:** M-Metz-01  
+**Relevant Game System(s):** Animations, transformations, level systems
+
+##### Claim
+
+I am claiming Mastered in Debugging and Testing for the animation tester and the automated tests I wrote for the game's systems. Both give repeatable evidence about how something behaves, without having to play through a level to reach it.
+
+##### Technical Approach
+
+- **Animation tester ([tests/animation_tester](https://github.com/wall-ucd/Wild_Card/tree/main/tests/animation_tester)):** a standalone scene where you pick any of the game's assets (the player, each animal and the effects) and any of its animations, and watch it loop. The asset's scripts are switched off, so the player and level code can't affect what you see, and a problem shows up the same way every time.
+- **Automated tests ([in this commit](https://github.com/wall-ucd/Wild_Card/tree/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests)):** scripts that run the real game headless and check the result, for example that a card is used up, that dying resets the rune keys, or that the duration boost only applies to the right animals. There are 12 test files covering transformations, the card UI, traps, the rune door, the duration boost, hotkeys, level transitions, the intro, dialogue and settings.
+
+##### Development and Iteration
+
+- **Sprites floating or sinking:** in the tester, several animals didn't stand on the ground. I watched each animation loop and found the problem was in the sprite sheets (frames drawn a pixel too high or too low), not the code, then fixed those frames.
+- **The bat couldn't glide:** after C28423 [added lower gravity at the top of a jump](https://github.com/wall-ucd/Wild_Card/commit/7f38717cdfadaf5a87bfa6635b1a9e2da41e36f3), the bat's glide stopped working. The new code reset gravity every frame, which overwrote the glide's lower gravity. I traced it to [`_apply_gravity()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L603) and made the jump gravity skip while gliding.
+
+##### Testing and Evaluation
+
+The tests were reliable enough to catch real regressions: after the jump changes in main, the [transformation test](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/player/transformation_test.gd) (bunny during a bat glide) and the [rune door test](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/levels/rune_door_test.gd) started failing, which I recorded in the [changelog](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/docs/changelog.txt). The tests were removed from main to save space, so they don't run on the final version.
+
+##### Your Contribution
+
+I did most of the coding myself here and found all the bugs through my own testing, but the very first versions of the animation tester and some of the tests were created with the assistance of AI. I went back and remade the tests and tester myself at a later date to better suit my needs but the original version was a quick showcase to let my teammates see the assets I was going to use and as such some of the code from the first version remains which was made with the help of AI.
+
+##### Supporting Evidence
+
+- [Animation tester](https://github.com/wall-ucd/Wild_Card/tree/main/tests/animation_tester) - Preview any asset's animations in isolation.
+- [Automated tests](https://github.com/wall-ucd/Wild_Card/tree/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests) - The 12 test files.
+
+#### Claim 3: System Interrelations - Mastered
+
+**GitHub Username:** M-Metz-01  
+**Relevant Game System(s):** Cards, transformations, abilities, buffs, duration boost, death and respawn
+
+##### Claim
+
+I am claiming Mastered in System Interrelations for connecting the card, transformation and ability systems, which were built by different people, and handling what happens when they act on each other.
+
+##### Technical Approach
+
+A card goes through several systems: the hand UI (SM-GameDev), my transformation system, the abilities (C28423, Matthew Coyle, wall-ucd) and the buffs. I made the dependencies explicit:
+
+- **One check for "can this card be used now?":** [`can_use_ability()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L172) is used by both clicking and hotkeys. For example, the frog only works on the ground, the bat only in the air, and a buff can't be restarted while it's running.
+- **Buffs that stack:** abilities used to set speed and jump height directly, so ending one buff could cancel another. [`apply_buff_speeds()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L187) now recalculates speed and jump from every active buff, so the cat, frog and snail can run at the same time.
+- **Duration boost:** [`take_duration_boost()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L292) only applies to the animals with lasting effects (cat, mouse, snail, spider), so it isn't wasted on an instant ability.
+
+##### Development and Iteration
+
+- **Gravity and the glide:** a teammate's lower gravity at the top of a jump reset the bat's glide gravity every frame. I fixed it by having jump gravity skip while gliding ([`_apply_gravity()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L603)).
+- **Death while transformed:** the death animation only exists for the owl, so the player now turns back first and then dies ([`_play_death()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L554)).
+- **Shared keys:** the bunny and bat both use Space in the air, so a quick tap is the bunny and holding it is the bat ([`_handle_hotkeys()`](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd#L509)).
+
+##### Testing and Evaluation
+
+The automated tests checked these interactions directly, such as a bunny double jump during a bat glide, and the duration boost on different animals ([tests](https://github.com/wall-ucd/Wild_Card/tree/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests)). One known limit: transforming into a new animal while a buff is running keeps the old buff going until its own timer ends, which players may not expect.
+
+##### Your Contribution
+
+Most of the code was done by me with some assistance from AI for checking logic, correctness, and ensuring no changes I made had unintended consequences. If something major was broken or changed, I used AI to help isolate what caused it so I could fix it myself.
+
+##### Supporting Evidence
+
+- [transformation.gd](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/transformation.gd) - The transformation system.
+- [player.gd](https://github.com/wall-ucd/Wild_Card/blob/0d56ac22cfdeca38ca538ffa853e250beb74737b/scripts/player/player.gd) - The checks, buffs, boost and reset.
+- [Jump gravity commit](https://github.com/wall-ucd/Wild_Card/commit/7f38717cdfadaf5a87bfa6635b1a9e2da41e36f3) - The change that broke the glide and the fix.
+
+#### Claim 4: Versioning and Team Development - Mastered
+
+**GitHub Username:** M-Metz-01  
+**Relevant Game System(s):** Animations, assets, cards and transformations (my branches and pull requests)
+
+##### Claim
+
+I am claiming Mastered in Versioning and Team Development for how I used Git and our team's pull request process to add a large share of the game's content (assets, animations, cards, transformations, traps and the intro) to a project six people were changing at the same time, without breaking other people's work.
+
+##### Technical Approach
+
+Our team's process was:
+
+- **Communication:** we coordinated on Discord.
+- **Feature branches and pull requests:** nobody committed straight to main. When a piece of work was finished, the person opened a pull request and told our team manager, Ryan Wu, on Discord. He reviewed it and merged it.
+
+I followed this for all of my work. I never committed to main, and opened 10 pull requests from my branches: [#6](https://github.com/wall-ucd/Wild_Card/pull/6) (asset showcase), [#17](https://github.com/wall-ucd/Wild_Card/pull/17) (animation tester and asset reorganisation), [#21](https://github.com/wall-ucd/Wild_Card/pull/21) (animal animations), [#27](https://github.com/wall-ucd/Wild_Card/pull/27) (card animations), and [#37](https://github.com/wall-ucd/Wild_Card/pull/37), [#45](https://github.com/wall-ucd/Wild_Card/pull/45), [#46](https://github.com/wall-ucd/Wild_Card/pull/46), [#52](https://github.com/wall-ucd/Wild_Card/pull/52), [#54](https://github.com/wall-ucd/Wild_Card/pull/54) and [#57](https://github.com/wall-ucd/Wild_Card/pull/57) from my main working branch, `animations-and-assets-3`.
+
+Because my work touched files other people were also changing (the player, the card UI and the levels), I kept a versioned [changelog](https://github.com/wall-ucd/Wild_Card/blob/main/docs/changelog.txt) describing what each version added, where it is, and how to use it, so teammates could pick up new systems like the traps or the wizard triggers without asking me.
+
+##### Development and Iteration
+
+My first large pull request, [#17](https://github.com/wall-ucd/Wild_Card/pull/17), reorganised the assets folder and changed 692 files. Merging it alongside other branches caused conflicts, and Ryan Wu had to [revert a merge](https://github.com/wall-ucd/Wild_Card/commit/9d03b29db89167cec7565590a1733737da99fb48) and [fix the frog, bunny and card pickup scenes](https://github.com/wall-ucd/Wild_Card/commit/a7bc26c37d3d17bb113bde7075eb827815da842a). For my later pull requests, I merged main into my branch before opening them ([770ec00](https://github.com/wall-ucd/Wild_Card/commit/770ec00c130a74a9ac389d6773e5774a3e0a7a11), [9362417](https://github.com/wall-ucd/Wild_Card/commit/9362417383d086851957d54826c1f2e88d905359)), so conflicts were resolved on my branch, where I knew the changes, and not left for the reviewer. My transformation and card work also depended on the system-tools branch (abilities) and the UI branch (card hand), so in [c1f04b9](https://github.com/wall-ucd/Wild_Card/commit/c1f04b914804a31ed68ad9283ec040e7618253bd) I brought both into my branch and reconciled them with my changes, and the pull request merged into main as one working version.
+
+##### Testing and Evaluation
+
+Before each pull request, I ran the game and the automated tests ([in this commit](https://github.com/wall-ucd/Wild_Card/tree/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests)) to check that my changes worked with everything already in main.
+
+Looking back, my biggest weakness was the size of my commits. Some, like "Final version", changed hundreds of files at once, which made them hard to review and to trace. Smaller commits with clearer messages would have made Ryan's reviews easier and the history more useful.
+
+##### Your Contribution
+
+I made the branches, commits and pull requests listed above, and wrote the changelog. Ryan Wu reviewed and merged the pull requests and fixed the conflicts after PR #17. I used Claude (generative AI) for help with Git steps, such as how to update a branch from main and resolve conflicts.
+
+##### Supporting Evidence
+
+- [My pull requests](https://github.com/wall-ucd/Wild_Card/pulls?q=is%3Apr+author%3AM-Metz-01) - All of my pull requests to main.
+- [Changelog](https://github.com/wall-ucd/Wild_Card/blob/main/docs/changelog.txt) - Versioned notes for the team.
+- [Merging main into my branch](https://github.com/wall-ucd/Wild_Card/commit/9362417383d086851957d54826c1f2e88d905359) - Resolving conflicts before the pull request.
+
+- 
+## Team Member 2: [Name] ([@github-username](https://github.com/M-Metz-01))
+
+### Main Role
+
+### Sub-Role 
+
+### Contributions outside of roles
+
+### Joint contributions
+
+### Competency Claims
+
+#### [Competency] - [Level]
+
+#### [Competency] - [Level]
+
+## Team Member 3: [Name] ([@github-username](https://github.com/username))
+
+### Main Role
+
+### Sub-Role
+
+### Contributions outside of roles
+
+### Joint contributions
+
+### Competency Claims
+
+#### [Competency] - [Level]
+
+#### [Competency] - [Level]
+
+## Team Member 4: [Name] ([@github-username](https://github.com/username))
+
+### Main Role
+
+### Sub-Role
+
+### Contributions outside of roles
+
+### Joint contributions
+
+### Competency Claims
+
+#### [Competency] - [Level]
+
+#### [Competency] - [Level]
+
+## Team Member 5: [Name] ([@github-username](https://github.com/username))
+
+### Main Role
+
+### Sub-Role
+
+### Contributions outside of roles
+
+### Joint contributions
+
+### Competency Claims
+
+#### [Competency] - [Level]
+
+#### [Competency] - [Level]
+
+## Team Member 6: [Name] ([@github-username](https://github.com/username))
+
+### Main Role
+
+### Sub-Role
+
+### Contributions outside of roles
+
+### Joint contributions
+
+### Competency Claims
+
+#### [Competency] - [Level]
+
+#### [Competency] - [Level]
+
+
