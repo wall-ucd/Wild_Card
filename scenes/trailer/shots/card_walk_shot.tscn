@@ -1,0 +1,817 @@
+[gd_scene format=4 uid="uid://cy00eiro2xymj"]
+
+[ext_resource type="PackedScene" path="res://scenes/cards/level/bat_level_card.tscn" id="bat_card"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/bunny_level_card.tscn" id="bunny_card"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/cat_level_card.tscn" id="cat_card"]
+[ext_resource type="PackedScene" uid="uid://ctwp2ksn3ueqq" path="res://scenes/cards/level/frog_level_card.tscn" id="frog_card"]
+[ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="ground_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="hedgehog_card"]
+[ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="level_background"]
+[ext_resource type="Texture2D" uid="uid://ctl731g4npuyl" path="res://assets/ui/wild_card.png" id="logo"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/mouse_level_card.tscn" id="mouse_card"]
+[ext_resource type="AudioStream" uid="uid://qq2q8ji2f2ej" path="res://audio/level/pickup.wav" id="pickup_sound"]
+[ext_resource type="Texture2D" uid="uid://dln3perin5xvt" path="res://assets/characters/owlet_monster/sprite_sheets/owlet_monster_sheet.png" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/snail_level_card.tscn" id="snail_card"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/spider_level_card.tscn" id="spider_card"]
+[ext_resource type="Script" uid="uid://b4r8ed78b8irt" path="res://scripts/trailer/card_walk_shot.gd" id="walk_layout"]
+
+[sub_resource type="Animation" id="Reset"]
+resource_name = "RESET"
+length = 0.001
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-12, 512)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cards/FrogCard:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(74.93, 512)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cards/FrogCard:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cards/FrogCard:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cards/CatCard:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(236.67, 512)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Cards/CatCard:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Cards/CatCard:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cards/BunnyCard:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(398.41, 512)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cards/BunnyCard:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cards/BunnyCard:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cards/HedgehogCard:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(560.14, 512)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cards/HedgehogCard:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cards/HedgehogCard:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Cards/MouseCard:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(721.88, 512)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Cards/MouseCard:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Cards/MouseCard:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Cards/SnailCard:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(883.62, 512)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Cards/SnailCard:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Cards/SnailCard:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Cards/BatCard:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1045.35, 512)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Cards/BatCard:modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Cards/BatCard:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Cards/SpiderCard:position")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1207.09, 512)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Cards/SpiderCard:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Cards/SpiderCard:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Walk"]
+resource_name = "shot"
+length = 7.25
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-12, 512), Vector2(1292, 512)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.096667, 0.193333, 0.29, 0.386667, 0.483333, 0.58, 0.676667, 0.773333, 0.87, 0.966667, 1.063333, 1.16, 1.256667, 1.353333, 1.45, 1.546667, 1.643333, 1.74, 1.836667, 1.933333, 2.03, 2.126667, 2.223333, 2.32, 2.416667, 2.513333, 2.61, 2.706667, 2.803333, 2.9, 2.996667, 3.093333, 3.19, 3.286667, 3.383333, 3.48, 3.576667, 3.673333, 3.77, 3.866667, 3.963333, 4.06, 4.156667, 4.253333, 4.35, 4.446667, 4.543333, 4.64, 4.736667, 4.833333, 4.93, 5.026667, 5.123333, 5.22, 5.316667, 5.413333, 5.51, 5.606667, 5.703333, 5.8, 5.896667, 5.993333, 6.09, 6.186667, 6.283333, 6.38, 6.476667, 6.573333, 6.67, 6.766667, 6.863333, 6.96, 7.056667, 7.153333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 8, 9, 10]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cards/FrogCard:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.483333, 0.657333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(74.93, 512), Vector2(74.93, 512), Vector2(74.93, 480)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cards/FrogCard:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.483333, 0.657333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cards/FrogCard:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.657333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cards/CatCard:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.382559, 1.556559),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(236.67, 512), Vector2(236.67, 512), Vector2(236.67, 480)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Cards/CatCard:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.382559, 1.556559),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Cards/CatCard:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.556559),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cards/BunnyCard:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.281783, 2.455783),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(398.41, 512), Vector2(398.41, 512), Vector2(398.41, 480)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cards/BunnyCard:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.281783, 2.455783),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cards/BunnyCard:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.455783),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cards/HedgehogCard:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 3.181008, 3.355008),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(560.14, 512), Vector2(560.14, 512), Vector2(560.14, 480)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cards/HedgehogCard:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 3.181008, 3.355008),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cards/HedgehogCard:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 3.355008),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Cards/MouseCard:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 4.080232, 4.254232),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(721.88, 512), Vector2(721.88, 512), Vector2(721.88, 480)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Cards/MouseCard:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 4.080232, 4.254232),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Cards/MouseCard:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 4.254232),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Cards/SnailCard:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 4.979458, 5.153458),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(883.62, 512), Vector2(883.62, 512), Vector2(883.62, 480)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Cards/SnailCard:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 4.979458, 5.153458),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Cards/SnailCard:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 5.153458),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Cards/BatCard:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 5.878682, 6.052682),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1045.35, 512), Vector2(1045.35, 512), Vector2(1045.35, 480)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Cards/BatCard:modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 5.878682, 6.052682),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Cards/BatCard:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 6.052682),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Cards/SpiderCard:position")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 6.777907, 6.951907),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1207.09, 512), Vector2(1207.09, 512), Vector2(1207.09, 480)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Cards/SpiderCard:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 6.777907, 6.951907),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Cards/SpiderCard:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 6.951907),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/26/type = "method"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("PickupSound")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0.483333, 1.382559, 2.281783, 3.181008, 4.080232, 4.979458, 5.878682, 6.777907),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="WalkLibrary"]
+_data = {
+&"RESET": SubResource("Reset"),
+&"shot": SubResource("Walk")
+}
+
+[node name="CardWalkShot" type="Node2D" unique_id=1085789939]
+texture_filter = 1
+script = ExtResource("walk_layout")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1625942247]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GrasslandBackground" type="SubViewportContainer" parent="." unique_id=191397463]
+texture_filter = 1
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="GrasslandBackground" unique_id=1354516947]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="Background" type="CanvasLayer" parent="GrasslandBackground/Viewport" unique_id=1160614312]
+layer = -10
+
+[node name="Parallax" type="Node2D" parent="GrasslandBackground/Viewport/Background" unique_id=588700242]
+script = ExtResource("level_background")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=2037990288]
+texture_filter = 1
+position = Vector2(0, 576)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD//wAAAAAEAAEAAAD//wEAAAAEAAIAAAD//wIAAAAEAAIAAAD//wMAAAAEAAIAAAD//wQAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAIAAAAEAAIAAAAAAAMAAAAEAAIAAAAAAAQAAAAEAAIAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAABAAIAAAAEAAIAAAABAAMAAAAEAAIAAAABAAQAAAAEAAIAAAACAAAAAAAEAAEAAAACAAEAAAAEAAIAAAACAAIAAAAEAAIAAAACAAMAAAAEAAIAAAACAAQAAAAEAAIAAAADAAAAAAAEAAEAAAADAAEAAAAEAAIAAAADAAIAAAAEAAIAAAADAAMAAAAEAAIAAAADAAQAAAAEAAIAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAIAAAAEAAQAAAAEAAIAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAIAAAAFAAIAAAAEAAIAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAIAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAIAAAAGAAIAAAAEAAIAAAAGAAMAAAAEAAIAAAAGAAQAAAAEAAIAAAAHAAAAAAAEAAEAAAAHAAEAAAAEAAIAAAAHAAIAAAAEAAIAAAAHAAMAAAAEAAIAAAAHAAQAAAAEAAIAAAAIAAAAAAAEAAEAAAAIAAEAAAAEAAIAAAAIAAIAAAAEAAIAAAAIAAMAAAAEAAIAAAAIAAQAAAAEAAIAAAAJAAAAAAAEAAEAAAAJAAEAAAAEAAIAAAAJAAIAAAAEAAIAAAAJAAMAAAAEAAIAAAAJAAQAAAAEAAIAAAAKAAAAAAAEAAEAAAAKAAEAAAAEAAIAAAAKAAIAAAAEAAIAAAAKAAMAAAAEAAIAAAAKAAQAAAAEAAIAAAALAAAAAAAEAAEAAAALAAEAAAAEAAIAAAALAAIAAAAEAAIAAAALAAMAAAAEAAIAAAALAAQAAAAEAAIAAAAMAAAAAAAEAAEAAAAMAAEAAAAEAAIAAAAMAAIAAAAEAAIAAAAMAAMAAAAEAAIAAAAMAAQAAAAEAAIAAAANAAAAAAAEAAEAAAANAAEAAAAEAAIAAAANAAIAAAAEAAIAAAANAAMAAAAEAAIAAAANAAQAAAAEAAIAAAAOAAAAAAAEAAEAAAAOAAEAAAAEAAIAAAAOAAIAAAAEAAIAAAAOAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAAPAAAAAAAEAAEAAAAPAAEAAAAEAAIAAAAPAAIAAAAEAAIAAAAPAAMAAAAEAAIAAAAPAAQAAAAEAAIAAAAQAAAAAAAEAAEAAAAQAAEAAAAEAAIAAAAQAAIAAAAEAAIAAAAQAAMAAAAEAAIAAAAQAAQAAAAEAAIAAAARAAAAAAAEAAEAAAARAAEAAAAEAAIAAAARAAIAAAAEAAIAAAARAAMAAAAEAAIAAAARAAQAAAAEAAIAAAASAAAAAAAEAAEAAAASAAEAAAAEAAIAAAASAAIAAAAEAAIAAAASAAMAAAAEAAIAAAASAAQAAAAEAAIAAAATAAAAAAAEAAEAAAATAAEAAAAEAAIAAAATAAIAAAAEAAIAAAATAAMAAAAEAAIAAAATAAQAAAAEAAIAAAAUAAAAAAAEAAEAAAAUAAEAAAAEAAIAAAAUAAIAAAAEAAIAAAAUAAMAAAAEAAIAAAAUAAQAAAAEAAIAAAAVAAAAAAAEAAEAAAAVAAEAAAAEAAIAAAAVAAIAAAAEAAIAAAAVAAMAAAAEAAIAAAAVAAQAAAAEAAIAAAAWAAAAAAAEAAEAAAAWAAEAAAAEAAIAAAAWAAIAAAAEAAIAAAAWAAMAAAAEAAIAAAAWAAQAAAAEAAIAAAAXAAAAAAAEAAEAAAAXAAEAAAAEAAIAAAAXAAIAAAAEAAIAAAAXAAMAAAAEAAIAAAAXAAQAAAAEAAIAAAAYAAAAAAAEAAEAAAAYAAEAAAAEAAIAAAAYAAIAAAAEAAIAAAAYAAMAAAAEAAIAAAAYAAQAAAAEAAIAAAAZAAAAAAAEAAEAAAAZAAEAAAAEAAIAAAAZAAIAAAAEAAIAAAAZAAMAAAAEAAIAAAAZAAQAAAAEAAIAAAAaAAAAAAAEAAEAAAAaAAEAAAAEAAIAAAAaAAIAAAAEAAIAAAAaAAMAAAAEAAIAAAAaAAQAAAAEAAIAAAAbAAAAAAAEAAEAAAAbAAEAAAAEAAIAAAAbAAIAAAAEAAIAAAAbAAMAAAAEAAIAAAAbAAQAAAAEAAIAAAAcAAAAAAAEAAEAAAAcAAEAAAAEAAIAAAAcAAIAAAAEAAIAAAAcAAMAAAAEAAIAAAAcAAQAAAAEAAIAAAAdAAAAAAAEAAEAAAAdAAEAAAAEAAIAAAAdAAIAAAAEAAIAAAAdAAMAAAAEAAIAAAAdAAQAAAAEAAIAAAAeAAAAAAAEAAEAAAAeAAEAAAAEAAIAAAAeAAIAAAAEAAIAAAAeAAMAAAAEAAIAAAAeAAQAAAAEAAIAAAAfAAAAAAAEAAEAAAAfAAEAAAAEAAIAAAAfAAIAAAAEAAIAAAAfAAMAAAAEAAIAAAAfAAQAAAAEAAIAAAAgAAAAAAAEAAEAAAAgAAEAAAAEAAIAAAAgAAIAAAAEAAIAAAAgAAMAAAAEAAIAAAAgAAQAAAAEAAIAAAAhAAAAAAAEAAEAAAAhAAEAAAAEAAIAAAAhAAIAAAAEAAIAAAAhAAMAAAAEAAIAAAAhAAQAAAAEAAIAAAAiAAAAAAAEAAEAAAAiAAEAAAAEAAIAAAAiAAIAAAAEAAIAAAAiAAMAAAAEAAIAAAAiAAQAAAAEAAIAAAAjAAAAAAAEAAEAAAAjAAEAAAAEAAIAAAAjAAIAAAAEAAIAAAAjAAMAAAAEAAIAAAAjAAQAAAAEAAIAAAAkAAAAAAAEAAEAAAAkAAEAAAAEAAIAAAAkAAIAAAAEAAIAAAAkAAMAAAAEAAIAAAAkAAQAAAAEAAIAAAAlAAAAAAAEAAEAAAAlAAEAAAAEAAIAAAAlAAIAAAAEAAIAAAAlAAMAAAAEAAIAAAAlAAQAAAAEAAIAAAAmAAAAAAAEAAEAAAAmAAEAAAAEAAIAAAAmAAIAAAAEAAIAAAAmAAMAAAAEAAIAAAAmAAQAAAAEAAIAAAAnAAAAAAAEAAEAAAAnAAEAAAAEAAIAAAAnAAIAAAAEAAIAAAAnAAMAAAAEAAIAAAAnAAQAAAAEAAIAAAAoAAAAAAAEAAEAAAAoAAEAAAAEAAIAAAAoAAIAAAAEAAIAAAAoAAMAAAAEAAIAAAAoAAQAAAAEAAIAAAApAAEAAAAEAAIAAAAqAAEAAAAEAAIAAAArAAEAAAAEAAIAAAArAAIAAAAEAAIAAAArAAMAAAAEAAIAAAAqAAQAAAAEAAIAAAApAAQAAAAEAAIAAAApAAMAAAAEAAIAAAApAAIAAAAEAAIAAAAqAAIAAAAEAAIAAAAqAAMAAAAEAAIAAAArAAQAAAAEAAIAAAApAAAAAAAEAAEAAAAqAAAAAAAEAAEAAAArAAAAAAAEAAEAAAD+/wAAAAAEAAEAAAD9/wAAAAAEAAEAAAD8/wAAAAAEAAEAAAD8/wEAAAAEAAIAAAD8/wIAAAAEAAIAAAD8/wMAAAAEAAIAAAD8/wQAAAAEAAIAAAD9/wQAAAAEAAIAAAD+/wQAAAAEAAIAAAD+/wMAAAAEAAIAAAD+/wIAAAAEAAIAAAD+/wEAAAAEAAIAAAD9/wEAAAAEAAIAAAD9/wIAAAAEAAIAAAD9/wMAAAAEAAIAAAA=")
+tile_set = ExtResource("ground_tileset")
+collision_enabled = false
+navigation_enabled = false
+
+[node name="WildCardLogo" type="Sprite2D" parent="." unique_id=179660688]
+position = Vector2(640, 190)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("logo")
+
+[node name="Cards" type="Node2D" parent="." unique_id=1751298942]
+
+[node name="FrogCard" parent="Cards" unique_id=1748270619 instance=ExtResource("frog_card")]
+position = Vector2(74.93, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CatCard" parent="Cards" unique_id=630075591 instance=ExtResource("cat_card")]
+position = Vector2(236.67, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="BunnyCard" parent="Cards" unique_id=1725475202 instance=ExtResource("bunny_card")]
+position = Vector2(398.41, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="HedgehogCard" parent="Cards" unique_id=1272220534 instance=ExtResource("hedgehog_card")]
+position = Vector2(560.14, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="MouseCard" parent="Cards" unique_id=1074857385 instance=ExtResource("mouse_card")]
+position = Vector2(721.88, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="SnailCard" parent="Cards" unique_id=746459254 instance=ExtResource("snail_card")]
+position = Vector2(883.62, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="BatCard" parent="Cards" unique_id=1025427352 instance=ExtResource("bat_card")]
+position = Vector2(1045.35, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="SpiderCard" parent="Cards" unique_id=767961932 instance=ExtResource("spider_card")]
+position = Vector2(1207.09, 512)
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1678391233]
+position = Vector2(-12, 512)
+scale = Vector2(4, 4)
+texture = ExtResource("player")
+hframes = 8
+vframes = 12
+frame = 8
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=378042643]
+stream = ExtResource("pickup_sound")
+volume_db = -20.0
+max_polyphony = 8
+bus = &"Sound Effects"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1069691136]
+libraries/ = SubResource("WalkLibrary")
+autoplay = &"shot"
