@@ -669,21 +669,154 @@ I performed the audit and authored `docs/CODE_REVIEW.md` and commit `3786bea`. A
 
 #### [Competency] - [Level]
 
-## Team Member 5: [Name] ([@github-username](https://github.com/username))
+## Team Member 5: [Rowan Knox] ([@C28423](https://github.com/C28423))
 
-### Main Role
+### Main Role: Movement/Physics
 
-### Sub-Role
+I was responsible for developing most of the abilities used in the game.  
+  
+Player - Set up the player character script, and integrate all the abilities with it.  
+  
+Basic Movement - Horizontal movement and jumping, making sure the sprite flipped correctly, implemented quality of life features (Coyote time, jump buffering, dynamic gravity during jumps)  
+  
+Input - Implemented hotkeys for/during development  
+  
+Planning - Maintained a list of potential abilities and iterated on it  
+  
+Ability implementation - made 8 abilities (7 made it to game)  
+
+### Sub-Role: Game Feel
+
+Revision - Tested each ability and made changes according to feel, functionality, and integration with the game as a whole   
+  
+Ex. - Speed from speed boost, dash length, jump height, basic movement speed, wall jump horizontal distance   
+  
 
 ### Contributions outside of roles
 
+Made some modifications to death/respawn handling.
+
 ### Joint contributions
+
+Quality of life features that I implemented recommended by Michael Metz.
+
+### My Contributions/outside code declaration
+
+I used the design pattern from project one, and used some of the code from character.gd, player.gd and command.gd, as well as file naming conventions. When I was uncertain about how to implement something I referenced godot documentation and forums.  
 
 ### Competency Claims
 
-#### [Competency] - [Level]
+Claim 1: Interaction Design - Mastered   
+  
+Problem - The ability system  
+	The game relies on abilities the player can collect and expend via cards to complete the level. In order to implement this, there needed to be a structured system to manage and activate abilities.  
+   
+Contribution - I designed and implemented 8 abilities, 7 of which were used in the game.   
 
-#### [Competency] - [Level]
+This started from a planning phase, which included a starting list of potential abilities proposed by the group, separated into categories:  
+  
+Single use effects  
+double jump  
+glide  
+shrink  
+wall cling  
+  
+Extended effects  
+jump boost  
+speed boost  
+  
+The final version modified the jump boost into a high jump ability, and the wall cling was changed to an extended effect enabling wall jump. Glide and shrink were also made to last longer rather than being an on/off or brief event. Dash was added. Other than that implementation went as initially planned.  
+
+My goal with the abilities were to have a variety of ways to navigate the world, with some intentional overlap between them to create player options. For example, high jump and double jump can both be used to accomplish the same jumps in some circumstances, but one might be harder or easier than the other.  
+  
+Evidence: The ability and player scripts. These show all the different implementations of the controls. The content I believe falls under interaction design because it dictates how the player interacts with the levels. The scope and complexity I believe falls under mastery.  
+  
+Player script:  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd  
+
+Ability scripts:  
+https://github.com/wall-ucd/Wild_Card/tree/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/commands  
+
+Input binding for all the abilities I did:
+https://github.com/wall-ucd/Wild_Card/blob/a7a8a370011449dd3b973c626d3778bce7062084/scripts/player/player.gd#L480-L487  
+
+PRs making & changing these scripts:  
+https://github.com/wall-ucd/Wild_Card/commits?author=C28423  
+  
+#### Claim 2: Game Systems - Mastered  
+  
+Problem - The ability system  
+	For the ability system to work, there was a lot of maintaining and changing the state of the player character.  
+  
+Contribution - I implemented the time duration functionality for all the abilities I created, and most of the other code for them.    
+
+A lot of the abilities need to be activated and then wear off after a certain amount of time. I had a lot of timer variables that I would subtract delta from if the ability was active, which was a fast and reliable way to implement this if not the most elegant. There are also a lot of variables changed by the command scripts to indicate ability activation.
+  
+Evidence: The ability and player scripts again. Player state was managed from the player script so that would be the primary evidence. I believe the content falls under game systems because it manages player states, relationships between abilities, and the overall process used to play the game.  
+  
+Player script:  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd  
+  
+Ability scripts:  
+https://github.com/wall-ucd/Wild_Card/tree/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/commands  
+
+PRs making & changing these scripts:  
+https://github.com/wall-ucd/Wild_Card/commits?author=C28423  
+
+#### Claim 3: Versioning and Team Development - Mastery  
+  
+Problem - Making the game as part of a team where people are modifying conflicting things.  
+  
+Contribution - Used git. I developed a few abilities at a time and made a pull request from a separate "player [branch number]" branch with the changes. Our established process was to work on our own branch then merge when weekly or other significant progress was made.  
+  
+Evidence: My pull requests, which show my sectioned progress.  
+  
+https://github.com/wall-ucd/Wild_Card/commits?author=C28423  
+  
+#### Claim 4: System Interrelations - Developed  
+  
+Problem - One ability needed to interact with level elements.  
+  
+Contribution - Worked to integrate ability with course design.  
+  
+Evidence: When the shrink ability wears off in a section where the full-sized player does not fit, the player dies. This is implemented through a “shrink death zone.” The integration of this zone with the shrinking ability I think falls under systems interrelations.  
+
+PR that implemented this: https://github.com/wall-ucd/Wild_Card/commit/d87d4bfa78475ea19a1570c51266f4625ed139da  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scenes/shrink_death_zone.tscn  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L166-L170  
+  
+#### Claim 5: Code Standards and Review - Developed  
+  
+Problem - Producing readable code  
+  
+Contribution - In the course of the project I wrote code that other people later modified, integrated with other systems, or otherwise interacted with. I left comments during development to make functions or certain sections more legible to others who would interact with it when I thought it would help.  
+  
+Evidence: Player script, which has a few remaining comments from me and whose general structure hopefully demonstrates some level of code standards.  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L35  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L608  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L82  
+  
+#### Claim 6: Evaluation and Iteration - Developed  
+  
+Problem - Abilities needed modifications based on feedback.  
+  
+Contribution - Made changes to ability and movement function based on team feedback and reported player feedback.  
+  
+Evidence: One example of changes made were adding coyote time and dynamic gravity to assist with making jumps easier, since that was reported as a challenge during playtesting. This provides a new iteration of the movement system based on a playtesting evaluation.  
+
+PR that implemented this: https://github.com/wall-ucd/Wild_Card/commit/7f38717cdfadaf5a87bfa6635b1a9e2da41e36f3  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L608-L614
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L83-L84  
+  
+https://github.com/wall-ucd/Wild_Card/blob/2ce21f7461182039f894bb43fd5e34a5cec07b29/scripts/player/player.gd#L389-L400  
+
 
 ## Team Member 6: [Sean McCarty] ([@SM-GameDev](https://github.com/SM-GameDev))
 
