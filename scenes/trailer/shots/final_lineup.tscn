@@ -1,0 +1,215 @@
+[gd_scene format=4 uid="uid://dofx1ojsfcmo4"]
+
+[ext_resource type="Texture2D" uid="uid://hqbne15k0muw" path="res://assets/animals/bat/sprite_sheets/bat_purple_flying.png" id="bat"]
+[ext_resource type="Texture2D" uid="uid://c7vnwwvwlam1n" path="res://assets/animals/bunny/sprite_sheets/bunny_1_16x16_animation.png" id="bunny"]
+[ext_resource type="Texture2D" uid="uid://cysj6p6w13gb6" path="res://assets/animals/cat/sprite_sheets/tiny_cat_spritesheet_orange_00.png" id="cat"]
+[ext_resource type="Texture2D" uid="uid://dwevv2perxbmk" path="res://assets/animals/frog/sprite_sheets/frog_green_spritesheet.png" id="frog"]
+[ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="ground_tileset"]
+[ext_resource type="Texture2D" uid="uid://cc7a51nnsm4nn" path="res://assets/animals/hedgehog/sprite_sheets/hedgehog.png" id="hedgehog"]
+[ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="level_background"]
+[ext_resource type="Texture2D" uid="uid://ctl731g4npuyl" path="res://assets/ui/wild_card.png" id="logo"]
+[ext_resource type="Texture2D" uid="uid://c0ft38n7tk8gu" path="res://assets/animals/rodent/sprite_sheets/mouse.png" id="mouse"]
+[ext_resource type="Texture2D" uid="uid://dln3perin5xvt" path="res://assets/characters/owlet_monster/sprite_sheets/owlet_monster_sheet.png" id="owlet"]
+[ext_resource type="Texture2D" uid="uid://ux4xb8vm8h2r" path="res://assets/animals/snail/sprite_sheets/jitsu_snail_small.png" id="snail"]
+[ext_resource type="Texture2D" uid="uid://2j5ncddum8n8" path="res://assets/animals/spider/sprite_sheets/spider_sprite_sheet.png" id="spider"]
+[ext_resource type="Script" uid="uid://b4r8ed78b8irt" path="res://scripts/trailer/card_walk_shot.gd" id="walk_layout"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hedgehog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8, 3.2, 3.6, 4, 4.4, 4.8, 5.2, 5.6, 6, 6.4, 6.8, 7.2, 7.6, 8, 8.4, 8.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spider:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625, 3.75, 3.875, 4, 4.125, 4.25, 4.375, 4.5, 4.625, 4.75, 4.875, 5, 5.125, 5.25, 5.375, 5.5, 5.625, 5.75, 5.875, 6, 6.125, 6.25, 6.375, 6.5, 6.625, 6.75, 6.875, 7, 7.125, 7.25, 7.375, 7.5, 7.625, 7.75, 7.875, 8, 8.125, 8.25, 8.375, 8.5, 8.625, 8.75, 8.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Owlet:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.4, 2.55, 2.7, 2.85, 3, 3.15, 3.3, 3.45, 3.6, 3.75, 3.9, 4.05, 4.2, 4.35, 4.5, 4.65, 4.8, 4.95, 5.1, 5.25, 5.4, 5.55, 5.7, 5.85, 6, 6.15, 6.3, 6.45, 6.6, 6.75, 6.9, 7.05, 7.2, 7.35, 7.5, 7.65, 7.8, 7.95, 8.1, 8.25, 8.4, 8.55, 8.7, 8.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bunny:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25, 2.4, 2.55, 2.7, 2.85, 3, 3.15, 3.3, 3.45, 3.6, 3.75, 3.9, 4.05, 4.2, 4.35, 4.5, 4.65, 4.8, 4.95, 5.1, 5.25, 5.4, 5.55, 5.7, 5.85, 6, 6.15, 6.3, 6.45, 6.6, 6.75, 6.9, 7.05, 7.2, 7.35, 7.5, 7.65, 7.8, 7.95, 8.1, 8.25, 8.4, 8.55, 8.7, 8.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [209, 210, 211, 212, 213, 214, 215, 216, 217, 209, 210, 211, 212, 213, 214, 215, 216, 217, 209, 210, 211, 212, 213, 214, 215, 216, 217, 209, 210, 211, 212, 213, 214, 215, 216, 217, 209, 210, 211, 212, 213, 214, 215, 216, 217, 209, 210, 211, 212, 213, 214, 215, 216, 217, 209, 210, 211, 212, 213, 214]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Frog:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.75, 6, 6.25, 6.5, 6.75, 7, 7.25, 7.5, 7.75, 8, 8.25, 8.5, 8.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34, 32, 33, 34]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bat:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_idle"]
+_data = {
+&"idle": SubResource("Animation_idle")
+}
+
+[node name="FinalLineup" type="Node2D" unique_id=1044226547]
+texture_filter = 1
+script = ExtResource("walk_layout")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=125972388]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GrasslandBackground" type="SubViewportContainer" parent="." unique_id=1042079916]
+texture_filter = 1
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="GrasslandBackground" unique_id=1687065862]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="Background" type="CanvasLayer" parent="GrasslandBackground/Viewport" unique_id=1260634221]
+layer = -10
+
+[node name="Parallax" type="Node2D" parent="GrasslandBackground/Viewport/Background" unique_id=1811361123]
+script = ExtResource("level_background")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=733565139]
+texture_filter = 1
+position = Vector2(0, 576)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD//wAAAAAEAAEAAAD//wEAAAAEAAIAAAD//wIAAAAEAAIAAAD//wMAAAAEAAIAAAD//wQAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAIAAAAEAAIAAAAAAAMAAAAEAAIAAAAAAAQAAAAEAAIAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAABAAIAAAAEAAIAAAABAAMAAAAEAAIAAAABAAQAAAAEAAIAAAACAAAAAAAEAAEAAAACAAEAAAAEAAIAAAACAAIAAAAEAAIAAAACAAMAAAAEAAIAAAACAAQAAAAEAAIAAAADAAAAAAAEAAEAAAADAAEAAAAEAAIAAAADAAIAAAAEAAIAAAADAAMAAAAEAAIAAAADAAQAAAAEAAIAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAIAAAAEAAQAAAAEAAIAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAIAAAAFAAIAAAAEAAIAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAIAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAIAAAAGAAIAAAAEAAIAAAAGAAMAAAAEAAIAAAAGAAQAAAAEAAIAAAAHAAAAAAAEAAEAAAAHAAEAAAAEAAIAAAAHAAIAAAAEAAIAAAAHAAMAAAAEAAIAAAAHAAQAAAAEAAIAAAAIAAAAAAAEAAEAAAAIAAEAAAAEAAIAAAAIAAIAAAAEAAIAAAAIAAMAAAAEAAIAAAAIAAQAAAAEAAIAAAAJAAAAAAAEAAEAAAAJAAEAAAAEAAIAAAAJAAIAAAAEAAIAAAAJAAMAAAAEAAIAAAAJAAQAAAAEAAIAAAAKAAAAAAAEAAEAAAAKAAEAAAAEAAIAAAAKAAIAAAAEAAIAAAAKAAMAAAAEAAIAAAAKAAQAAAAEAAIAAAALAAAAAAAEAAEAAAALAAEAAAAEAAIAAAALAAIAAAAEAAIAAAALAAMAAAAEAAIAAAALAAQAAAAEAAIAAAAMAAAAAAAEAAEAAAAMAAEAAAAEAAIAAAAMAAIAAAAEAAIAAAAMAAMAAAAEAAIAAAAMAAQAAAAEAAIAAAANAAAAAAAEAAEAAAANAAEAAAAEAAIAAAANAAIAAAAEAAIAAAANAAMAAAAEAAIAAAANAAQAAAAEAAIAAAAOAAAAAAAEAAEAAAAOAAEAAAAEAAIAAAAOAAIAAAAEAAIAAAAOAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAAPAAAAAAAEAAEAAAAPAAEAAAAEAAIAAAAPAAIAAAAEAAIAAAAPAAMAAAAEAAIAAAAPAAQAAAAEAAIAAAAQAAAAAAAEAAEAAAAQAAEAAAAEAAIAAAAQAAIAAAAEAAIAAAAQAAMAAAAEAAIAAAAQAAQAAAAEAAIAAAARAAAAAAAEAAEAAAARAAEAAAAEAAIAAAARAAIAAAAEAAIAAAARAAMAAAAEAAIAAAARAAQAAAAEAAIAAAASAAAAAAAEAAEAAAASAAEAAAAEAAIAAAASAAIAAAAEAAIAAAASAAMAAAAEAAIAAAASAAQAAAAEAAIAAAATAAAAAAAEAAEAAAATAAEAAAAEAAIAAAATAAIAAAAEAAIAAAATAAMAAAAEAAIAAAATAAQAAAAEAAIAAAAUAAAAAAAEAAEAAAAUAAEAAAAEAAIAAAAUAAIAAAAEAAIAAAAUAAMAAAAEAAIAAAAUAAQAAAAEAAIAAAAVAAAAAAAEAAEAAAAVAAEAAAAEAAIAAAAVAAIAAAAEAAIAAAAVAAMAAAAEAAIAAAAVAAQAAAAEAAIAAAAWAAAAAAAEAAEAAAAWAAEAAAAEAAIAAAAWAAIAAAAEAAIAAAAWAAMAAAAEAAIAAAAWAAQAAAAEAAIAAAAXAAAAAAAEAAEAAAAXAAEAAAAEAAIAAAAXAAIAAAAEAAIAAAAXAAMAAAAEAAIAAAAXAAQAAAAEAAIAAAAYAAAAAAAEAAEAAAAYAAEAAAAEAAIAAAAYAAIAAAAEAAIAAAAYAAMAAAAEAAIAAAAYAAQAAAAEAAIAAAAZAAAAAAAEAAEAAAAZAAEAAAAEAAIAAAAZAAIAAAAEAAIAAAAZAAMAAAAEAAIAAAAZAAQAAAAEAAIAAAAaAAAAAAAEAAEAAAAaAAEAAAAEAAIAAAAaAAIAAAAEAAIAAAAaAAMAAAAEAAIAAAAaAAQAAAAEAAIAAAAbAAAAAAAEAAEAAAAbAAEAAAAEAAIAAAAbAAIAAAAEAAIAAAAbAAMAAAAEAAIAAAAbAAQAAAAEAAIAAAAcAAAAAAAEAAEAAAAcAAEAAAAEAAIAAAAcAAIAAAAEAAIAAAAcAAMAAAAEAAIAAAAcAAQAAAAEAAIAAAAdAAAAAAAEAAEAAAAdAAEAAAAEAAIAAAAdAAIAAAAEAAIAAAAdAAMAAAAEAAIAAAAdAAQAAAAEAAIAAAAeAAAAAAAEAAEAAAAeAAEAAAAEAAIAAAAeAAIAAAAEAAIAAAAeAAMAAAAEAAIAAAAeAAQAAAAEAAIAAAAfAAAAAAAEAAEAAAAfAAEAAAAEAAIAAAAfAAIAAAAEAAIAAAAfAAMAAAAEAAIAAAAfAAQAAAAEAAIAAAAgAAAAAAAEAAEAAAAgAAEAAAAEAAIAAAAgAAIAAAAEAAIAAAAgAAMAAAAEAAIAAAAgAAQAAAAEAAIAAAAhAAAAAAAEAAEAAAAhAAEAAAAEAAIAAAAhAAIAAAAEAAIAAAAhAAMAAAAEAAIAAAAhAAQAAAAEAAIAAAAiAAAAAAAEAAEAAAAiAAEAAAAEAAIAAAAiAAIAAAAEAAIAAAAiAAMAAAAEAAIAAAAiAAQAAAAEAAIAAAAjAAAAAAAEAAEAAAAjAAEAAAAEAAIAAAAjAAIAAAAEAAIAAAAjAAMAAAAEAAIAAAAjAAQAAAAEAAIAAAAkAAAAAAAEAAEAAAAkAAEAAAAEAAIAAAAkAAIAAAAEAAIAAAAkAAMAAAAEAAIAAAAkAAQAAAAEAAIAAAAlAAAAAAAEAAEAAAAlAAEAAAAEAAIAAAAlAAIAAAAEAAIAAAAlAAMAAAAEAAIAAAAlAAQAAAAEAAIAAAAmAAAAAAAEAAEAAAAmAAEAAAAEAAIAAAAmAAIAAAAEAAIAAAAmAAMAAAAEAAIAAAAmAAQAAAAEAAIAAAAnAAAAAAAEAAEAAAAnAAEAAAAEAAIAAAAnAAIAAAAEAAIAAAAnAAMAAAAEAAIAAAAnAAQAAAAEAAIAAAAoAAAAAAAEAAEAAAAoAAEAAAAEAAIAAAAoAAIAAAAEAAIAAAAoAAMAAAAEAAIAAAAoAAQAAAAEAAIAAAApAAAAAAAEAAEAAAApAAEAAAAEAAIAAAApAAIAAAAEAAIAAAApAAMAAAAEAAIAAAApAAQAAAAEAAIAAAAqAAAAAAAEAAEAAAAqAAEAAAAEAAIAAAAqAAIAAAAEAAIAAAAqAAMAAAAEAAIAAAAqAAQAAAAEAAIAAAArAAAAAAAEAAEAAAArAAEAAAAEAAIAAAArAAIAAAAEAAIAAAArAAMAAAAEAAIAAAArAAQAAAAEAAIAAAAsAAAAAAAEAAEAAAAsAAEAAAAEAAIAAAAsAAIAAAAEAAIAAAAsAAMAAAAEAAIAAAAsAAQAAAAEAAIAAAAtAAAAAAAEAAEAAAAtAAEAAAAEAAIAAAAtAAIAAAAEAAIAAAAtAAMAAAAEAAIAAAAtAAQAAAAEAAIAAAAuAAAAAAAEAAEAAAAuAAEAAAAEAAIAAAAuAAIAAAAEAAIAAAAuAAMAAAAEAAIAAAAuAAQAAAAEAAIAAAAvAAAAAAAEAAEAAAAvAAEAAAAEAAIAAAAvAAIAAAAEAAIAAAAvAAMAAAAEAAIAAAAvAAQAAAAEAAIAAAAwAAAAAAAEAAEAAAAwAAEAAAAEAAIAAAAwAAIAAAAEAAIAAAAwAAMAAAAEAAIAAAAwAAQAAAAEAAIAAAAxAAAAAAAEAAEAAAAxAAEAAAAEAAIAAAAxAAIAAAAEAAIAAAAxAAMAAAAEAAIAAAAxAAQAAAAEAAIAAAAyAAAAAAAEAAEAAAAyAAEAAAAEAAIAAAAyAAIAAAAEAAIAAAAyAAMAAAAEAAIAAAAyAAQAAAAEAAIAAAAzAAAAAAAEAAEAAAAzAAEAAAAEAAIAAAAzAAIAAAAEAAIAAAAzAAMAAAAEAAIAAAAzAAQAAAAEAAIAAAA0AAAAAAAEAAEAAAA0AAEAAAAEAAIAAAA0AAIAAAAEAAIAAAA0AAMAAAAEAAIAAAA0AAQAAAAEAAIAAAA1AAAAAAAEAAEAAAA1AAEAAAAEAAIAAAA1AAIAAAAEAAIAAAA1AAMAAAAEAAIAAAA1AAQAAAAEAAIAAADz/wAAAAAEAAEAAADz/wEAAAAEAAIAAADz/wIAAAAEAAIAAADz/wMAAAAEAAIAAADz/wQAAAAEAAIAAAD0/wAAAAAEAAEAAAD0/wEAAAAEAAIAAAD0/wIAAAAEAAIAAAD0/wMAAAAEAAIAAAD0/wQAAAAEAAIAAAD1/wAAAAAEAAEAAAD1/wEAAAAEAAIAAAD1/wIAAAAEAAIAAAD1/wMAAAAEAAIAAAD1/wQAAAAEAAIAAAD2/wAAAAAEAAEAAAD2/wEAAAAEAAIAAAD2/wIAAAAEAAIAAAD2/wMAAAAEAAIAAAD2/wQAAAAEAAIAAAD3/wAAAAAEAAEAAAD3/wEAAAAEAAIAAAD3/wIAAAAEAAIAAAD3/wMAAAAEAAIAAAD3/wQAAAAEAAIAAAD4/wAAAAAEAAEAAAD4/wEAAAAEAAIAAAD4/wIAAAAEAAIAAAD4/wMAAAAEAAIAAAD4/wQAAAAEAAIAAAD5/wAAAAAEAAEAAAD5/wEAAAAEAAIAAAD5/wIAAAAEAAIAAAD5/wMAAAAEAAIAAAD5/wQAAAAEAAIAAAD6/wAAAAAEAAEAAAD6/wEAAAAEAAIAAAD6/wIAAAAEAAIAAAD6/wMAAAAEAAIAAAD6/wQAAAAEAAIAAAD7/wAAAAAEAAEAAAD7/wEAAAAEAAIAAAD7/wIAAAAEAAIAAAD7/wMAAAAEAAIAAAD7/wQAAAAEAAIAAAD8/wAAAAAEAAEAAAD8/wEAAAAEAAIAAAD8/wIAAAAEAAIAAAD8/wMAAAAEAAIAAAD8/wQAAAAEAAIAAAD9/wAAAAAEAAEAAAD9/wEAAAAEAAIAAAD9/wIAAAAEAAIAAAD9/wMAAAAEAAIAAAD9/wQAAAAEAAIAAAD+/wAAAAAEAAEAAAD+/wEAAAAEAAIAAAD+/wIAAAAEAAIAAAD+/wMAAAAEAAIAAAD+/wQAAAAEAAIAAAA2AAAAAAAEAAEAAAA2AAEAAAAEAAIAAAA2AAIAAAAEAAIAAAA2AAMAAAAEAAIAAAA2AAQAAAAEAAIAAAA3AAAAAAAEAAEAAAA3AAEAAAAEAAIAAAA3AAIAAAAEAAIAAAA3AAMAAAAEAAIAAAA3AAQAAAAEAAIAAAA4AAAAAAAEAAEAAAA4AAEAAAAEAAIAAAA4AAIAAAAEAAIAAAA4AAMAAAAEAAIAAAA4AAQAAAAEAAIAAAA5AAAAAAAEAAEAAAA5AAEAAAAEAAIAAAA5AAIAAAAEAAIAAAA5AAMAAAAEAAIAAAA5AAQAAAAEAAIAAAA6AAAAAAAEAAEAAAA6AAEAAAAEAAIAAAA6AAIAAAAEAAIAAAA6AAMAAAAEAAIAAAA6AAQAAAAEAAIAAAA7AAAAAAAEAAEAAAA7AAEAAAAEAAIAAAA7AAIAAAAEAAIAAAA7AAMAAAAEAAIAAAA7AAQAAAAEAAIAAAA8AAAAAAAEAAEAAAA8AAEAAAAEAAIAAAA8AAIAAAAEAAIAAAA8AAMAAAAEAAIAAAA8AAQAAAAEAAIAAAA9AAAAAAAEAAEAAAA9AAEAAAAEAAIAAAA9AAIAAAAEAAIAAAA9AAMAAAAEAAIAAAA9AAQAAAAEAAIAAAA+AAAAAAAEAAEAAAA+AAEAAAAEAAIAAAA+AAIAAAAEAAIAAAA+AAMAAAAEAAIAAAA+AAQAAAAEAAIAAADn/wAAAAAEAAEAAADn/wEAAAAEAAIAAADn/wIAAAAEAAIAAADn/wMAAAAEAAIAAADn/wQAAAAEAAIAAADo/wAAAAAEAAEAAADo/wEAAAAEAAIAAADo/wIAAAAEAAIAAADo/wMAAAAEAAIAAADo/wQAAAAEAAIAAADp/wAAAAAEAAEAAADp/wEAAAAEAAIAAADp/wIAAAAEAAIAAADp/wMAAAAEAAIAAADp/wQAAAAEAAIAAADq/wAAAAAEAAEAAADq/wEAAAAEAAIAAADq/wIAAAAEAAIAAADq/wMAAAAEAAIAAADq/wQAAAAEAAIAAADr/wAAAAAEAAEAAADr/wEAAAAEAAIAAADr/wIAAAAEAAIAAADr/wMAAAAEAAIAAADr/wQAAAAEAAIAAADs/wAAAAAEAAEAAADs/wEAAAAEAAIAAADs/wIAAAAEAAIAAADs/wMAAAAEAAIAAADs/wQAAAAEAAIAAADt/wAAAAAEAAEAAADt/wEAAAAEAAIAAADt/wIAAAAEAAIAAADt/wMAAAAEAAIAAADt/wQAAAAEAAIAAADu/wAAAAAEAAEAAADu/wEAAAAEAAIAAADu/wIAAAAEAAIAAADu/wMAAAAEAAIAAADu/wQAAAAEAAIAAADv/wAAAAAEAAEAAADv/wEAAAAEAAIAAADv/wIAAAAEAAIAAADv/wMAAAAEAAIAAADv/wQAAAAEAAIAAADw/wAAAAAEAAEAAADw/wEAAAAEAAIAAADw/wIAAAAEAAIAAADw/wMAAAAEAAIAAADw/wQAAAAEAAIAAADx/wAAAAAEAAEAAADx/wEAAAAEAAIAAADx/wIAAAAEAAIAAADx/wMAAAAEAAIAAADx/wQAAAAEAAIAAADy/wAAAAAEAAEAAADy/wEAAAAEAAIAAADy/wIAAAAEAAIAAADy/wMAAAAEAAIAAADy/wQAAAAEAAIAAAA=")
+tile_set = ExtResource("ground_tileset")
+collision_enabled = false
+navigation_enabled = false
+
+[node name="WildCardLogo" type="Sprite2D" parent="." unique_id=546793632]
+position = Vector2(640, 170)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("logo")
+
+[node name="Mouse" type="Sprite2D" parent="." unique_id=1520071200]
+position = Vector2(115, 496)
+scale = Vector2(5, 5)
+texture = ExtResource("mouse")
+hframes = 3
+vframes = 4
+frame = 4
+
+[node name="Snail" type="Sprite2D" parent="." unique_id=1327763908]
+position = Vector2(247.5, 456)
+scale = Vector2(5, 5)
+texture = ExtResource("snail")
+hframes = 3
+vframes = 4
+frame = 7
+
+[node name="Hedgehog" type="Sprite2D" parent="." unique_id=1737076125]
+position = Vector2(395, 516)
+scale = Vector2(5, 5)
+texture = ExtResource("hedgehog")
+hframes = 6
+vframes = 4
+
+[node name="Spider" type="Sprite2D" parent="." unique_id=1018447448]
+position = Vector2(510, 480)
+scale = Vector2(6, 6)
+texture = ExtResource("spider")
+flip_h = true
+hframes = 9
+vframes = 20
+
+[node name="Owlet" type="Sprite2D" parent="." unique_id=1725472107]
+position = Vector2(660, 448)
+scale = Vector2(8, 8)
+texture = ExtResource("owlet")
+hframes = 8
+vframes = 12
+
+[node name="Cat" type="Sprite2D" parent="." unique_id=142184392]
+position = Vector2(813, 528)
+scale = Vector2(6, 6)
+texture = ExtResource("cat")
+flip_h = true
+hframes = 4
+vframes = 32
+frame = 10
+
+[node name="Bunny" type="Sprite2D" parent="." unique_id=1384588561]
+position = Vector2(970, 526)
+scale = Vector2(5, 5)
+texture = ExtResource("bunny")
+flip_h = true
+hframes = 11
+vframes = 34
+frame = 209
+
+[node name="Frog" type="Sprite2D" parent="." unique_id=422350294]
+position = Vector2(1114, 480)
+scale = Vector2(6, 6)
+texture = ExtResource("frog")
+flip_h = true
+hframes = 16
+vframes = 16
+frame = 32
+
+[node name="Bat" type="Sprite2D" parent="." unique_id=2113301509]
+position = Vector2(915, 382)
+scale = Vector2(5, 5)
+texture = ExtResource("bat")
+hframes = 4
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1879809171]
+libraries/ = SubResource("AnimationLibrary_idle")
+autoplay = &"idle"

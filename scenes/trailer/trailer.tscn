@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://hp4dvkt3hrjk"]
+
+[ext_resource type="Script" uid="uid://c6mc06ifmfgei" path="res://scripts/trailer/trailer.gd" id="1_trailer"]
+[ext_resource type="AudioStream" uid="uid://bue040vsp7nec" path="res://audio/music/trailer/Neon Genesis Evangelion (A Cruel Angel's Thesis) Anime Intro Opening Theme BluRay (Epilepsy Warning).mp3" id="2_jqey8"]
+[ext_resource type="PackedScene" uid="uid://dkd8g4r2k7chn" path="res://scenes/trailer/shots/opening_titles.tscn" id="2_titles"]
+[ext_resource type="PackedScene" uid="uid://cjqohfe47npco" path="res://scenes/trailer/shots/summoning_shot.tscn" id="4_summon"]
+[ext_resource type="PackedScene" uid="uid://cy00eiro2xymj" path="res://scenes/trailer/shots/card_walk_shot.tscn" id="5_walk"]
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Characters/SummoningShot:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Characters/CardWalkShot:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_sequence"]
+resource_name = "sequence"
+length = 67.25
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Characters/SummoningShot:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8.3, 15.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Characters/CardWalkShot:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 16, 23.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sequence"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"sequence": SubResource("Animation_sequence")
+}
+
+[node name="Trailer" type="Node2D" unique_id=562788757]
+texture_filter = 1
+script = ExtResource("1_trailer")
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=1257444464]
+
+[node name="BaseColor" type="ColorRect" parent="Backgrounds" unique_id=983915939]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Characters" type="Node2D" parent="." unique_id=1051496751]
+
+[node name="SummoningShot" parent="Characters" unique_id=1158391920 instance=ExtResource("4_summon")]
+visible = false
+
+[node name="CardWalkShot" parent="Characters" unique_id=460259142 instance=ExtResource("5_walk")]
+visible = false
+
+[node name="MiniLevels" type="SubViewportContainer" parent="Characters" unique_id=1422586169]
+visible = false
+texture_filter = 1
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Viewport" type="SubViewport" parent="Characters/MiniLevels" unique_id=75384114]
+handle_input_locally = false
+audio_listener_enable_2d = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 0
+
+[node name="Cards" type="Node2D" parent="." unique_id=140162889]
+
+[node name="Effects" type="Node2D" parent="." unique_id=292478178]
+
+[node name="Typography" type="Node2D" parent="." unique_id=452966686]
+
+[node name="OpeningTitles" parent="Typography" unique_id=245002327 instance=ExtResource("2_titles")]
+
+[node name="Transitions" type="Node2D" parent="." unique_id=1425927227]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1356059476]
+libraries/ = SubResource("AnimationLibrary_sequence")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2144872465]
+stream = ExtResource("2_jqey8")
+volume_db = -6.0

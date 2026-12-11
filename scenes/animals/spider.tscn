@@ -1,10 +1,53 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/animals/animal_animator.gd" id="0_animator"]
 [ext_resource type="Texture2D" path="res://assets/animals/spider/sprite_sheets/spider_sprite_sheet.png" id="1_sheet"]
 
-[sub_resource type="CircleShape2D" id="TouchShape"]
-radius = 18.0
+[sub_resource type="GDScript" id="GDScript_spider_hitbox"]
+script/source = "extends \"res://scripts/animals/animal_animator.gd\"
+
+const ORIGINAL_HITBOX_META := &\"spider_original_hitbox\"
+var _player_collision: CollisionShape2D
+var _spider_shape: Shape2D
+
+
+func _ready() -> void:
+	super._ready()
+	var body := get_parent() as CharacterBody2D
+	if body == null or not body.has_node(\"Transformation\"):
+		return
+	_player_collision = body.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
+	if _player_collision == null:
+		return
+	var spider_collision := $CollisionShape2D as CollisionShape2D
+	if spider_collision.shape == null:
+		return
+
+	if not _player_collision.has_meta(ORIGINAL_HITBOX_META):
+		_player_collision.set_meta(ORIGINAL_HITBOX_META, {
+			\"shape\": _player_collision.shape,
+			\"position\": _player_collision.position,
+		})
+	_spider_shape = spider_collision.shape.duplicate() as Shape2D
+	_player_collision.shape = _spider_shape
+	_player_collision.position = transform * spider_collision.position
+
+
+func _exit_tree() -> void:
+	if not is_instance_valid(_player_collision):
+		return
+	if _spider_shape == null or not _player_collision.has_meta(ORIGINAL_HITBOX_META):
+		return
+	# Do not overwrite a collision shape installed by a newer form.
+	if _player_collision.shape != _spider_shape:
+		return
+	var original: Dictionary = _player_collision.get_meta(ORIGINAL_HITBOX_META)
+	_player_collision.shape = original[\"shape\"]
+	_player_collision.position = original[\"position\"]
+	_player_collision.remove_meta(ORIGINAL_HITBOX_META)
+"
+
+[sub_resource type="RectangleShape2D" id="TouchShape"]
+size = Vector2(28, 20)
 
 [sub_resource type="Animation" id="spider_anim_idle"]
 resource_name = "idle"
@@ -50,7 +93,7 @@ _data = {
 texture_filter = 1
 monitoring = false
 monitorable = false
-script = ExtResource("0_animator")
+script = SubResource("GDScript_spider_hitbox")
 walkSpeed = 120.0
 facesLeft = true
 hopFrames = Array[int]([20])
@@ -59,7 +102,7 @@ landFrames = Array[int]([24, 25])
 wallFrames = Array[int]([144, 145, 146, 147, 148])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -12)
+position = Vector2(0, -10)
 shape = SubResource("TouchShape")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

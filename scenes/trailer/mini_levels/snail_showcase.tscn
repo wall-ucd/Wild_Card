@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://dn5hqlhm0x451"]
+
+[ext_resource type="PackedScene" uid="uid://bekrrtoql12ck" path="res://scenes/traps/moving_shuriken_trap.tscn" id="10_k8vik"]
+[ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/snail_level_card.tscn" id="card"]
+[ext_resource type="Script" uid="uid://d0dgrutaabkyc" path="res://scripts/trailer/mini_level.gd" id="main"]
+[ext_resource type="PackedScene" uid="uid://chile538motti" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://bucuo42e8ufpb" path="res://scripts/fx/time_slow_effect.gd" id="slow_effect"]
+[ext_resource type="AudioStream" uid="uid://dcvpmk072je4q" path="res://audio/cards/time_resumes.mp3" id="slow_end"]
+[ext_resource type="Shader" uid="uid://dhm2vrhp4pcce" path="res://scripts/fx/time_slow.gdshader" id="slow_shader"]
+[ext_resource type="AudioStream" uid="uid://b1c8xksefa17y" path="res://audio/cards/za_warudo_time_stop.mp3" id="slow_start"]
+[ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="tiles"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_time_slow"]
+shader = ExtResource("slow_shader")
+shader_parameter/progress = 0.0
+shader_parameter/strength = 0.08
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/max_radius = 1.5
+shader_parameter/aberration = 0.425
+shader_parameter/width = 0.04
+shader_parameter/feather = 0.135
+shader_parameter/desaturation = 0.35
+shader_parameter/time_tint = Color(0.95, 0.92, 1, 1)
+
+[node name="SnailShowcase" type="Node2D" unique_id=1601443422]
+texture_filter = 1
+script = ExtResource("main")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1571298408]
+layer = -10
+
+[node name="Parallax" type="Node2D" parent="Background" unique_id=804343662]
+script = ExtResource("background")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1725783586]
+texture_filter = 1
+position = Vector2(0, 576)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD//wAAAAAEAAEAAAD//wEAAAAEAAIAAAD//wIAAAAEAAIAAAD//wMAAAAEAAIAAAD//wQAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAIAAAAEAAIAAAAAAAMAAAAEAAIAAAAAAAQAAAAEAAIAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAABAAIAAAAEAAIAAAABAAMAAAAEAAIAAAABAAQAAAAEAAIAAAACAAAAAAAEAAEAAAACAAEAAAAEAAIAAAACAAIAAAAEAAIAAAACAAMAAAAEAAIAAAACAAQAAAAEAAIAAAADAAAAAAAEAAEAAAADAAEAAAAEAAIAAAADAAIAAAAEAAIAAAADAAMAAAAEAAIAAAADAAQAAAAEAAIAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAIAAAAEAAQAAAAEAAIAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAIAAAAFAAIAAAAEAAIAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAIAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAIAAAAGAAIAAAAEAAIAAAAGAAMAAAAEAAIAAAAGAAQAAAAEAAIAAAAHAAAAAAAEAAEAAAAHAAEAAAAEAAIAAAAHAAIAAAAEAAIAAAAHAAMAAAAEAAIAAAAHAAQAAAAEAAIAAAAIAAAAAAAEAAEAAAAIAAEAAAAEAAIAAAAIAAIAAAAEAAIAAAAIAAMAAAAEAAIAAAAIAAQAAAAEAAIAAAAJAAAAAAAEAAEAAAAJAAEAAAAEAAIAAAAJAAIAAAAEAAIAAAAJAAMAAAAEAAIAAAAJAAQAAAAEAAIAAAAKAAAAAAAEAAEAAAAKAAEAAAAEAAIAAAAKAAIAAAAEAAIAAAAKAAMAAAAEAAIAAAAKAAQAAAAEAAIAAAALAAAAAAAEAAEAAAALAAEAAAAEAAIAAAALAAIAAAAEAAIAAAALAAMAAAAEAAIAAAALAAQAAAAEAAIAAAAMAAAAAAAEAAEAAAAMAAEAAAAEAAIAAAAMAAIAAAAEAAIAAAAMAAMAAAAEAAIAAAAMAAQAAAAEAAIAAAANAAAAAAAEAAEAAAANAAEAAAAEAAIAAAANAAIAAAAEAAIAAAANAAMAAAAEAAIAAAANAAQAAAAEAAIAAAAOAAAAAAAEAAEAAAAOAAEAAAAEAAIAAAAOAAIAAAAEAAIAAAAOAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAAPAAAAAAAEAAEAAAAPAAEAAAAEAAIAAAAPAAIAAAAEAAIAAAAPAAMAAAAEAAIAAAAPAAQAAAAEAAIAAAAQAAAAAAAEAAEAAAAQAAEAAAAEAAIAAAAQAAIAAAAEAAIAAAAQAAMAAAAEAAIAAAAQAAQAAAAEAAIAAAARAAAAAAAEAAEAAAARAAEAAAAEAAIAAAARAAIAAAAEAAIAAAARAAMAAAAEAAIAAAARAAQAAAAEAAIAAAASAAAAAAAEAAEAAAASAAEAAAAEAAIAAAASAAIAAAAEAAIAAAASAAMAAAAEAAIAAAASAAQAAAAEAAIAAAATAAAAAAAEAAEAAAATAAEAAAAEAAIAAAATAAIAAAAEAAIAAAATAAMAAAAEAAIAAAATAAQAAAAEAAIAAAAUAAAAAAAEAAEAAAAUAAEAAAAEAAIAAAAUAAIAAAAEAAIAAAAUAAMAAAAEAAIAAAAUAAQAAAAEAAIAAAAVAAAAAAAEAAEAAAAVAAEAAAAEAAIAAAAVAAIAAAAEAAIAAAAVAAMAAAAEAAIAAAAVAAQAAAAEAAIAAAAWAAAAAAAEAAEAAAAWAAEAAAAEAAIAAAAWAAIAAAAEAAIAAAAWAAMAAAAEAAIAAAAWAAQAAAAEAAIAAAAXAAAAAAAEAAEAAAAXAAEAAAAEAAIAAAAXAAIAAAAEAAIAAAAXAAMAAAAEAAIAAAAXAAQAAAAEAAIAAAAYAAAAAAAEAAEAAAAYAAEAAAAEAAIAAAAYAAIAAAAEAAIAAAAYAAMAAAAEAAIAAAAYAAQAAAAEAAIAAAAZAAAAAAAEAAEAAAAZAAEAAAAEAAIAAAAZAAIAAAAEAAIAAAAZAAMAAAAEAAIAAAAZAAQAAAAEAAIAAAAaAAAAAAAEAAEAAAAaAAEAAAAEAAIAAAAaAAIAAAAEAAIAAAAaAAMAAAAEAAIAAAAaAAQAAAAEAAIAAAAbAAAAAAAEAAEAAAAbAAEAAAAEAAIAAAAbAAIAAAAEAAIAAAAbAAMAAAAEAAIAAAAbAAQAAAAEAAIAAAAcAAAAAAAEAAEAAAAcAAEAAAAEAAIAAAAcAAIAAAAEAAIAAAAcAAMAAAAEAAIAAAAcAAQAAAAEAAIAAAAdAAAAAAAEAAEAAAAdAAEAAAAEAAIAAAAdAAIAAAAEAAIAAAAdAAMAAAAEAAIAAAAdAAQAAAAEAAIAAAAeAAAAAAAEAAEAAAAeAAEAAAAEAAIAAAAeAAIAAAAEAAIAAAAeAAMAAAAEAAIAAAAeAAQAAAAEAAIAAAAfAAAAAAAEAAEAAAAfAAEAAAAEAAIAAAAfAAIAAAAEAAIAAAAfAAMAAAAEAAIAAAAfAAQAAAAEAAIAAAAgAAAAAAAEAAEAAAAgAAEAAAAEAAIAAAAgAAIAAAAEAAIAAAAgAAMAAAAEAAIAAAAgAAQAAAAEAAIAAAAhAAAAAAAEAAEAAAAhAAEAAAAEAAIAAAAhAAIAAAAEAAIAAAAhAAMAAAAEAAIAAAAhAAQAAAAEAAIAAAAiAAAAAAAEAAEAAAAiAAEAAAAEAAIAAAAiAAIAAAAEAAIAAAAiAAMAAAAEAAIAAAAiAAQAAAAEAAIAAAAjAAAAAAAEAAEAAAAjAAEAAAAEAAIAAAAjAAIAAAAEAAIAAAAjAAMAAAAEAAIAAAAjAAQAAAAEAAIAAAAkAAAAAAAEAAEAAAAkAAEAAAAEAAIAAAAkAAIAAAAEAAIAAAAkAAMAAAAEAAIAAAAkAAQAAAAEAAIAAAAlAAAAAAAEAAEAAAAlAAEAAAAEAAIAAAAlAAIAAAAEAAIAAAAlAAMAAAAEAAIAAAAlAAQAAAAEAAIAAAAmAAAAAAAEAAEAAAAmAAEAAAAEAAIAAAAmAAIAAAAEAAIAAAAmAAMAAAAEAAIAAAAmAAQAAAAEAAIAAAAnAAAAAAAEAAEAAAAnAAEAAAAEAAIAAAAnAAIAAAAEAAIAAAAnAAMAAAAEAAIAAAAnAAQAAAAEAAIAAAAoAAAAAAAEAAEAAAAoAAEAAAAEAAIAAAAoAAIAAAAEAAIAAAAoAAMAAAAEAAIAAAAoAAQAAAAEAAIAAAA=")
+tile_set = ExtResource("tiles")
+navigation_enabled = false
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1183777815]
+
+[node name="Decorations" type="Node2D" parent="." unique_id=1278072405]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1498798135]
+position = Vector2(160, 542)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=616370514]
+position = Vector2(640, 360)
+
+[node name="Player" parent="." unique_id=1042836231 instance=ExtResource("player")]
+position = Vector2(160, 542)
+
+[node name="SnailCard" parent="." unique_id=1956185715 instance=ExtResource("card")]
+position = Vector2(320, 543)
+
+[node name="TimeSlowEffect" type="CanvasLayer" parent="." unique_id=696220187]
+script = ExtResource("slow_effect")
+activation_sound = ExtResource("slow_start")
+expiration_sound = ExtResource("slow_end")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="TimeSlowEffect" unique_id=1053787106]
+copy_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="TimeSlowEffect" unique_id=1500633159]
+visible = false
+material = SubResource("ShaderMaterial_time_slow")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sound" type="AudioStreamPlayer" parent="TimeSlowEffect" unique_id=1437354446]
+bus = &"Sound Effects"
+
+[node name="MovingShurikenTrap2" parent="." unique_id=1540627967 instance=ExtResource("10_k8vik")]
+position = Vector2(445, 564)
+speed = 400.0
+pause_time = 0.3
+
+[node name="MovingShurikenTrap3" parent="." unique_id=741210153 instance=ExtResource("10_k8vik")]
+position = Vector2(683, 559)
+speed = 400.0
+pause_time = 0.3
+
+[node name="PointB" parent="MovingShurikenTrap3" index="1" unique_id=870467226]
+position = Vector2(145, 0)
+
+[node name="MovingShurikenTrap4" parent="." unique_id=1585058178 instance=ExtResource("10_k8vik")]
+position = Vector2(1059, 558)
+speed = 400.0
+pause_time = 0.3
+
+[node name="PointB" parent="MovingShurikenTrap4" index="1" unique_id=870467226]
+position = Vector2(-191, 0)
+
+[editable path="MovingShurikenTrap2"]
+[editable path="MovingShurikenTrap3"]
+[editable path="MovingShurikenTrap4"]

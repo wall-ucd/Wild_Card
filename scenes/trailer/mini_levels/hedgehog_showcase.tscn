@@ -1,0 +1,120 @@
+[gd_scene format=4 uid="uid://bfss7743udrtr"]
+
+[ext_resource type="PackedScene" uid="uid://ri8yr71y8xrv" path="res://scenes/spike.tscn" id="6_qvcqe"]
+[ext_resource type="Script" uid="uid://65i5xqv8jq0m" path="res://scripts/level/level_background.gd" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/cards/level/hedgehog_level_card.tscn" id="card"]
+[ext_resource type="Script" uid="uid://d0dgrutaabkyc" path="res://scripts/trailer/mini_level.gd" id="main"]
+[ext_resource type="PackedScene" uid="uid://chile538motti" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="TileSet" uid="uid://cvrxrcw0v6oqd" path="res://assets/environments/tutorial/tutorial_tileset.tres" id="tiles"]
+
+[node name="HedgehogShowcase" type="Node2D" unique_id=1414608543]
+texture_filter = 1
+script = ExtResource("main")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=499965115]
+layer = -10
+
+[node name="Parallax" type="Node2D" parent="Background" unique_id=892779890]
+script = ExtResource("background")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=40662467]
+texture_filter = 1
+position = Vector2(0, 576)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD//wAAAAAEAAEAAAD//wEAAAAEAAIAAAD//wIAAAAEAAIAAAD//wMAAAAEAAIAAAD//wQAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAIAAAAEAAIAAAAAAAMAAAAEAAIAAAAAAAQAAAAEAAIAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAABAAIAAAAEAAIAAAABAAMAAAAEAAIAAAABAAQAAAAEAAIAAAACAAAAAAAEAAEAAAACAAEAAAAEAAIAAAACAAIAAAAEAAIAAAACAAMAAAAEAAIAAAACAAQAAAAEAAIAAAADAAAAAAAEAAEAAAADAAEAAAAEAAIAAAADAAIAAAAEAAIAAAADAAMAAAAEAAIAAAADAAQAAAAEAAIAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAIAAAAEAAQAAAAEAAIAAAAFAAAAAAAEAAEAAAAFAAEAAAAEAAIAAAAFAAIAAAAEAAIAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAIAAAAGAAAAAAAEAAEAAAAGAAEAAAAEAAIAAAAGAAIAAAAEAAIAAAAGAAMAAAAEAAIAAAAGAAQAAAAEAAIAAAAHAAAAAAAEAAEAAAAHAAEAAAAEAAIAAAAHAAIAAAAEAAIAAAAHAAMAAAAEAAIAAAAHAAQAAAAEAAIAAAAIAAAAAAAEAAEAAAAIAAEAAAAEAAIAAAAIAAIAAAAEAAIAAAAIAAMAAAAEAAIAAAAIAAQAAAAEAAIAAAAJAAAAAAAEAAEAAAAJAAEAAAAEAAIAAAAJAAIAAAAEAAIAAAAJAAMAAAAEAAIAAAAJAAQAAAAEAAIAAAAKAAAAAAAEAAEAAAAKAAEAAAAEAAIAAAAKAAIAAAAEAAIAAAAKAAMAAAAEAAIAAAAKAAQAAAAEAAIAAAALAAAAAAAEAAEAAAALAAEAAAAEAAIAAAALAAIAAAAEAAIAAAALAAMAAAAEAAIAAAALAAQAAAAEAAIAAAAMAAAAAAAEAAEAAAAMAAEAAAAEAAIAAAAMAAIAAAAEAAIAAAAMAAMAAAAEAAIAAAAMAAQAAAAEAAIAAAANAAAAAAAEAAEAAAANAAEAAAAEAAIAAAANAAIAAAAEAAIAAAANAAMAAAAEAAIAAAANAAQAAAAEAAIAAAAOAAAAAAAEAAEAAAAOAAEAAAAEAAIAAAAOAAIAAAAEAAIAAAAOAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAAPAAAAAAAEAAEAAAAPAAEAAAAEAAIAAAAPAAIAAAAEAAIAAAAPAAMAAAAEAAIAAAAPAAQAAAAEAAIAAAAQAAAAAAAEAAEAAAAQAAEAAAAEAAIAAAAQAAIAAAAEAAIAAAAQAAMAAAAEAAIAAAAQAAQAAAAEAAIAAAARAAAAAAAEAAEAAAARAAEAAAAEAAIAAAARAAIAAAAEAAIAAAARAAMAAAAEAAIAAAARAAQAAAAEAAIAAAASAAAAAAAEAAEAAAASAAEAAAAEAAIAAAASAAIAAAAEAAIAAAASAAMAAAAEAAIAAAASAAQAAAAEAAIAAAATAAAAAAAEAAEAAAATAAEAAAAEAAIAAAATAAIAAAAEAAIAAAATAAMAAAAEAAIAAAATAAQAAAAEAAIAAAAUAAAAAAAEAAEAAAAUAAEAAAAEAAIAAAAUAAIAAAAEAAIAAAAUAAMAAAAEAAIAAAAUAAQAAAAEAAIAAAAVAAAAAAAEAAEAAAAVAAEAAAAEAAIAAAAVAAIAAAAEAAIAAAAVAAMAAAAEAAIAAAAVAAQAAAAEAAIAAAAWAAAAAAAEAAEAAAAWAAEAAAAEAAIAAAAWAAIAAAAEAAIAAAAWAAMAAAAEAAIAAAAWAAQAAAAEAAIAAAAXAAAAAAAEAAEAAAAXAAEAAAAEAAIAAAAXAAIAAAAEAAIAAAAXAAMAAAAEAAIAAAAXAAQAAAAEAAIAAAAYAAAAAAAEAAEAAAAYAAEAAAAEAAIAAAAYAAIAAAAEAAIAAAAYAAMAAAAEAAIAAAAYAAQAAAAEAAIAAAAZAAAAAAAEAAEAAAAZAAEAAAAEAAIAAAAZAAIAAAAEAAIAAAAZAAMAAAAEAAIAAAAZAAQAAAAEAAIAAAAaAAAAAAAEAAEAAAAaAAEAAAAEAAIAAAAaAAIAAAAEAAIAAAAaAAMAAAAEAAIAAAAaAAQAAAAEAAIAAAAbAAAAAAAEAAEAAAAbAAEAAAAEAAIAAAAbAAIAAAAEAAIAAAAbAAMAAAAEAAIAAAAbAAQAAAAEAAIAAAAcAAAAAAAEAAEAAAAcAAEAAAAEAAIAAAAcAAIAAAAEAAIAAAAcAAMAAAAEAAIAAAAcAAQAAAAEAAIAAAAdAAAAAAAEAAEAAAAdAAEAAAAEAAIAAAAdAAIAAAAEAAIAAAAdAAMAAAAEAAIAAAAdAAQAAAAEAAIAAAAeAAAAAAAEAAEAAAAeAAEAAAAEAAIAAAAeAAIAAAAEAAIAAAAeAAMAAAAEAAIAAAAeAAQAAAAEAAIAAAAfAAAAAAAEAAEAAAAfAAEAAAAEAAIAAAAfAAIAAAAEAAIAAAAfAAMAAAAEAAIAAAAfAAQAAAAEAAIAAAAgAAAAAAAEAAEAAAAgAAEAAAAEAAIAAAAgAAIAAAAEAAIAAAAgAAMAAAAEAAIAAAAgAAQAAAAEAAIAAAAhAAAAAAAEAAEAAAAhAAEAAAAEAAIAAAAhAAIAAAAEAAIAAAAhAAMAAAAEAAIAAAAhAAQAAAAEAAIAAAAiAAAAAAAEAAEAAAAiAAEAAAAEAAIAAAAiAAIAAAAEAAIAAAAiAAMAAAAEAAIAAAAiAAQAAAAEAAIAAAAjAAAAAAAEAAEAAAAjAAEAAAAEAAIAAAAjAAIAAAAEAAIAAAAjAAMAAAAEAAIAAAAjAAQAAAAEAAIAAAAkAAAAAAAEAAEAAAAkAAEAAAAEAAIAAAAkAAIAAAAEAAIAAAAkAAMAAAAEAAIAAAAkAAQAAAAEAAIAAAAlAAAAAAAEAAEAAAAlAAEAAAAEAAIAAAAlAAIAAAAEAAIAAAAlAAMAAAAEAAIAAAAlAAQAAAAEAAIAAAAmAAAAAAAEAAEAAAAmAAEAAAAEAAIAAAAmAAIAAAAEAAIAAAAmAAMAAAAEAAIAAAAmAAQAAAAEAAIAAAAnAAAAAAAEAAEAAAAnAAEAAAAEAAIAAAAnAAIAAAAEAAIAAAAnAAMAAAAEAAIAAAAnAAQAAAAEAAIAAAAoAAAAAAAEAAEAAAAoAAEAAAAEAAIAAAAoAAIAAAAEAAIAAAAoAAMAAAAEAAIAAAAoAAQAAAAEAAIAAAABAAcAAAAEAAEAAAABAAgAAAAEAAYAAAA=")
+tile_set = ExtResource("tiles")
+navigation_enabled = false
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1498940065]
+
+[node name="Decorations" type="Node2D" parent="." unique_id=1543935240]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1797120299]
+position = Vector2(160, 542)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1378127476]
+position = Vector2(640, 360)
+
+[node name="Player" parent="." unique_id=307490324 instance=ExtResource("player")]
+position = Vector2(160, 542)
+
+[node name="HedgehogCard" parent="." unique_id=1023389553 instance=ExtResource("card")]
+position = Vector2(269, 543)
+
+[node name="Spike" parent="." unique_id=1715203384 instance=ExtResource("6_qvcqe")]
+position = Vector2(369, 559)
+
+[node name="Spike2" parent="." unique_id=1243004647 instance=ExtResource("6_qvcqe")]
+position = Vector2(402, 561)
+
+[node name="Spike3" parent="." unique_id=8484500 instance=ExtResource("6_qvcqe")]
+position = Vector2(433, 561)
+
+[node name="Spike4" parent="." unique_id=2086443494 instance=ExtResource("6_qvcqe")]
+position = Vector2(464, 561)
+
+[node name="Spike5" parent="." unique_id=1056140326 instance=ExtResource("6_qvcqe")]
+position = Vector2(493, 561)
+
+[node name="Spike6" parent="." unique_id=1145898597 instance=ExtResource("6_qvcqe")]
+position = Vector2(525, 561)
+
+[node name="Spike7" parent="." unique_id=456810294 instance=ExtResource("6_qvcqe")]
+position = Vector2(556, 562)
+
+[node name="Spike8" parent="." unique_id=1209058652 instance=ExtResource("6_qvcqe")]
+position = Vector2(587, 562)
+
+[node name="Spike9" parent="." unique_id=621776241 instance=ExtResource("6_qvcqe")]
+position = Vector2(616, 561)
+
+[node name="Spike10" parent="." unique_id=680001021 instance=ExtResource("6_qvcqe")]
+position = Vector2(647, 561)
+
+[node name="Spike11" parent="." unique_id=430303612 instance=ExtResource("6_qvcqe")]
+position = Vector2(679, 561)
+
+[node name="Spike12" parent="." unique_id=261357480 instance=ExtResource("6_qvcqe")]
+position = Vector2(711, 561)
+
+[node name="Spike13" parent="." unique_id=1411091122 instance=ExtResource("6_qvcqe")]
+position = Vector2(742, 561)
+
+[node name="HedgehogCard2" parent="." unique_id=1623940010 instance=ExtResource("card")]
+position = Vector2(818, 542)
+
+[node name="Spike15" parent="." unique_id=314189645 instance=ExtResource("6_qvcqe")]
+position = Vector2(903, 560)
+
+[node name="Spike16" parent="." unique_id=977743492 instance=ExtResource("6_qvcqe")]
+position = Vector2(934, 560)
+
+[node name="Spike17" parent="." unique_id=1273141161 instance=ExtResource("6_qvcqe")]
+position = Vector2(965, 560)
+
+[node name="Spike18" parent="." unique_id=245896078 instance=ExtResource("6_qvcqe")]
+position = Vector2(994, 560)
+
+[node name="Spike19" parent="." unique_id=513245928 instance=ExtResource("6_qvcqe")]
+position = Vector2(1026, 560)
+
+[node name="Spike20" parent="." unique_id=624175929 instance=ExtResource("6_qvcqe")]
+position = Vector2(1057, 561)
+
+[node name="Spike21" parent="." unique_id=1011662529 instance=ExtResource("6_qvcqe")]
+position = Vector2(1088, 561)
+
+[node name="Spike22" parent="." unique_id=1096925346 instance=ExtResource("6_qvcqe")]
+position = Vector2(1117, 560)
+
+[node name="Spike23" parent="." unique_id=1580014947 instance=ExtResource("6_qvcqe")]
+position = Vector2(1148, 560)
+
+[node name="Spike24" parent="." unique_id=1647189331 instance=ExtResource("6_qvcqe")]
+position = Vector2(1180, 560)
+
+[node name="Spike25" parent="." unique_id=836469197 instance=ExtResource("6_qvcqe")]
+position = Vector2(1212, 560)
+
+[node name="Spike26" parent="." unique_id=1478333938 instance=ExtResource("6_qvcqe")]
+position = Vector2(1243, 560)

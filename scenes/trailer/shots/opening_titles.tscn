@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dkd8g4r2k7chn"]
+
+[sub_resource type="SystemFont" id="SystemFont_titles"]
+font_names = PackedStringArray("Times New Roman", "Liberation Serif", "Georgia", "DejaVu Serif")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CardOne:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardTwo:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_opening"]
+resource_name = "opening"
+length = 15.3
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CardOne:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.3666668, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardTwo:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.5, 8.3, 15.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_titles"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"opening": SubResource("Animation_opening")
+}
+
+[node name="OpeningTitles" type="Node2D" unique_id=1292111562]
+
+[node name="CardOne" type="Node2D" parent="." unique_id=1186043037]
+visible = false
+
+[node name="Heading" type="Label" parent="CardOne" unique_id=46799982]
+texture_filter = 2
+offset_left = 96.0
+offset_top = 104.0
+offset_right = 1184.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(0.957, 0.941, 0.906, 1)
+theme_override_fonts/font = SubResource("SystemFont_titles")
+theme_override_font_sizes/font_size = 60
+text = "A WORLD"
+vertical_alignment = 1
+
+[node name="MainText" type="Label" parent="CardOne" unique_id=254211741]
+texture_filter = 2
+offset_left = 88.0
+offset_top = 215.0
+offset_right = 1192.0
+offset_bottom = 447.0
+theme_override_colors/font_color = Color(0.957, 0.941, 0.906, 1)
+theme_override_fonts/font = SubResource("SystemFont_titles")
+theme_override_font_sizes/font_size = 164
+text = "UNKNOWN."
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="CardOne" unique_id=1815925510]
+offset_left = 96.0
+offset_top = 476.0
+offset_right = 1184.0
+offset_bottom = 479.0
+mouse_filter = 2
+color = Color(0.957, 0.941, 0.906, 1)
+
+[node name="Subtitle" type="Label" parent="CardOne" unique_id=1276754809]
+texture_filter = 2
+offset_left = 96.0
+offset_top = 490.0
+offset_right = 1184.0
+offset_bottom = 565.0
+theme_override_colors/font_color = Color(0.957, 0.941, 0.906, 1)
+theme_override_fonts/font = SubResource("SystemFont_titles")
+theme_override_font_sizes/font_size = 32
+text = "A SUMMONING BEGINS"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CardTwo" type="Node2D" parent="." unique_id=1180189659]
+visible = false
+
+[node name="Heading" type="Label" parent="CardTwo" unique_id=2071352033]
+texture_filter = 2
+offset_left = 88.0
+offset_top = 94.0
+offset_right = 1192.0
+offset_bottom = 322.0
+theme_override_colors/font_color = Color(0.957, 0.941, 0.906, 1)
+theme_override_fonts/font = SubResource("SystemFont_titles")
+theme_override_font_sizes/font_size = 148
+text = "ONE HERO."
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="CardTwo" unique_id=534129708]
+offset_left = 96.0
+offset_top = 352.0
+offset_right = 1184.0
+offset_bottom = 355.0
+mouse_filter = 2
+color = Color(0.957, 0.941, 0.906, 1)
+
+[node name="MainText" type="Label" parent="CardTwo" unique_id=1803800722]
+texture_filter = 2
+offset_left = 88.0
+offset_top = 375.0
+offset_right = 1192.0
+offset_bottom = 607.0
+theme_override_colors/font_color = Color(0.957, 0.941, 0.906, 1)
+theme_override_fonts/font = SubResource("SystemFont_titles")
+theme_override_font_sizes/font_size = 132
+text = "EIGHT FORMS."
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=890665317]
+libraries/ = SubResource("AnimationLibrary_titles")
+autoplay = &"opening"

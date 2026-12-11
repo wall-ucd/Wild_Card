@@ -1,10 +1,52 @@
 [gd_scene format=3 uid="uid://g0rkqhraxle0"]
 
-[ext_resource type="Script" path="res://scripts/animals/animal_animator.gd" id="0_animator"]
 [ext_resource type="Texture2D" uid="uid://c0ft38n7tk8gu" path="res://assets/animals/rodent/sprite_sheets/mouse.png" id="1_sheet"]
 
-[sub_resource type="CircleShape2D" id="TouchShape"]
-radius = 22.0
+[sub_resource type="GDScript" id="GDScript_mouse_hitbox"]
+script/source = "extends \"res://scripts/animals/animal_animator.gd\"
+
+const ORIGINAL_HITBOX_META := &\"spider_original_hitbox\"
+var _player_collision: CollisionShape2D
+var _mouse_shape: Shape2D
+
+
+func _ready() -> void:
+	super._ready()
+	var body := get_parent() as CharacterBody2D
+	if body == null or not body.has_node(\"Transformation\"):
+		return
+	_player_collision = body.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
+	if _player_collision == null:
+		return
+	var mouse_collision := $CollisionShape2D as CollisionShape2D
+	if mouse_collision.shape == null:
+		return
+
+	if not _player_collision.has_meta(ORIGINAL_HITBOX_META):
+		_player_collision.set_meta(ORIGINAL_HITBOX_META, {
+			\"shape\": _player_collision.shape,
+			\"position\": _player_collision.position,
+		})
+	_mouse_shape = mouse_collision.shape.duplicate() as Shape2D
+	_player_collision.shape = _mouse_shape
+	_player_collision.position = transform * mouse_collision.position
+
+
+func _exit_tree() -> void:
+	if not is_instance_valid(_player_collision):
+		return
+	if _mouse_shape == null or not _player_collision.has_meta(ORIGINAL_HITBOX_META):
+		return
+	if _player_collision.shape != _mouse_shape:
+		return
+	var original: Dictionary = _player_collision.get_meta(ORIGINAL_HITBOX_META)
+	_player_collision.shape = original[\"shape\"]
+	_player_collision.position = original[\"position\"]
+	_player_collision.remove_meta(ORIGINAL_HITBOX_META)
+"
+
+[sub_resource type="RectangleShape2D" id="TouchShape"]
+size = Vector2(52, 28)
 
 [sub_resource type="Animation" id="mouse_anim_RESET"]
 length = 0.001
@@ -97,13 +139,13 @@ collision_layer = 0
 collision_mask = 2
 monitoring = false
 monitorable = false
-script = ExtResource("0_animator")
+script = SubResource("GDScript_mouse_hitbox")
 walkSpeed = 100.0
 abilityFrames = Array[int]([3, 4, 5, 4, 3, 4, 5, 4])
 abilityFps = 8.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1441874250]
-position = Vector2(0, -16)
+position = Vector2(0, -14)
 shape = SubResource("TouchShape")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=881851601]

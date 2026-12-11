@@ -309,35 +309,349 @@ I made the branches, commits and pull requests listed above, and wrote the chang
 - 
 ## Team Member 2: Matthew Coyle ([@mscoyle-ucd](https://github.com/mscoyle-ucd))
 
+
+
 ### Main Role: System Tools Engineer
+
+My role is modified from the original role of System Tools Engineer provided in class. I was responsible for integrating systems that worked with many different other systems from other roles that overlap together. I was a near top contributor for development integrating many systems and making new systems that interact with others escpecially in the early and mid sections of development.
+
+Specifically:
+- **Player respawn:** I implemented the respawn system that teleports the player back to the start of the level after they die.
+- **Death Zones:** I implmented the death zones in the game. This includes the first spikes, and a large death zone for the void. Later death zones used for other traps were also based on these. This is especially relevant because the functionality behind dealing with death was also implemented by me making the idea of death actionable.
+- **Level reset system:** I implemented the level resetting when the player dies. This means all cards in the level come back from having disappeared when collected.
+- **Early and Midstage Moving Platforms:** I implemented the moving platforms that were present for a large part of the game's development. I later added platforms that also move up and down, and with a couple of different types of platforms for speed and distance both horizontally and vertically.
+- **Early Card Objects in Level:** I implemented the early card objects in levels.
+- **Signalling of any Card Collection to UI:** After I implemented card objects I implemented a system that notified the User Interface of a card pick up in the way the UI role person liked.
+- **First Portals that Move to Next Level:** I implemented early teleporters that teleport the player to the next level.
+Please note that I say first, or early because later another team member made their own changes that are now our current ones.
+
 
 ### Sub-Role: Audio
 
-### Contributions outside of roles
+I was responsible for audio in parts of the game.
 
-### Joint contributions
+**Early Background Music / Current Titlescreen Music:** I made the music that was the in game background music, and is now the title screen music. I made this music on the website SoundTrap. I made my own sound loops each note at a time.
+**Death Noise:** I implemented the varying pitch and functionality for the death noise of the player.
+**Card Collect Sound:** I added the sound effect that triggers when collecting cards.
 
-### Competency Claims
-
-#### [Competency] - [Level]
-
-#### [Competency] - [Level]
-
-## Team Member 3: [Name] ([@github-username](https://github.com/username))
-
-### Main Role
-
-### Sub-Role
 
 ### Contributions outside of roles
 
+- **Snail Card Functionality:** I created the functionality for the snail card.
+
 ### Joint contributions
+No pair programming.
 
 ### Competency Claims
 
-#### [Competency] - [Level]
+#### System Interrelations - Mastered
 
-#### [Competency] - [Level]
+**GitHub Username:** mscoyle-ucd
+**Relevant Game System:** Level reset, player death and respawn, levels, cards, level transition, UI.
+
+##### Claim
+
+I claim Systems Interrelations, this is a huge portion of my entire effective main role. Almost every single change I made affected multiple gameplay systems technically and by design.
+
+##### My Technical Approach
+For each of these systems they all interact with others and my decisions around this and alternatives etc.
+I'll go through each system for you to clearly see: (One sentenceish each).
+- **Player respawn:** Player respawn interacts with the player who has multiple systems, movement, physics built into them (C28423), the card UI (SM-GameDev) since cards reset on respawn, and the level structure itself which has to reset with my system. When making this system I chose to use the single death related system bool already in the player from (C28423), and teleport the back to the start of the level based on the last start of the level they were teleported via my teleport system. From my *independent* decisions the number of **dependencies** on other game systems I need to make the player respawn is largely independent of other systems. An alternative was to have a set level to level respawn point, but I wanted the level designer to have many degrees of freedom from my system so I used this self encapsulated system.
+From a design perspective, respawning the player quickly and rapidly back to where they started encourages rapid trial and error in our levels, with the prerequisite system that there is a level. I thought about this when designing this system.
+- **Death Zones:** Death Zones interact with the level, player death and respawn, and UI. An *independent* decision was again to limit the dependencies this system relies on. It relies on the bool in the player to switch to false, and talk only to the player directly. An alternative approach would have been to globalize the death zones, however, our levels each are their own scenes, so any kind of global conditions can get messy fast. I **independently** prioritized limited **dependencies** on other systems. I thought thoroughly like this about the death zones.
+From a design point of view, death zones that rapidly kill and then trigger the respawn of the player overlap a lot with the other gameplay systems with the main dependency being the respawn system.
+- **Level reset system:** This system interact with player death and respawn, cards, and the level. I chose to reset cards 
+- **Early and Midstage Moving Platforms:** Platforms interact with the level, and player gameplay. Technically, I used an animation based approach which I was more efficient than a script and easy to modify via a single keyframe. An alternative would have been to 
+- **Early Card Objects in Level and Signalling of any Card Collection to UI:** This interacts with 
+- **First Portals that Move to Next Level:** This interacts with the player and the levels themselves.
+
+##### Development and Iteration
+Not every system was made at the same time. I used what I learned from previous systems for the next set of systems. Also realise that the entire game was shifting from other people as I made different changes. Please see supporting evidence for examples of 
+multiple successive changes and evolution in each pull request. One example here is moving platforms as the levels shifted to be more complex speed options, direction and distance were needed as a dependency on these new levels: https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+
+##### Testing and Evaluation
+
+I never merged my branches directly into main myself (until the last day when I was updating the readme only), or edited main directly. I would make my changes and try my manual tests against it to find bugs and fix them, and then I would create a pull request that another team member would review and confirm nothing was wrong before merging into main. If later an issue did arise I would fix it and do another pull request.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. Please note that I say early or first because later other teammembers changes are the current version of this system. I used assets provided to me by M-Mets-01.
+
+##### Supporting Evidence
+- **Player respawn:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Death Zones:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Level reset system:** https://github.com/wall-ucd/Wild_Card/pull/32
+- **Early and Midstage Moving Platforms:** https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+- **Early Card Objects in Level:** https://github.com/wall-ucd/Wild_Card/pull/7   , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback).
+- **Signalling of any Card Collection to UI:** https://github.com/wall-ucd/Wild_Card/pull/7  , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback developed and iterated),    https://github.com/wall-ucd/Wild_Card/pull/14
+- **First Portals that Move to Next Level:** https://github.com/wall-ucd/Wild_Card/pull/14
+Background music added: https://github.com/wall-ucd/Wild_Card/pull/14
+Note sometimes one pull request has changes that affect more than one system.
+Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
+
+#### Engine Usage - Mastered
+
+**GitHub Username:** mscoyle-ucd
+
+##### Claim
+
+I claim Engine Usage, I have been using Godot continuously now from late September until today in December. Across that time specifically I will focus on this game project, I have used Godot in many different ways for many hours to help create this game.
+
+##### Technical Approach
+As I said I used the Engine nearly continuously throughout the entire development process. You can see from my various systems the results of my Engine usuage. I used the signal viewer, the animation editor for the moving platforms, and the tile editor for cropping the original moving platform's texture. I used many other parts of the Godot engine throughout this development process see the supporting evidence for more.
+
+##### Development and Iteration
+As I developed my skills in using the Engine over time. Starting of course with the earlier exercises but by the time I reach the group project, I had learned about about using the engine. I knew intuitively about sending messages up and down through scenes. I used this very well in my system for making sending signals to the UI for when a card is picked up. Each level is its own scene within the word scene and cards are only within these level scenes, but the UI lives in the world scene, and the UI only recieves a signal from one object so I used my understand built on top of previous Godot systems to complete this. 
+
+##### Testing and Evaluation
+
+For all of these changes (until the last day when I was updating the readme only), I made sure to not merge my own branches directly into main without making a pull request and having another person confirm it is good. Specifically, I would make my own changes in a separate branch from main, then manually test my changes to find bugs. I would then make a pull request to merge my branch into main with another person testing it themselves and approving the request. If there was another bug later I would then create another pull request with the fix for it to finish this off.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. Please note that I say early or first because later other teammembers changes are the current version of this system. I used assets provided to me by M-Mets-01.
+
+##### Supporting Evidence
+- **Player respawn:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Death Zones:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Level reset system:** https://github.com/wall-ucd/Wild_Card/pull/32
+- **Early and Midstage Moving Platforms:** https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+- **Early Card Objects in Level:** https://github.com/wall-ucd/Wild_Card/pull/7   , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback).
+- **Signalling of any Card Collection to UI:** https://github.com/wall-ucd/Wild_Card/pull/7  , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback developed and iterated),    https://github.com/wall-ucd/Wild_Card/pull/14
+- **First Portals that Move to Next Level:** https://github.com/wall-ucd/Wild_Card/pull/14
+Background music added: https://github.com/wall-ucd/Wild_Card/pull/14
+Note sometimes one pull request has changes that affect more than one system.
+Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
+
+
+
+#### Game Systems - Mastered
+
+**GitHub Username:** mscoyle-ucd
+
+##### Claim
+
+I claim Game Systems, I implmented many systems that help in creating game play. The systems I implemented are linked in the supporting evidence and they are very much needed to influence the gameplay. When making the player die and reset, I chose to make this process go very quick, which helps with one, allowing the game to reset and go again without ending, very good for encouraging gameplay, but also to encourage rapid trial and error in the level which is what we as a team were going for. There are many other systems each I independently devised to and implemented that are linked in the supporting evidence.
+
+##### Testing and Evaluation
+
+I would not merge my own branches into the main branch (until the last day when I was updating the readme only), or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. Please note that I say early or first because later other teammembers changes are the current version of this system.
+
+##### Supporting Evidence
+- **Player respawn:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Death Zones:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Level reset system:** https://github.com/wall-ucd/Wild_Card/pull/32
+- **Early and Midstage Moving Platforms:** https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+- **Early Card Objects in Level:** https://github.com/wall-ucd/Wild_Card/pull/7   , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback).
+- **Signalling of any Card Collection to UI:** https://github.com/wall-ucd/Wild_Card/pull/7  , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback developed and iterated),    https://github.com/wall-ucd/Wild_Card/pull/14
+- **First Portals that Move to Next Level:** https://github.com/wall-ucd/Wild_Card/pull/14
+Background music added: https://github.com/wall-ucd/Wild_Card/pull/14
+Note sometimes one pull request has changes that affect more than one system.
+Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
+
+
+#### Versioning and Team Development - Mastered
+
+**GitHub Username:** mscoyle-ucd
+
+This over a month of development: hundreds of hours of time spanned across 6 people and we successfully maintained the project without fail. I would put in pull requests repeatedly for this project in the manner I describe in my controbution and we had a system of looking each other's pull requests' to make sure they satisfied what were looking for.
+
+##### Testing and Evaluation
+
+I would not merge my own branches into the main branch (until the last day when I was updating the readme only), or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. I used assets provided to me by M-Mets-01.
+
+##### Supporting Evidence
+Please see all of my pull requests within the repository from mscoyle-ucd. Each of these were reviewed and approved by another team member.
+For example see this pull request I made, and who approved it: https://github.com/wall-ucd/Wild_Card/pull/34
+There are many others you can see in: https://github.com/wall-ucd/Wild_Card/pulls?q=is%3Apr+state%3Aclosed
+Example of me talking about reviewing a pull request from our Discord:
+"My change for respawning and dying from spikes and and falling out of the level is also ready, but I changed player.gd which was also changed extensively from the latest pull request so I think it would be the easiest if you merge that pull request and then I merge the current main into my change and then remove the conflict in the player file on then do a pull request right after that"
+<img width="766" height="109" alt="image" src="https://github.com/user-attachments/assets/3b3aff2d-9dba-4e0b-9ce5-9a200de62711" />
+A conflict that was resolved where I was involved:
+<img width="913" height="190" alt="image" src="https://github.com/user-attachments/assets/1d495836-d3e5-469d-9157-472224fab580" />
+Me talking about a PR that has a merge issue I will fix:
+<img width="866" height="53" alt="image" src="https://github.com/user-attachments/assets/5b8bbc5d-176c-443f-a85e-f6d1477a68a4" />
+
+
+## Team Member 3: Chiamin Yeh ([@chiaminyeh](https://github.com/chiaminyeh))
+
+### Main Role: Level and World Design
+
+I designed and built the main puzzle campaign and wired how levels connect together in the world.
+
+- **Campaign levels:** built the 10-level single-use animal-card puzzle progression ([level1.tscn](scenes/levels/level1.tscn) through [level10.tscn](scenes/levels/level10.tscn)), starting from the initial level layout ([c10de1f](https://github.com/wall-ucd/Wild_Card/commit/c10de1f5d43b5f97395e05692db7cc802e8cdfe9)), expanding to five levels ([99ebf0b](https://github.com/wall-ucd/Wild_Card/commit/99ebf0bc242d2adc2bf6255b3ee1bf2bbf8f97bc)), and completing levels 6–10 using teammates' traps, moving platforms, rune doors, and duration boosts ([eb8745f](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d)).
+- **Campaign progression and level select sync:** defined the sequential campaign list in [`world.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L3) so level exits auto-wire to the next level (and return to `menu.tscn` after the final level), and synced [`level_select.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/ui/level_select.gd) to read directly from `world.gd.levels`.
+- **Playthrough verification:** wrote [`level1_playthrough_test.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/tests/levels/level1_playthrough_test.gd) and updated the level transition, intro skip, settings, and duration boost tests in [`eb8745f`](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d) so solvability could be checked headlessly after physics changes.
+
+### Sub-Role: Game Feel
+
+I worked on camera responsiveness, quick-retry flow, and ability transitions so retries and movement feel smooth.
+
+- **Intro follow camera:** added an `intro_level`-only 2D PushBox + distance-sensitive smooth catchup camera in [`world.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L29-L190) (adapted from Exercise 2's Obscura camera) dynamically clamped to the level's `Platforms` tilemap bounds and paused during cutscenes/dialogue.
+- **R-key quick retry:** added a `retry` input action bound to `R` (`project.godot`), handled in [`_unhandled_input()`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L93-L101) with guards against cutscenes, death state, pause/Settings overlay, and key echo, and added it to the Controls list in [`settings_overlay.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/ui/settings_overlay.gd).
+- **Ability feel fixes:** cancelled active Bat glide cleanly when triggering Frog or Hedgehog abilities and tuned `SHRINK_DURATION` in [`player.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/player/player.gd#L10).
+
+### Contributions outside of roles
+
+- **Code review and style/safety audit:** reviewed teammates' merged UI and VFX scripts (PRs [#55](https://github.com/wall-ucd/Wild_Card/pull/55)–[#57](https://github.com/wall-ucd/Wild_Card/pull/57)) against Godot's GDScript Style Guide in [`docs/CODE_REVIEW.md`](https://github.com/wall-ucd/Wild_Card/blob/3786beacc42d8eafafd98fbf4d7d02b864b5724e/docs/CODE_REVIEW.md) and pushed verified minimal fixes on the [`code-review-fixes`](https://github.com/wall-ucd/Wild_Card/tree/code-review-fixes) branch ([`3786bea`](https://github.com/wall-ucd/Wild_Card/commit/3786beacc42d8eafafd98fbf4d7d02b864b5724e)).
+
+### Joint contributions
+
+- **Levels, traps, and intro integration:** integrated my puzzle campaign (`level1`–`level10`) with M-Metz-01's intro cutscene, dialogue, traps, and rune doors, SM-GameDev's card UI, moving platforms, and level select, C28423's player movement/abilities, and mscoyle-ucd's killzones and spikes across PRs [#22](https://github.com/wall-ucd/Wild_Card/pull/22), [#31](https://github.com/wall-ucd/Wild_Card/pull/31), and [#53](https://github.com/wall-ucd/Wild_Card/pull/53).
+- **Playtest bugfix:** fixed Level 1's unreachable final platform and jumpable spikes reported by SM-GameDev in [Issue #28](https://github.com/wall-ucd/Wild_Card/issues/28).
+
+### Competency Claims
+
+#### Claim 1: System Interrelations - Mastered
+
+**GitHub Username:** chiaminyeh  
+**Relevant Game System(s):** Campaign progression (`world.gd`), Level Select (`level_select.gd`), Intro 2D follow camera (`world.gd`), Quick-retry input (`project.godot`, `world.gd`, `settings_overlay.gd`), Player abilities (`player.gd`)
+
+##### Claim
+
+I am claiming Mastered in System Interrelations for connecting five teammate-owned systems across clean ownership boundaries in [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53) ([`eb8745f`](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d)) so campaign progression, menus, camera tracking, retry input, and player abilities stay consistent without duplicating state.
+
+##### Technical Approach
+
+As teammates merged the intro cutscene ([PR #52](https://github.com/wall-ucd/Wild_Card/pull/52)), movement changes ([PR #51](https://github.com/wall-ucd/Wild_Card/pull/51)), and UI updates ([PR #50](https://github.com/wall-ucd/Wild_Card/pull/50)), several cross-system dependencies needed explicit boundaries:
+
+- **Single source of truth for levels:** made [`world.gd.levels`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L3) the single list defining campaign order (`intro_level` → `level1`..`level10` → `MichaelLevel1` → `level_sean1` → `trap_test_level`), auto-wiring exits sequentially back to `menu.tscn` and updating [`level_select.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/ui/level_select.gd) to read from `world.gd.levels` so adding or reordering levels cannot desync the menu.
+- **Scoped intro camera:** implemented a 2D PushBox + smooth catchup camera in [`world.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L103-L190) active only on `intro_level.tscn`. [`_compute_level_bounds()`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L163) derives bounds dynamically from the `Platforms` `TileMapLayer`, and `_process()` yields during cutscenes/dialogue (`_intro_cam_settling`) so fixed-camera puzzle levels are never affected.
+- **Guarded `R`-key retry and ability handoff:** [`_unhandled_input()`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L93-L101) rejects retry while in a cutscene, dying, paused/in Settings, or on key echo, and [`player.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/player/player.gd#L236-L237) cancels Bat glide when activating Frog or Hedgehog so abilities do not leave stale flight state.
+
+One tradeoff: keeping the intro camera and retry handling inside `world.gd` avoided extra scene-file merge conflicts late in the quarter, though extracting a separate camera controller node would be cleaner if more scrolling levels were added.
+
+##### Development and Iteration
+
+- Early level integration in [PR #9](https://github.com/wall-ucd/Wild_Card/pull/9) conflicted with scene layout and was reverted in [PR #11](https://github.com/wall-ucd/Wild_Card/pull/11); I separated the level scenes and portal transitions and re-integrated cleanly in [PR #22](https://github.com/wall-ucd/Wild_Card/pull/22) ([`4e64551`](https://github.com/wall-ucd/Wild_Card/commit/4e64551692fcc2bef04cff185744016a16c0bdb3)).
+- Expanded to five levels with hazard/background fixes in [PR #31](https://github.com/wall-ucd/Wild_Card/pull/31) ([`99ebf0b`](https://github.com/wall-ucd/Wild_Card/commit/99ebf0bc242d2adc2bf6255b3ee1bf2bbf8f97bc)), then merged `main` after PR `#52` and unified all campaign wiring, intro camera, and `R`-key retry in [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53) ([`eb8745f`](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d)).
+
+##### Testing and Evaluation
+
+Verified **8/8 PASS** in headless Godot 4.7.2 before merging [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53): `level_transition_test.gd`, `level1_playthrough_test.gd`, `duration_boost_test.gd`, `wizard_trigger_test.gd`, `settings_test.gd`, `intro_skip_test.gd`, intro camera dynamic bounds + level1 disable check, and `R`-key retry guards (cutscene, pause, echo). (As noted above, the automated tests were later removed from `main` to save space, so links point to commit `eb8745f`.)
+
+##### Your Contribution
+
+I wrote commit [`eb8745f`](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d) (PR `#53`) connecting my levels with teammates' player, UI, and story systems. AI assisted with updating the headless test scripts and drafting documentation; I chose the integration boundaries and verified all 8/8 checks in Godot 4.7.2.
+
+##### Supporting Evidence
+
+- [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53) - Full cross-system integration and 8/8 headless verification results.
+- [`world.gd` at `eb8745f`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd) - Campaign list, intro follow camera, and guarded `R`-key retry.
+- [`level_transition_test.gd` at `eb8745f`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/tests/levels/level_transition_test.gd) - Automated campaign transition check.
+
+#### Claim 2: Game Systems - Mastered
+
+**GitHub Username:** chiaminyeh  
+**Relevant Game System(s):** 10-level animal-card puzzle campaign (`scenes/levels/level1.tscn`–`level10.tscn`), intro follow camera (`world.gd`), playthrough verification (`level1_playthrough_test.gd`)
+
+##### Claim
+
+I am claiming Mastered in Game Systems for designing, scripting, and iteratively balancing *Wild Card*'s 10-level single-use card puzzle campaign (`level1`–`level10`) alongside an Obscura-derived 2D follow camera for the expanded intro level and an automated playthrough test.
+
+##### Technical Approach
+
+- **Puzzle progression (`level1`–`level10`):** designed each single-screen level around specific single-use card combinations (Frog super jump, Bunny double jump, Bat glide, Hedgehog dash, Mouse shrink, Cat speed) paired with moving platforms, spikes, rune keys/doors, duration boosts, and killzones, so players have to plan card order rather than brute-force jumps.
+- **2D PushBox + smooth catchup camera ([`world.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/scripts/level/world.gd#L122-L190)):** adapted Exercise 2's 3D XZ `PushBoxCamera` (`_follow_axis`) and `PositionLockSmooth` distance-sensitive catchup into 2D XY for the wider `intro_level.tscn`, keeping the player smoothly framed without exposing out-of-bounds space.
+- **Programmatic solvability checks:** wrote [`level1_playthrough_test.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/tests/levels/level1_playthrough_test.gd) to simulate beating Level 1 headlessly after teammate movement/hitbox tweaks.
+
+##### Development and Iteration
+
+- Started with a basic ascending-platform prototype in [PR #3](https://github.com/wall-ucd/Wild_Card/pull/3) ([`c10de1f`](https://github.com/wall-ucd/Wild_Card/commit/c10de1f5d43b5f97395e05692db7cc802e8cdfe9)), built the first five puzzle levels in [PR #31](https://github.com/wall-ucd/Wild_Card/pull/31) ([`99ebf0b`](https://github.com/wall-ucd/Wild_Card/commit/99ebf0bc242d2adc2bf6255b3ee1bf2bbf8f97bc)), and expanded to 10 puzzle levels with trap/mechanic integration in [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53) ([`eb8745f`](https://github.com/wall-ucd/Wild_Card/commit/eb8745fe86cdc3cfd53f929ccb491778c504021d)).
+- When SM-GameDev filed [Issue #28](https://github.com/wall-ucd/Wild_Card/issues/28) ("First level unbeatable" — last platform too high and spikes jumpable without using the intended ability), I adjusted platform heights, spike placement, and `SHRINK_DURATION` so the intended solution works reliably while unintended skips are closed.
+
+##### Testing and Evaluation
+
+Verified Level 1 solvability and intro camera bounds automatically in headless Godot 4.7.2 via [`level1_playthrough_test.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/tests/levels/level1_playthrough_test.gd) and manual playthroughs across levels 1–10. One limitation is that only Level 1 has a scripted playthrough test; levels 2–10 rely on manual playtesting when movement constants change.
+
+##### Your Contribution
+
+I designed and built levels 1–10, adapted the intro 2D follow camera, tuned `SHRINK_DURATION`, and fixed Issue `#28`. The levels build on teammates' player abilities, card UI, traps, and moving platforms. AI assisted with writing `level1_playthrough_test.gd` and polishing this write-up.
+
+##### Supporting Evidence
+
+- [PR #31](https://github.com/wall-ucd/Wild_Card/pull/31) and [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53) - Five-level and ten-level puzzle campaign commits.
+- [Issue #28](https://github.com/wall-ucd/Wild_Card/issues/28) - Playtest report and resolution.
+- [`level1_playthrough_test.gd`](https://github.com/wall-ucd/Wild_Card/blob/eb8745fe86cdc3cfd53f929ccb491778c504021d/tests/levels/level1_playthrough_test.gd) - Headless Level 1 solvability test.
+
+#### Claim 3: Versioning and Team Development - Developed
+
+**GitHub Username:** chiaminyeh  
+**Relevant Game System(s):** Puzzle campaign and integration branches (`level-scene-structure`, `puzzle-design`, `code-review-fixes`)
+
+##### Claim
+
+I am claiming Developed in Versioning and Team Development for using feature branches and pull requests across five merged PRs, recovering cleanly from a reverted integration PR, resolving a teammate-filed GitHub issue, and isolating late-quarter cleanup work off `main`.
+
+##### Technical Approach
+
+- Followed the team's feature-branch and PR workflow (never pushing directly to `main`), opening PRs [#3](https://github.com/wall-ucd/Wild_Card/pull/3), [#9](https://github.com/wall-ucd/Wild_Card/pull/9), [#22](https://github.com/wall-ucd/Wild_Card/pull/22), [#31](https://github.com/wall-ucd/Wild_Card/pull/31), and [#53](https://github.com/wall-ucd/Wild_Card/pull/53) for Ryan Wu to review and merge.
+- Kept late-quarter style/safety refactors on a separate branch ([`code-review-fixes`](https://github.com/wall-ucd/Wild_Card/tree/code-review-fixes)) rather than risking merge conflicts on `main` right before submission.
+
+##### Development and Iteration
+
+- **Recovery from a reverted PR:** when [PR #9](https://github.com/wall-ucd/Wild_Card/pull/9) conflicted with scene layout and was reverted in [PR #11](https://github.com/wall-ucd/Wild_Card/pull/11), I isolated the level scenes and portal transitions and re-integrated cleanly in [PR #22](https://github.com/wall-ucd/Wild_Card/pull/22).
+- **Issue tracking and conflict resolution:** fixed [Issue #28](https://github.com/wall-ucd/Wild_Card/issues/28) from SM-GameDev, synced `puzzle-design` onto `main` after PR `#52` (preserving teammates' Story Level, movement, and UI changes), and documented an 8/8 headless verification checklist in [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53).
+
+##### Testing and Evaluation
+
+All five PRs merged cleanly into `main`, and PR `#53` passed all 8 automated checks in headless Godot 4.7.2 before merge. Looking back, breaking `eb8745f` (26 files across levels, camera, retry, and tests) into smaller per-feature commits would have made the diff easier for teammates to review.
+
+##### Your Contribution
+
+I created all branches, commits, and PRs listed above and resolved Issue `#28`. Teammates reviewed/merged PRs and reported Issue `#28`. AI assisted with running verification checks and drafting this summary.
+
+##### Supporting Evidence
+
+- [PR #9](https://github.com/wall-ucd/Wild_Card/pull/9) → [PR #11 (Revert)](https://github.com/wall-ucd/Wild_Card/pull/11) → [PR #22 (Clean re-integration)](https://github.com/wall-ucd/Wild_Card/pull/22)
+- [Issue #28](https://github.com/wall-ucd/Wild_Card/issues/28) - Teammate bug report and fix.
+- [PR #53](https://github.com/wall-ucd/Wild_Card/pull/53) - Synced branch with explicit 8/8 verification list.
+
+#### Claim 4: Code Standards and Review - Developed
+
+**GitHub Username:** chiaminyeh  
+**Relevant Game System(s):** UI (`card_display.gd`, `card.gd`, `back_button.gd`) and VFX (`time_slow_effect.gd`) audit & fixes (`code-review-fixes` branch)
+
+##### Claim
+
+I am claiming Developed in Code Standards and Review for performing a line-level technical review of merged teammates' scripts (PRs [#55](https://github.com/wall-ucd/Wild_Card/pull/55)–[#57](https://github.com/wall-ucd/Wild_Card/pull/57)) against Godot's GDScript Style Guide and defensive runtime practices, documented in [`docs/CODE_REVIEW.md`](https://github.com/wall-ucd/Wild_Card/blob/3786beacc42d8eafafd98fbf4d7d02b864b5724e/docs/CODE_REVIEW.md) with verified minimal fixes in commit [`3786bea`](https://github.com/wall-ucd/Wild_Card/commit/3786beacc42d8eafafd98fbf4d7d02b864b5724e).
+
+##### Technical Approach
+
+Reviewed `main` (`0d56ac2`) and addressed five concrete code-quality and runtime issues on [`code-review-fixes`](https://github.com/wall-ucd/Wild_Card/tree/code-review-fixes):
+
+1. **Type mismatch (`card_display.gd`, `card.gd`):** `Card` declared untyped scalar `externScale = 1` while `CardDisplay.adjustCardPositions()` assigned a `Vector2` (`getScale() * Vector2.ONE`), working only because `externScale` lacked a type annotation. Typed `hoverScale: float` and `externScale: float = 1.0`, assigned scalar `card_scale`, and cached `getScale()` once per layout pass.
+2. **Defensive null/zero-division & per-frame reset (`time_slow_effect.gd`):** replaced hard-coded `get_parent().get_node("Player")` with `@export var player: Player` + `get_node_or_null` fallback, replaced magic `1.31` with `@export var expiration_sound_lead_time`, guarded `Engine.time_scale` (`maxf(..., 0.001)`) and `screen_size > 0`, gated `_reset_effect()` so it stops firing every frame during death/cutscenes, and reset `_ending_started` / `_resume_sound_played`.
+3. **Stale comment, tween stacking, and parent casting (`card.gd`):** updated a misleading comment on `decrement() -> void`, tracked `_shake_tween` so rapid invalid clicks kill the previous tween instead of stacking, and cast `get_parent() as CardDisplay`.
+4. **Signals instead of `_process` polling (`back_button.gd`):** replaced per-frame `is_pressed() && is_hovered()` polling (and unused `delta` warning) with `BaseButton` signals (`button_down`, `button_up`, `mouse_entered`, `mouse_exited`) and `const PRESSED_LABEL_OFFSET_Y := 8.0`.
+5. **Repo hygiene:** removed the accidentally committed temporary file `world.tscn2559840127.tmp`.
+
+Tradeoff: I intentionally did not rename teammates' existing `camelCase` public methods (`setCanUse`, `addCard`) to `snake_case` late in the quarter so external scenes and callers would not break.
+
+##### Development and Iteration
+
+Branched off `main` (`0d56ac2`), recorded each finding with exact file/line citations in [`docs/CODE_REVIEW.md`](https://github.com/wall-ucd/Wild_Card/blob/3786beacc42d8eafafd98fbf4d7d02b864b5724e/docs/CODE_REVIEW.md), applied minimal non-breaking edits, and pushed [`code-review-fixes`](https://github.com/wall-ucd/Wild_Card/tree/code-review-fixes) for review.
+
+##### Testing and Evaluation
+
+Verified `res://menu.tscn` and `res://world.tscn` boot and run cleanly with zero script errors (`exit code 0`) in headless Godot 4.7.2 on [`3786bea`](https://github.com/wall-ucd/Wild_Card/commit/3786beacc42d8eafafd98fbf4d7d02b864b5724e).
+
+##### Your Contribution
+
+I performed the audit and authored `docs/CODE_REVIEW.md` and commit `3786bea`. AI assisted with scanning teammates' scripts against GDScript Style Guide rules, applying the diffs cleanly, and drafting the review document; I chose the scope/tradeoffs and verified headless runs in Godot 4.7.2.
+
+##### Supporting Evidence
+
+- [Commit `3786bea`](https://github.com/wall-ucd/Wild_Card/commit/3786beacc42d8eafafd98fbf4d7d02b864b5724e) - Full review diff and style/safety fixes.
+- [`docs/CODE_REVIEW.md`](https://github.com/wall-ucd/Wild_Card/blob/3786beacc42d8eafafd98fbf4d7d02b864b5724e/docs/CODE_REVIEW.md) - Line-by-line audit report.
 
 ## Team Member 4: [Name] ([@github-username](https://github.com/username))
 
