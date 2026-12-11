@@ -433,17 +433,46 @@ There was something else that changed over time. As the project came more to a c
 
 Most testing of commits came from going through a couple of levels of the game, especially ones that would incorporate some of the changes made. Of course, there's also pull requests, which require another pair of eyes to verify that changes are correct and don't break everything. I didn't make any rigorous tooling for testing here, and fixed errors as they came up through natural gameplay testing.
 
-#### Supporting Evidence
-
-I already included the evidence I wanted to talk about in their corresponding sections above.
-
 #### Your Contribution:
 
 A full list of commits I made can be seen ([here](https://github.com/wall-ucd/Wild_Card/commits/main/?author=SM-GameDev)).<br>
 I did ask ChatGPT some questions about how git and github operate. A specific example is this: "If you're working on the main branch locally, and pull origin/main, does it overwrite your changes, or is it similar to merging?". This class has been my first time actually using git beyond a simple "git clone", so I had quite a bit to learn.
 
+#### Supporting Evidence
 
+I already included the evidence I wanted to talk about in their corresponding sections above.
 
-#### [Competency] - [Level]
+### Competency Claim: [Evaluation & Iteration] - [Developed]
 
+**GitHub Username:** SM-GameDev
+**Relevant Game System(s):** Card UI, Effect UI
 
+#### Claim
+
+I am claiming developed for this competency because throughout the course of the project, I made multiple decisions to tweak some aspects of the game I had previously implemented. Specifically, the Card UI and Effect UI were changed because they presented issues at the time. I believe that the soultions I implemented did alleviate those issues to an extent.
+
+#### Technical Approach:
+
+The card UI, referred to internally as CardDisplay, implementation found ([here](scripts/ui/card_display.gd)) works by instantiating preloaded scenes that build off of from the base ([card class](ui/scripts/card.gd)). When new cards are added, it checks whether or not a card of that type is already in the hand, and just increments the existing card's quantity value. Otherwise, a new card is added, with all of the baggage that entails (including connecting the card's pressed signal). When a card is used, its quantity is decremented, and if it reaches 0, it is removed from the hand. All updates to the hand come through the ([SignalManager](signal_manager.gd)). When the hand size is changed, the member function "adjustCardPositions" is called, which does exactly what you would expect. When the number of cards is greater than 3, the cards are scaled down.
+
+The ([EffectDisplay](scripts/ui/effect_display.gd)) generally works in the same general way as the card manager. The important distinction for this claim is that the effect display doesn't scale the effects depending on the number, and it is visually represented by a ring on top of a semi-transparent black circle. The ring spans a ratio of the full 2PI radians, dependent on the callback function passed from the player in its initialization. Basically, this function just divides the current duration of the corresponding ability with its maximum duration.
+
+#### Development and Iteration
+
+Initially, the card display didn't have the cards shrink. This was fine at first because of a few reasons. First, when the cards were ([first implemented](https://github.com/wall-ucd/Wild_Card/commit/a475a42893dd967a84d0c8ec84435314219f65cc)), they were significantly thinner than they are now, meaning they took up less horizontal space. Secondly, no levels in the game (outside of the debug level for testing) allowed the player to hold very many cards at a time. This issue was brought up in the context of somebody playtesting the level I had made, level 13 of the game. In this level, the end of the level requires venturing to the bottom-left of the level, which, inconvieniently, is where the cards are. Initially, I had just intended to design my level in such a way that players won't have too many cards by the time they reach that spot. Unfortunately, you shouldn't estimate the capabilities of the player to ignore your meticulous game design, and blow your level right open. I could have kept trying to tweak the level, but this would have been a band-aid fix to a real issue. I had toyed with the idea of making the cards translucent when the player was beind them. A problem with this implementation is that the cards are kind of an important part of the game. They should be easy to use at all times. That's when I decided to scale down the cards, which I did in ([this commit](https://github.com/wall-ucd/Wild_Card/commit/0db85377e0552370734daf63eac93c72971bac08)). The more cards are in the hand, the smaller each card becomes. There were concerns with smaller cards being harder to press, but I don't personally think that ended up being much of an issue.
+
+For the first iteration of the effect display, each ([EffectBar](scripts/ui/effect_bar.gd)) only drew a ring with its designated color. This is great and all, but try figuring how much time your yellow speed boost has on a light green background while moving through the level. It just didn't work very well. I ([changed](https://github.com/wall-ucd/Wild_Card/commit/f3f344f65c1074ce82026537bd226010a81c62cb)) this to have a background. Here, I experimented for a bit with different styles. An opaque black background just looked bad and a white background didn't really fix the contrast issue. A transparent black background is what I settled on in the end. Unfortunately, I still don't think the UI is perfect. It's anchored to the left of the screen, above the card display, but this means that the player needs to split their attention between the player and the indicator during gameplay, which isn't ideal. I had thought up an approach that basically mimics the stamina meter from Breath of the Wild, or maybe more like the ability cooldowns from the game Bopl Battle, where the cooldown would hand above the player's head. Unfortunately, changing this system wasn't the top priority at the time, and this change could have presented its own problems to contend with. For example, this new system might block visibility while the player's trying to make a jump. This is probably the approach I'd go with given more time for polish.
+
+#### Testing and Evaluation
+
+When implementing the shrinking change to the card display, I tested it on my own level, as that seemed to be the most egregious, with the entrance to the end area able to be obstructed by the cards. I made sure that the scaling of the cards ensured that a player would reasonable be able to see by the time they reached that final region. I also generally played the game quite a bit after the change. For most levels, which don't give the players many cards at once, this change wasn't really applicable, so levels 12 and 13 were pretty much the only levels I had for testing, and the solution seemed to work well enough in that context.
+
+When implementing the effect bar, I went to the debug level, spammed the effect cards, and checked that things worked. They didn't for quite a while, but once each implemented animal was properly showing its meter (including hedgehog at the time, but its meter was, understandibly, later removed), I felt things were working properly.
+
+#### Your Contribution:
+
+Again, I did make some use of chat GPT here. For example, Godot doesn't have a build in ring drawing function, because I guess the devs are cowards or something, so I asked ChatGPT how you would do this. However, most of the work was done myself. Here's the ([original commit](https://github.com/wall-ucd/Wild_Card/commit/0a3d0a3252a8660de4acb954f844912e239d151c)) for the effect bar, and the other commits are also listed above. Try to ignore the fact that I also added the game logo in this commit. Forget about the developed claim in versioning I guess.
+
+#### Supporting Evidence
+
+I already included the evidence I wanted to talk about in their corresponding sections above.
