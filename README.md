@@ -308,19 +308,169 @@ I made the branches, commits and pull requests listed above, and wrote the chang
 - 
 ## Team Member 2: Matthew Coyle ([@mscoyle-ucd](https://github.com/mscoyle-ucd))
 
+
+
 ### Main Role: System Tools Engineer
+
+My role is modified from the original role of System Tools Engineer provided in class. I was responsible for integrating systems that worked with many different other systems from other roles that overlap together. I was a near top contributor for development integrating many systems and making new systems that interact with others escpecially in the early and mid sections of development.
+
+Specifically:
+- **Player respawn:** I implemented the respawn system that teleports the player back to the start of the level after they die.
+- **Death Zones:** I implmented the death zones in the game. This includes the first spikes, and a large death zone for the void. Later death zones used for other traps were also based on these. This is especially relevant because the functionality behind dealing with death was also implemented by me making the idea of death actionable.
+- **Level reset system:** I implemented the level resetting when the player dies. This means all cards in the level come back from having disappeared when collected.
+- **Early and Midstage Moving Platforms:** I implemented the moving platforms that were present for a large part of the game's development. I later added platforms that also move up and down, and with a couple of different types of platforms for speed and distance both horizontally and vertically.
+- **Early Card Objects in Level:** I implemented the early card objects in levels.
+- **Signalling of any Card Collection to UI:** After I implemented card objects I implemented a system that notified the User Interface of a card pick up in the way the UI role person liked.
+- **First Portals that Move to Next Level:** I implemented early teleporters that teleport the player to the next level.
+Please note that I say first, or early because later another team member made their own changes that are now our current ones.
+
 
 ### Sub-Role: Audio
 
+I was responsible for audio in parts of the game.
+
+**Early Background Music / Current Titlescreen Music:** I made the music that was the in game background music, and is now the title screen music. I made this music on the website SoundTrap. I made my own sound loops each note at a time.
+**Death Noise:** I implemented the varying pitch and functionality for the death noise of the player.
+**Card Collect Sound:** I added the sound effect that triggers when collecting cards.
+
+
 ### Contributions outside of roles
 
+- **Snail Card Functionality:** I created the functionality for the snail card.
+
 ### Joint contributions
+No pair programming.
 
 ### Competency Claims
 
-#### [Competency] - [Level]
+#### System Interrelations - Mastered
 
-#### [Competency] - [Level]
+**GitHub Username:** mscoyle-ucd
+**Relevant Game System:** Level reset, player death and respawn, levels, cards, level transition, UI.
+
+##### Claim
+
+I claim Systems Interrelations, this is a huge portion of my entire effective main role. Almost every single change I made affected multiple gameplay systems technically and by design.
+
+##### My Technical Approach
+" the hand UI (SM-GameDev), my transformation system (M-Metz-01), the abilities (C28423, Matthew Coyle, wall-ucd)"
+For each of these systems they all interact with others and my decisions around this and alternatives etc.
+I'll go through each system for you to clearly see: (One sentenceish each).
+- **Player respawn:** Player respawn interacts with the player who has multiple systems, movement, physics built into them (C28423), the card UI (SM-GameDev) since cards reset on respawn, and the level structure itself which has to reset with my system. When making this system I chose to use the single death related system bool already in the player from (C28423), and teleport the back to the start of the level based on the last start of the level they were teleported via my teleport system. From my *independent* decisions the number of **dependencies** on other game systems I need to make the player respawn is largely independent of other systems. An alternative was to have a set level to level respawn point, but I wanted the level designer to have many degrees of freedom from my system so I used this self encapsulated system.
+From a design perspective, respawning the player quickly and rapidly back to where they started encourages rapid trial and error in our levels, with the prerequisite system that there is a level. I thought about this when designing this system.
+- **Death Zones:** Death Zones interact with the level, player death and respawn, and UI. An *independent* decision was again to limit the dependencies this system relies on. It relies on the bool in the player to switch to false, and talk only to the player directly. An alternative approach would have been to globalize the death zones, however, our levels each are their own scenes, so any kind of global conditions can get messy fast. I **independently** prioritized limited **dependencies** on other systems. I thought thoroughly like this about the death zones.
+From a design point of view, death zones that rapidly kill and then trigger the respawn of the player overlap a lot with the other gameplay systems with the main dependency being the respawn system.
+- **Level reset system:** This system interact with player death and respawn, cards, and the level. I chose to reset cards 
+- **Early and Midstage Moving Platforms:** Platforms interact with the level, and player gameplay. Technically, I used an animation based approach which I was more efficient than a script and easy to modify via a single keyframe. An alternative would have been to 
+- **Early Card Objects in Level and Signalling of any Card Collection to UI:** This interacts with 
+- **First Portals that Move to Next Level:** This interacts with the player and the levels themselves.
+
+##### Development and Iteration
+Not every system was made at the same time. I used what I learned from previous systems for the next set of systems. Also realise that the entire game was shifting from other people as I made different changes. Please see supporting evidence for examples of 
+multiple successive changes and evolution in each pull request. One example here is moving platforms as the levels shifted to be more complex speed options, direction and distance were needed as a dependency on these new levels: https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+
+##### Testing and Evaluation
+
+I never merged my branches directly into main myself, or edited main directly. I would make my changes and try my manual tests against it to find bugs and fix them, and then I would create a pull request that another team member would review and confirm nothing was wrong before merging into main. If later an issue did arise I would fix it and do another pull request.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. Please note that I say early or first because later other teammembers changes are the current version of this system. I used assets provided to me by M-Mets-01.
+
+##### Supporting Evidence
+- **Player respawn:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Death Zones:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Level reset system:** https://github.com/wall-ucd/Wild_Card/pull/32
+- **Early and Midstage Moving Platforms:** https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+- **Early Card Objects in Level:** https://github.com/wall-ucd/Wild_Card/pull/7   , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback).
+- **Signalling of any Card Collection to UI:** https://github.com/wall-ucd/Wild_Card/pull/7  , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback developed and iterated),    https://github.com/wall-ucd/Wild_Card/pull/14
+- **First Portals that Move to Next Level:** https://github.com/wall-ucd/Wild_Card/pull/14
+Background music added: https://github.com/wall-ucd/Wild_Card/pull/14
+Note sometimes one pull request has changes that affect more than one system.
+Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
+
+#### Engine Usage - Mastered
+
+**GitHub Username:** mscoyle-ucd
+
+##### Claim
+
+I claim Engine Usage, I have been using Godot continuously now from late September until today in December. Across that time specifically I will focus on this game project, I have used Godot in many different ways for many hours to help create this game.
+
+##### Technical Approach
+As I said I used the Engine nearly continuously throughout the entire development process. You can see from my various systems the results of my Engine usuage. I used the signal viewer, the animation editor for the moving platforms, and the tile editor for cropping the original moving platform's texture. I used many other parts of the Godot engine throughout this development process see the supporting evidence for more.
+
+##### Development and Iteration
+As I developed my skills in using the Engine over time. Starting of course with the earlier exercises but by the time I reach the group project, I had learned about about using the engine. I knew intuitively about sending messages up and down through scenes. I used this very well in my system for making sending signals to the UI for when a card is picked up. Each level is its own scene within the word scene and cards are only within these level scenes, but the UI lives in the world scene, and the UI only recieves a signal from one object so I used my understand built on top of previous Godot systems to complete this. 
+
+##### Testing and Evaluation
+
+For all of these changes, I made sure to not merge my own branches directly into main without making a pull request and having another person confirm it is good. Specifically, I would make my own changes in a separate branch from main, then manually test my changes to find bugs. I would then make a pull request to merge my branch into main with another person testing it themselves and approving the request. If there was another bug later I would then create another pull request with the fix for it to finish this off.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. Please note that I say early or first because later other teammembers changes are the current version of this system. I used assets provided to me by M-Mets-01.
+
+##### Supporting Evidence
+- **Player respawn:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Death Zones:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Level reset system:** https://github.com/wall-ucd/Wild_Card/pull/32
+- **Early and Midstage Moving Platforms:** https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+- **Early Card Objects in Level:** https://github.com/wall-ucd/Wild_Card/pull/7   , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback).
+- **Signalling of any Card Collection to UI:** https://github.com/wall-ucd/Wild_Card/pull/7  , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback developed and iterated),    https://github.com/wall-ucd/Wild_Card/pull/14
+- **First Portals that Move to Next Level:** https://github.com/wall-ucd/Wild_Card/pull/14
+Background music added: https://github.com/wall-ucd/Wild_Card/pull/14
+Note sometimes one pull request has changes that affect more than one system.
+Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
+
+
+
+#### Game Systems - Mastered
+
+**GitHub Username:** mscoyle-ucd
+
+##### Claim
+
+I claim Game Systems, I implmented many systems that help in creating game play. The systems I implemented are linked in the supporting evidence and they are very much needed to influence the gameplay. When making the player die and reset, I chose to make this process go very quick, which helps with one, allowing the game to reset and go again without ending, very good for encouraging gameplay, but also to encourage rapid trial and error in the level which is what we as a team were going for. There are many other systems each I independently devised to and implemented that are linked in the supporting evidence.
+
+##### Testing and Evaluation
+
+I would not merge my own branches into the main branch, or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. Please note that I say early or first because later other teammembers changes are the current version of this system.
+
+##### Supporting Evidence
+- **Player respawn:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Death Zones:** https://github.com/wall-ucd/Wild_Card/pull/20
+- **Level reset system:** https://github.com/wall-ucd/Wild_Card/pull/32
+- **Early and Midstage Moving Platforms:** https://github.com/wall-ucd/Wild_Card/pull/26, https://github.com/wall-ucd/Wild_Card/pull/32 (Update to have a vertical platform also), https://github.com/wall-ucd/Wild_Card/pull/43 (Add more platforms for different distance and speed).
+- **Early Card Objects in Level:** https://github.com/wall-ucd/Wild_Card/pull/7   , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback).
+- **Signalling of any Card Collection to UI:** https://github.com/wall-ucd/Wild_Card/pull/7  , https://github.com/wall-ucd/Wild_Card/pull/8 (Updated based on feedback developed and iterated),    https://github.com/wall-ucd/Wild_Card/pull/14
+- **First Portals that Move to Next Level:** https://github.com/wall-ucd/Wild_Card/pull/14
+Background music added: https://github.com/wall-ucd/Wild_Card/pull/14
+Note sometimes one pull request has changes that affect more than one system.
+Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
+
+
+#### Versioning and Team Development - Mastered
+
+This over a month of development: hundreds of hours of time spanned across 6 people and we successfully maintained the project without fail. I would put in pull requests repeatedly for this project in the manner I describe in my controbution and we had a system of looking each other's pull requests' to make sure they satisfied what were looking for.
+
+##### Testing and Evaluation
+
+I would not merge my own branches into the main branch, or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
+
+##### Your Contribution
+
+I did not use AI agents. When I did not know what to do I searched Bing and would try to avoid the AI overview and use Godot forums and Godot's documentation. I think I only looked at the overview once or twice. For my moving platforms I use the approach Brackey's tutorial linked in the class used which is an animation of the position of the platform. I used assets provided to me by M-Mets-01.
+
+##### Supporting Evidence
+Please see all of my pull requests within the repository from mscoyle-ucd. Each of these were reviewed and approved by another team member.
+For example see this pull request I made, and who approved it: https://github.com/wall-ucd/Wild_Card/pull/34
+There are many others you can see in: https://github.com/wall-ucd/Wild_Card/pulls?q=is%3Apr+state%3Aclosed
+
 
 ## Team Member 3: [Name] ([@github-username](https://github.com/username))
 
