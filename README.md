@@ -8,7 +8,7 @@ Wild Card is a 2D pixel-art puzzle platformer where your powers come from a hand
 
 [Web-playable version of the game](https://needaname132.itch.io/wild-card)  
 [Trailer](TODO)  
-[Press Kit](TODO)  
+[Press Kit](https://m-metz-01.github.io/ECS-179-Presskit/)  
 [Proposal](https://docs.google.com/document/d/1dqBrB4QJ2v_ioggGK_BymO60mUN70iB53w4pWliab7k/edit?usp=sharing)  
 
 ## Gameplay Explanation ##
@@ -141,6 +141,8 @@ I gave the game its story and used it to teach the player the mechanics.
   - [Dialogue](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/ui/dialogue_test.gd)
   - [Settings](https://github.com/wall-ucd/Wild_Card/blob/97cb5a9a7d16f6d760e5a4b5debf4719972cfd94/tests/ui/settings_test.gd)
   - The [animation tester](https://github.com/wall-ucd/Wild_Card/tree/main/tests/animation_tester) is still in the final version for previewing animations.
+- Made Presskit
+- Wrote readme
 
 ### Joint contributions
 
