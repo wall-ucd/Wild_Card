@@ -371,7 +371,7 @@ multiple successive changes and evolution in each pull request. One example here
 
 ##### Testing and Evaluation
 
-I never merged my branches directly into main myself, or edited main directly. I would make my changes and try my manual tests against it to find bugs and fix them, and then I would create a pull request that another team member would review and confirm nothing was wrong before merging into main. If later an issue did arise I would fix it and do another pull request.
+I never merged my branches directly into main myself (until the last day when I was updating the readme only), or edited main directly. I would make my changes and try my manual tests against it to find bugs and fix them, and then I would create a pull request that another team member would review and confirm nothing was wrong before merging into main. If later an issue did arise I would fix it and do another pull request.
 
 ##### Your Contribution
 
@@ -405,7 +405,7 @@ As I developed my skills in using the Engine over time. Starting of course with 
 
 ##### Testing and Evaluation
 
-For all of these changes, I made sure to not merge my own branches directly into main without making a pull request and having another person confirm it is good. Specifically, I would make my own changes in a separate branch from main, then manually test my changes to find bugs. I would then make a pull request to merge my branch into main with another person testing it themselves and approving the request. If there was another bug later I would then create another pull request with the fix for it to finish this off.
+For all of these changes (until the last day when I was updating the readme only), I made sure to not merge my own branches directly into main without making a pull request and having another person confirm it is good. Specifically, I would make my own changes in a separate branch from main, then manually test my changes to find bugs. I would then make a pull request to merge my branch into main with another person testing it themselves and approving the request. If there was another bug later I would then create another pull request with the fix for it to finish this off.
 
 ##### Your Contribution
 
@@ -435,7 +435,7 @@ I claim Game Systems, I implmented many systems that help in creating game play.
 
 ##### Testing and Evaluation
 
-I would not merge my own branches into the main branch, or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
+I would not merge my own branches into the main branch (until the last day when I was updating the readme only), or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
 
 ##### Your Contribution
 
@@ -462,7 +462,7 @@ This over a month of development: hundreds of hours of time spanned across 6 peo
 
 ##### Testing and Evaluation
 
-I would not merge my own branches into the main branch, or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
+I would not merge my own branches into the main branch (until the last day when I was updating the readme only), or change the main branch itself without testing and evaluation. Instead I would make my changes and manually test them myself to try to find bugs. I would then make a pull request another team member would review and confirm there were no issues before merging the change into main. If I found an issue later I would fix the issue and make a pull request.
 
 ##### Your Contribution
 
