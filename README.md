@@ -763,7 +763,7 @@ https://github.com/wall-ucd/Wild_Card/tree/2ce21f7461182039f894bb43fd5e34a5cec07
 PRs making & changing these scripts:  
 https://github.com/wall-ucd/Wild_Card/commits?author=C28423  
 
-#### Claim 3: Versioning and Team Development - Mastery  
+#### Claim 3: Versioning and Team Development - Mastered  
   
 Problem - Making the game as part of a team where people are modifying conflicting things.  
   
