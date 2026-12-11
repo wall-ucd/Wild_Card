@@ -457,6 +457,8 @@ Snail card: https://github.com/wall-ucd/Wild_Card/pull/34
 
 #### Versioning and Team Development - Mastered
 
+**GitHub Username:** mscoyle-ucd
+
 This over a month of development: hundreds of hours of time spanned across 6 people and we successfully maintained the project without fail. I would put in pull requests repeatedly for this project in the manner I describe in my controbution and we had a system of looking each other's pull requests' to make sure they satisfied what were looking for.
 
 ##### Testing and Evaluation
@@ -471,6 +473,14 @@ I did not use AI agents. When I did not know what to do I searched Bing and woul
 Please see all of my pull requests within the repository from mscoyle-ucd. Each of these were reviewed and approved by another team member.
 For example see this pull request I made, and who approved it: https://github.com/wall-ucd/Wild_Card/pull/34
 There are many others you can see in: https://github.com/wall-ucd/Wild_Card/pulls?q=is%3Apr+state%3Aclosed
+Example of me talking about reviewing a pull request from our Discord:
+"My change for respawning and dying from spikes and and falling out of the level is also ready, but I changed player.gd which was also changed extensively from the latest pull request so I think it would be the easiest if you merge that pull request and then I merge the current main into my change and then remove the conflict in the player file on then do a pull request right after that"
+<img width="766" height="109" alt="image" src="https://github.com/user-attachments/assets/3b3aff2d-9dba-4e0b-9ce5-9a200de62711" />
+A conflict that was resolved where I was involved:
+<img width="913" height="190" alt="image" src="https://github.com/user-attachments/assets/1d495836-d3e5-469d-9157-472224fab580" />
+Me talking about a PR that has a merge issue I will fix:
+<img width="866" height="53" alt="image" src="https://github.com/user-attachments/assets/5b8bbc5d-176c-443f-a85e-f6d1477a68a4" />
+
 
 ## Team Member 3: Chiamin Yeh ([@chiaminyeh](https://github.com/chiaminyeh))
 
