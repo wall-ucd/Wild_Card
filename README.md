@@ -79,6 +79,7 @@ All asset credits are also kept in [docs/credits.txt](docs/credits.txt), and lic
 | [Free Pixel Status Auras & Buffs](https://miraforge.itch.io/free-pixel-status-auras-and-buffs) | Mira Forge | Mira Forge license ([copy](assets/fx/buffs/LICENSE.txt)): personal and commercial use, modification allowed, credit appreciated but not required, no re-sharing as an asset pack | Buff auras |  |
 | [Sprout Lands UI Pack (Basic)](https://cupnooble.itch.io/sprout-lands-ui-pack) | Cup Nooble | Free Basic Pack license ([copy](assets/ui/sprout_lands/read_me.txt)): non-commercial use only, modification allowed, no redistribution or resale even if modified, no NFTs. | Dialogue box, pixel font, buttons, settings menu | Modified `pixel_letters_font.png`, `ui_big_levels_button.png`, `ui_big_back_button.png`, `ui_square_button.png` and `ui_icon_buttons.png`. The retry icon is new, drawn in the pack's style |
 | [Card Game Layout Template](https://guawoo.itch.io/card-game-layout-template) | guawoo | Creator's Terms: You can use these assets in any way except for redistributing, reselling, or claiming them as your own. | Card base | Card fronts recoloured per animal with a unique pattern background for each; full-art level cards (`card_*_full.png`); card backs recoloured to match each card |
+| [Tiger Stripes](https://flickr.com/photos/91501748@N07/29808869755) | Mathias Appel | CC0 1.0 | Game Logo |
 
 ### Audio
 
@@ -370,19 +371,78 @@ I made the branches, commits and pull requests listed above, and wrote the chang
 
 #### [Competency] - [Level]
 
-## Team Member 6: [Name] ([@github-username](https://github.com/username))
+## Team Member 6: [Sean McCarty] ([@SM-GameDev](https://github.com/SM-GameDev))
 
-### Main Role
+## LLM Usage:
 
-### Sub-Role
+I don't want to be redundant, so I'm putting this here at the top. I utilized Chat GPT for a lot of Godot-related, as well as Git-related questions. The implementation design was pretty much always my own, but I didn't always know the proper GDScript syntax or nodes to implement them, and digging through documentation is just a less efficient use of time.
+
+## Main Role: User Interface and Input
+
+My job was to implement the technical aspects of the User Interface.
+
+- **Card UI** implemented a system for adding collected cards to the player's hand, with context-dependent usage restrictions. Main implementation: ([card_display.gd](scripts/ui/card_display.gd)).
+- **Main Menu** implemented a menu system with a level select: ([menu.tscn](menu.tscn)).
+- **Effect Duration Indicator** implemented a ring to display the remaining time for duration-based abilities like cat and mouse: ([effect_display.gd](scripts/ui/effect_display.gd)).
+
+### Sub-Role: Gameplay Testing
+
+Basically, I went to GDAC play-testing night and collected feedback.
+
+- **Feedback Document** ([playtesting_front.png](docs/playtesting_front.png)), ([playtesting_back.png](docs/playtesting_back.png)).
+- **Implementation of Changes** pushed some ([hotfixes](https://github.com/wall-ucd/Wild_Card/commit/7d355d61c8d8237569bbd1274154c87574430aa2)) during the play-testing session, as recent changes had messed some things up. Implemented the requested ([spike hitbox change](https://github.com/wall-ucd/Wild_Card/commit/6dc3263aca6d30387fe688b8a06e4f87006219a1)).
 
 ### Contributions outside of roles
 
+- **Level Degign** designed and implemented ([level 13](scenes/levels/level_sean1.tscn)). This included updating the ([winter tilemap](assets/environments/seasonal/winter_world/tiles/terrain_16x16.png)) with more tiles as they were needed, and adjusting the level to curb the power of cheese strategies (not that I did a very good job at that :/).
+- **Moving Platform Rework** created a ([new moving platform class](scenes/moving_platform.tscn)) to have more flexibility than the old ones (which can still be found as scenes with scenes in scenes/moving_platform\*.tscn. The old system depended on animations rather than code, and required making a new scene type for every variation. The new implementation is a single scene type, and allows simple modification of width, movement path and speed, hold time (which sadly goes unused), and level theme.
+
 ### Joint contributions
+
+N/A
 
 ### Competency Claims
 
-#### [Competency] - [Level]
+#### Competency Claim: [Versioning & Team Development] - [Developed]
+
+**GitHub Username:** SM-GameDev
+**Relevant Game System(s):** UI, Moving Platforms
+
+#### Claim
+
+I am claiming developed for this competency because I believe I demonstrated the ability to work collaboratively through github while carrying out good practices, like making commits small, using different branches when necessary, properly preparing my branches to be merged, and to updating teammates whenever an important change is made that will affect their workflow.
+
+#### Technical Approach:
+
+First and foremost, I tried to ensure that each commit I made implemented a specific change to the code, which could then be addressed with a commit message that is concise and to the point.<br>
+I'll use some of my earliest commits as an example. When implementing the player's hand, I first created a scene for the card in ([this commit](https://github.com/wall-ucd/Wild_Card/commit/a475a42893dd967a84d0c8ec84435314219f65cc)). Then, I implemented dynamically adding cards to the hand ([here](https://github.com/wall-ucd/Wild_Card/commit/69415452549bd32fb4e76ea33062a804e344d34c)), and removing cards from the hand ([here](https://github.com/wall-ucd/Wild_Card/commit/76ba151a5cde23f27e42a7e25bb7209d6cbc58f7)). Even though all of these commits can be grouped under the same idea of "implement cards", each stage of the process required significant, distinct work. For example, adding new cards is mostly seperate from removing them, and vice versa. If you look at my commit history (linked in the contribution sections), you can see that I made a decent number of commits, which I hope counts for something.
+
+As far as branches go, I mostly worked on things serially, so there wasn't much of a reason for me to create new branches most of the time. As a result, I mostly made my changes on the ([ui branch](https://github.com/wall-ucd/Wild_Card/tree/ui)). However, there was a notable time, for which this didn't apply. While I was making my level on the ui branch... ok, maybe in retrospect, doing level design on a branch called ui wasn't the best choice. I should've called it "sean's branch or something. Anyways, I found that the current platform implementation wasn't sufficient for what I needed for my level. I wanted to make the new platform implementation available to everyone as soon as possible, so it wouldn't have made sense to implement it on the same branch, as the rest of my changes would have to be merged as well. Thus, I decided to create a new branch just for Mr. Moving Platform, called... ([moving_platform](https://github.com/wall-ucd/Wild_Card/tree/moving_platform)). A fitting name, if you ask me. I was able to get these changes merged into main, while also merging them into my primary branch, so I could continue working on my level, while everyone else also had quick access to the changes I had made.
+
+For pull requests, I tried to follow best practice, and fixed the merge conflicts with main before making PRs, which can be seen ([here](https://github.com/wall-ucd/Wild_Card/commit/b5a1b9b0e5a11b83d0f174ac2c6d754fb94471da)) and ([here](https://github.com/wall-ucd/Wild_Card/commit/13e6dc1a316cf657104fdcefb13f91bf96a54ed9)), for example. I also made sure to run the game to ensure that things still worked. *More on that last bit in the development and iteration section.* I tried to ensure that I was effectively communicating, which I did almost entirely through discord. Examples include the following messages:
+![Message 1](readme_images/sean_discord1.png)
+![Message 2](readme_images/sean_discord2.png)
+
+#### Development and Iteration
+
+While I was making some effort to ensure correctness before pushing changes, there was one time in which something slipped through the cracks. For my first ([PR I made](https://github.com/wall-ucd/Wild_Card/pull/47)) to incorporate my moving platform class, I realized shortly after that I'd broken something, so I closed it, let my team know that there was an error, and made another PR with the fixes. I was in a hurry to get this merged, that I wasn't sufficiently thorough in verifying that everything worked. I did learn my lesson, though, and did spend a bit more time on ensuring that nothing broke for future, such as in one of my most recent ([commits](https://github.com/wall-ucd/Wild_Card/commit/efe43cf5d0c5ebb3d8a6631fae1896b5216791c9)).
+
+There was something else that changed over time. As the project came more to a close, I noticed I was making smaller, more frequent commits compared to the commits I was making at earlier points. My ([latest commit](https://github.com/wall-ucd/Wild_Card/commit/bd1df2e835cdebe14bf3f46dde7fa863024c6763)) literally changed two lines of code. There came a bit of a shift, as the project was entering its final stages, where it no longer made much sense to make commits containing changes to many lines of code. New content wasn't really being added, and changes become more a matter of smaller tweaks and bug fixes.
+
+#### Testing and Evaluation
+
+Most testing of commits came from going through a couple of levels of the game, especially ones that would incorporate some of the changes made. Of course, there's also pull requests, which require another pair of eyes to verify that changes are correct and don't break everything. I didn't make any rigorous tooling for testing here, and fixed errors as they came up through natural gameplay testing.
+
+#### Supporting Evidence
+
+I already included the evidence I wanted to talk about in their corresponding sections above.
+
+#### Your Contribution:
+
+A full list of commits I made can be seen ([here](https://github.com/wall-ucd/Wild_Card/commits/main/?author=SM-GameDev)).<br>
+I did ask ChatGPT some questions about how git and github operate. A specific example is this: "If you're working on the main branch locally, and pull origin/main, does it overwrite your changes, or is it similar to merging?". This class has been my first time actually using git beyond a simple "git clone", so I had quite a bit to learn.
+
+
 
 #### [Competency] - [Level]
 
