@@ -306,11 +306,11 @@ I made the branches, commits and pull requests listed above, and wrote the chang
 - [Merging main into my branch](https://github.com/wall-ucd/Wild_Card/commit/9362417383d086851957d54826c1f2e88d905359) - Resolving conflicts before the pull request.
 
 - 
-## Team Member 2: [Name] ([@github-username](https://github.com/M-Metz-01))
+## Team Member 2: Matthew Coyle ([@mscoyle-ucd](https://github.com/mscoyle-ucd))
 
-### Main Role
+### Main Role: System Tools Engineer
 
-### Sub-Role 
+### Sub-Role: Audio
 
 ### Contributions outside of roles
 
