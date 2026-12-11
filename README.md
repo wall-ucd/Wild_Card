@@ -354,7 +354,6 @@ No pair programming.
 I claim Systems Interrelations, this is a huge portion of my entire effective main role. Almost every single change I made affected multiple gameplay systems technically and by design.
 
 ##### My Technical Approach
-" the hand UI (SM-GameDev), my transformation system (M-Metz-01), the abilities (C28423, Matthew Coyle, wall-ucd)"
 For each of these systems they all interact with others and my decisions around this and alternatives etc.
 I'll go through each system for you to clearly see: (One sentenceish each).
 - **Player respawn:** Player respawn interacts with the player who has multiple systems, movement, physics built into them (C28423), the card UI (SM-GameDev) since cards reset on respawn, and the level structure itself which has to reset with my system. When making this system I chose to use the single death related system bool already in the player from (C28423), and teleport the back to the start of the level based on the last start of the level they were teleported via my teleport system. From my *independent* decisions the number of **dependencies** on other game systems I need to make the player respawn is largely independent of other systems. An alternative was to have a set level to level respawn point, but I wanted the level designer to have many degrees of freedom from my system so I used this self encapsulated system.
