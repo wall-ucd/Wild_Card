@@ -653,21 +653,105 @@ I performed the audit and authored `docs/CODE_REVIEW.md` and commit `3786bea`. A
 - [Commit `3786bea`](https://github.com/wall-ucd/Wild_Card/commit/3786beacc42d8eafafd98fbf4d7d02b864b5724e) - Full review diff and style/safety fixes.
 - [`docs/CODE_REVIEW.md`](https://github.com/wall-ucd/Wild_Card/blob/3786beacc42d8eafafd98fbf4d7d02b864b5724e/docs/CODE_REVIEW.md) - Line-by-line audit report.
 
-## Team Member 4: [Name] ([@github-username](https://github.com/username))
+## Team Member 4: [Ryan Wu] ([@wall-ucd](https://github.com/wall-ucd))
 
-### Main Role
+### Main Role: Producer
 
-### Sub-Role
+### Sub-Role: Build and Release Management
 
-### Contributions outside of roles
+### Contributions outside of roles: Made the trailer, added vfx and sfx to snail, changed how some abilities were handled (dash, double jump, and bat), added shuffled background playlist of music as well as main menu vs level music handling, fixed some bugs, playtested levels.
 
 ### Joint contributions
 
+### Credits / Notes
+
+City Girl is a California based music producer. Check out her music it's really nice. I asked her for permission to use the music and she said yes so big thank you to her.
+
+GPT helped me figure out a lot of the file conflicts for merge requests I'm not gonna lie. Sometime I would sit there for an hour without any progress and then finally give up and ask GPT what the issue was. Is that cheating? Maybe. BUT LLMs are the future and I believe that eventually this practice will be commonplace. I DID NOT SIT HERE AND ASK GPT HOW TO CODE EVERYTHING. a lot of this took me HOURS to figure out and afterwards I felt pretty stupid. 
+
+I used this [gdshader](// https://godotshaders.com/shader/za-warudo-shockwave-effect/) from online because I wanted the snail to have vfxs like Dio from JJBA part 3. I modified it because I found the inversing colors to be too distracting but a borrow is still a borrow.
+
 ### Competency Claims
 
-#### [Competency] - [Level]
+#### [Versioning and Team Development] - [Mastered]
 
-#### [Competency] - [Level]
+This started back when we were planning our roles. No one wanted to be producer so I decided to manage the team. I wrote a majority of the [initial plan document]([url](https://docs.google.com/document/d/1dqBrB4QJ2v_ioggGK_BymO60mUN70iB53w4pWliab7k/edit?usp=sharing)) while also planning ahead a few weeks to see what everyone would be doing. I organized the work into 4 weeks even though we had 5 weeks to account for variance. This would give us an extra week if we finished (which we did) to add features we wanted as well as iron out the issues in our current features. Every week I would send out a message telling everyone what was expected of them and what work needed to be done first so that other people weren't stuck due to not have a file they needed (dependency managing). I also set up the github page as well as the general file structure. Whenever someone was merging a branch into main, I was the one who would double check it and make sure there was no major conflicts as well as no game breaking bugs. [The commits page]([url](https://github.com/wall-ucd/Wild_Card/commits/main?after=d108b332dfebd5deb3e056c3c5155e770a7e5664+34)) is about 1/4 [just me]([url](https://github.com/wall-ucd/Wild_Card/commits?author=wall-ucd&after=d108b332dfebd5deb3e056c3c5155e770a7e5664+69)) merging people's branches into main. TLDR producer did his job by keeping everyone on track and making sure everyone had what they needed to work on their own parts. 
+
+Here's some pics of communication 
+
+<img width="1266" height="373" alt="image" src="https://github.com/user-attachments/assets/0caa35e5-7a99-425a-b86e-a1fab635bc93" />
+
+<img width="1060" height="264" alt="image" src="https://github.com/user-attachments/assets/f840cf84-444d-42a4-8790-045ccce8592c" />
+
+<img width="1254" height="885" alt="image" src="https://github.com/user-attachments/assets/84faf40e-3332-401f-a8a4-c8af23595077" />
+
+<img width="1193" height="695" alt="image" src="https://github.com/user-attachments/assets/9468817f-24b4-4683-91e8-0d179142fd4d" />
+
+#### [Debug and Testing] - [Mastered]
+I fixed a lot of bugs. I'll show the commit list. Most of them are self explanatory but please look at them. I would find bugs in pull requests that got past the original developers and implement fixes. 
+
+#####Some Funny Bugs I found
+
+<img width="968" height="325" alt="image" src="https://github.com/user-attachments/assets/a965f61e-6c70-4c23-bbb9-a86bf17e3024" />
+
+<img width="696" height="424" alt="image" src="https://github.com/user-attachments/assets/21f438ae-41d5-4571-a363-e5600c579b49" />
+
+<img width="1053" height="127" alt="image" src="https://github.com/user-attachments/assets/e62d0825-c72a-4567-9a1d-1cddad6c7be4" />
+
+<img width="1083" height="248" alt="image" src="https://github.com/user-attachments/assets/e611bf4f-9cc6-472a-a3b2-03cb437f4907" />
+
+<img width="1075" height="102" alt="image" src="https://github.com/user-attachments/assets/9ffd7a7f-579e-4cd3-b3da-8284979063f0" />
+
+#####Bugs I fixed
+
+Bug where the tilemap only had 9 blocks
+https://github.com/wall-ucd/Wild_Card/commit/bd4d16038b2cb0a762074290ed88fad2313c6b4f
+
+Double Jump bug fix + the dash and speed boost fix
+https://github.com/wall-ucd/Wild_Card/commit/432121e235286409234f66155d6fa6ce2f4044ed
+
+Made level 5 playable
+https://github.com/wall-ucd/Wild_Card/commit/f0cc131b70862cbbf61eab474b51799f54d9d325
+
+Mouse Shrink was not binded to card useage
+https://github.com/wall-ucd/Wild_Card/commit/7bc3a74bd81c99543e877265ac443a7bb52306d9
+
+shorten the duration of the cat transformation so they are in sync. make the mouse transformation the same time as the duration of the shrink. added a way to track the most recent buff card. after using an ability card, transform back into the most recent buff card instead of a the owlet moster
+https://github.com/wall-ucd/Wild_Card/commit/1d18578cfc02c2a7fc3d6e3750a9fb2a78b03e45
+
+dialogue cleanup
+https://github.com/wall-ucd/Wild_Card/commit/be1b0307b1946d71ef0a573a1729cbd2ae016c26
+
+fixed card double usage bug. if you clicked on a card and had multiple copies it would select the card. Thus the next time you used space bar it would cause the card to be used
+https://github.com/wall-ucd/Wild_Card/commit/2fbf415dba74dddf5dd5ae282a0cd0c28632f078
+
+fix bug where retry would be pressed if you pressed spacebar after clicking it once
+https://github.com/wall-ucd/Wild_Card/commit/98baa8bcfbd0d13543287265c87a2c2f10978465
+
+fixed jump boost persisting even after the original frog jump happened
+https://github.com/wall-ucd/Wild_Card/commit/7dbe763c00b14e83513586279af5076847817100
+
+added DIO to snail. also fixed an issue where the click sound effect would play even when a card couldn't be played
+https://github.com/wall-ucd/Wild_Card/commit/fd2adb8a36aa524bfa67cff8eac47f56ac06fd23
+
+#### [Interaction Design] - [Mastered]
+
+I added some juice. Call me the juicer.
+
+Made the snail have sfx and vfx like Dio from JJBA. This made me so happy. It also made the snail really feel like it was slowing down time.
+https://github.com/wall-ucd/Wild_Card/commit/fd2adb8a36aa524bfa67cff8eac47f56ac06fd23
+
+Added SFX to the cards. Cards were originally silent and it felt like I was just clicking a button. The button giving feedback elevated the game.
+https://github.com/wall-ucd/Wild_Card/commit/6f4a8f0963af95577cf45f28f5d01959377b47da
+
+Made the timer in the UI functional. Some people like speedrunning so this is juice.
+https://github.com/wall-ucd/Wild_Card/commit/9a190ec04e8f09d84b1c5f2cbb016730cdfdd3ce
+
+shorten the duration of the cat transformation so they are in sync. make the mouse transformation the same time as the duration of the shrink. added a way to track the most recent buff card. after using an ability card, transform back into the most recent buff card instead of a the owlet moster. THIS IS COPY PASTE FROM EARLIER IN MY CLAIMS. The reason why this is relevant is because this change was made so that the gameplay would FEEL good.
+https://github.com/wall-ucd/Wild_Card/commit/1d18578cfc02c2a7fc3d6e3750a9fb2a78b03e45
+
+Added a separate playlist to play during the level (shuffled). This game is calm and relaxing, but if I was to listen to the main theme over and over again I'd probably close the game due to being tired of hearing the same song
+https://github.com/wall-ucd/Wild_Card/commit/19542db8bd8d2dc81a158b7cedb873fbf4bec5d0
 
 ## Team Member 5: [Rowan Knox] ([@C28423](https://github.com/C28423))
 
